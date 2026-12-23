@@ -7,6 +7,7 @@
 <meta name="description" content="So bekommt deine Kotlin-App verlässliches JSON von Gemini und Groq: Anfrageformat, klare Regeln, tolerantes Parsen, Prüfung und Ersatzmodell.">
 <meta name="author" content="Mahmoud Almasi">
 <meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#16256A">
 <link rel="canonical" href="https://mahmoudalmasi.github.io/de/guides/gemini-groq-json-kotlin/">
 <link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/">
 <link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/guides/gemini-groq-json-kotlin/">
@@ -18,10 +19,15 @@
 <meta property="og:title" content="Zuverlässiges JSON von Gemini und Groq in einer Kotlin-App | Mahmoud Almasi">
 <meta property="og:description" content="So bekommt deine Kotlin-App verlässliches JSON von Gemini und Groq: Anfrageformat, klare Regeln, tolerantes Parsen, Prüfung und Ersatzmodell.">
 <meta property="og:url" content="https://mahmoudalmasi.github.io/de/guides/gemini-groq-json-kotlin/">
-<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mahmoud Almasi, Android-Entwickler in Frankfurt">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
 <script type="application/ld+json">
@@ -99,31 +105,34 @@
 }
 </script>
 </head>
-<body class="article">
-<header class="hero slim">
-<nav class="langs"><a class="me" href="/de/">Mahmoud Almasi</a><a href="/guides/gemini-groq-json-kotlin/" lang="en" hreflang="en">English</a><a href="/de/guides/gemini-groq-json-kotlin/" lang="de" hreflang="de" aria-current="page">Deutsch</a><a href="/fa/guides/gemini-groq-json-kotlin/" lang="fa" hreflang="fa">فارسی</a></nav>
-<h1 class="t">Zuverlässiges JSON von Gemini und Groq in einer Kotlin-App</h1>
-<p class="lead by">Von <a rel="author" href="/de/">Mahmoud Almasi</a>. <time datetime="2026-12-23">Veröffentlicht am 23. Dezember 2026</time></p>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="hero">
+<div class="wrap bar"><a class="brand" href="/de/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/de/#projects">Projekte</a><a href="/de/#guides">Anleitungen</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Sprache"><a href="/guides/gemini-groq-json-kotlin/" lang="en" hreflang="en">English</a><a href="/de/guides/gemini-groq-json-kotlin/" lang="de" hreflang="de" aria-current="page">Deutsch</a><a href="/fa/guides/gemini-groq-json-kotlin/" lang="fa" hreflang="fa">فارسی</a></nav></div>
+<div class="wrap"><div class="narrow ahead">
+<h1>Zuverlässiges JSON von Gemini und Groq in einer Kotlin-App</h1>
+<p class="by">Von <a rel="author" href="/de/">Mahmoud Almasi</a>. <time datetime="2026-12-23">Veröffentlicht am 23. Dezember 2026</time></p>
+</div></div>
 </header>
-<main class="guide">
-<p class="intro">Ein Sprachmodell schreibt Text, deine App braucht aber Daten. Mit fünf Schritten wird aus der Antwort ein brauchbares Objekt. Der Code ist gekürzt und stammt aus <a href="/de/somimusic/">SomiMusic</a>. Die App fragt Gemini oder Groq nach einer Equalizer-Kurve, die zum Titel passt.</p>
-<h2>JSON in der Anfrage verlangen</h2>
+<main id="content" class="wrap prose with-toc"><article class="narrow">
+<p class="intro-p">Ein Sprachmodell schreibt Text, deine App braucht aber Daten. Mit fünf Schritten wird aus der Antwort ein brauchbares Objekt. Der Code ist gekürzt und stammt aus <a href="/de/somimusic/">SomiMusic</a>. Die App fragt Gemini oder Groq nach einer Equalizer-Kurve, die zum Titel passt.</p>
+<h2 id="s1">JSON in der Anfrage verlangen</h2>
 <p>Beide Dienste haben dafür eine Einstellung: bei Gemini <code>responseMimeType</code>, bei Groq <code>response_format</code>. Für Daten eignet sich eine niedrige Temperatur besser als eine hohe.</p>
-<pre dir="ltr" lang="en" tabindex="0"><code>// Gemini
-GeminiRequest(
-    systemInstruction = GeminiContent(listOf(GeminiPart(rules))),
-    contents = listOf(GeminiContent(listOf(GeminiPart(question)))),
-    generationConfig = GeminiConfig(responseMimeType = "application/json", temperature = 0.35),
-)
+<pre dir="ltr" lang="en" tabindex="0"><code><span class="c1">// Gemini</span>
+<span class="n">GeminiRequest</span><span class="p">(</span>
+<span class="w">    </span><span class="n">systemInstruction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GeminiContent</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">GeminiPart</span><span class="p">(</span><span class="n">rules</span><span class="p">))),</span>
+<span class="w">    </span><span class="n">contents</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">GeminiContent</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="n">GeminiPart</span><span class="p">(</span><span class="n">question</span><span class="p">)))),</span>
+<span class="w">    </span><span class="n">generationConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GeminiConfig</span><span class="p">(</span><span class="n">responseMimeType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"application/json"</span><span class="p">,</span><span class="w"> </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.35</span><span class="p">),</span>
+<span class="p">)</span>
 
-// Groq
-GroqRequest(
-    model = model,
-    messages = listOf(GroqMessage("system", rules), GroqMessage("user", question)),
-    responseFormat = GroqFormat("json_object"),
-    temperature = 0.35,
-)</code></pre>
-<h2>Die genaue Form in den Regeln zeigen</h2>
+<span class="c1">// Groq</span>
+<span class="n">GroqRequest</span><span class="p">(</span>
+<span class="w">    </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">,</span>
+<span class="w">    </span><span class="n">messages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">GroqMessage</span><span class="p">(</span><span class="s">"system"</span><span class="p">,</span><span class="w"> </span><span class="n">rules</span><span class="p">),</span><span class="w"> </span><span class="n">GroqMessage</span><span class="p">(</span><span class="s">"user"</span><span class="p">,</span><span class="w"> </span><span class="n">question</span><span class="p">)),</span>
+<span class="w">    </span><span class="n">responseFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GroqFormat</span><span class="p">(</span><span class="s">"json_object"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.35</span><span class="p">,</span>
+<span class="p">)</span></code></pre>
+<h2 id="s2">Die genaue Form in den Regeln zeigen</h2>
 <p>Die Einstellung sorgt für JSON, aber nicht für dein JSON. Schreib ein vollständiges Beispiel in den System-Prompt, mit allen Feldnamen und den Grenzen für die Werte.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code>Return ONLY valid JSON:
 {
@@ -131,34 +140,42 @@ GroqRequest(
   "gainsDb": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 }
 gainsDb MUST contain exactly 10 numbers between -6.0 and +6.0.</code></pre>
-<h2>Tolerant einlesen</h2>
+<h2 id="s3">Tolerant einlesen</h2>
 <p>Manche Antworten stecken trotzdem in einem Markdown-Codeblock oder enthalten ein zusätzliches Feld. Entferne den Rahmen und lass den Parser ignorieren, was er nicht kennt.</p>
-<pre dir="ltr" lang="en" tabindex="0"><code>private val json = Json {
-    ignoreUnknownKeys = true
-    isLenient = true
-}
+<pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Json</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ignoreUnknownKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="n">isLenient</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span>
 
-val cleaned = answer.trim()
-    .removePrefix("```json")
-    .removePrefix("```")
-    .removeSuffix("```")
-    .trim()
+<span class="kd">val</span><span class="w"> </span><span class="nv">cleaned</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">answer</span><span class="p">.</span><span class="na">trim</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">removePrefix</span><span class="p">(</span><span class="s">"```json"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">removePrefix</span><span class="p">(</span><span class="s">"```"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">removeSuffix</span><span class="p">(</span><span class="s">"```"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">trim</span><span class="p">()</span>
 
-val profile = json.decodeFromString&lt;SoundProfile&gt;(cleaned)</code></pre>
-<h2>Die Werte prüfen</h2>
+<span class="kd">val</span><span class="w"> </span><span class="nv">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">.</span><span class="na">decodeFromString</span><span class="o">&lt;</span><span class="n">SoundProfile</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cleaned</span><span class="p">)</span></code></pre>
+<h2 id="s4">Die Werte prüfen</h2>
 <p>Auch gültiges JSON kann falsche Werte enthalten. Prüfe die Länge von Listen und begrenze Zahlen, bevor sie in den Rest der App gelangen. Hier würde eine falsche Zahl die Lautstärke im Ohr verändern.</p>
-<pre dir="ltr" lang="en" tabindex="0"><code>require(profile.gainsDb.size == 10) { "Wrong number of bands" }
-val safe = profile.copy(gainsDb = profile.gainsDb.map { it.coerceIn(-6f, 6f) })</code></pre>
-<h2>Ein zweites Modell bereithalten</h2>
+<pre dir="ltr" lang="en" tabindex="0"><code><span class="n">require</span><span class="p">(</span><span class="n">profile</span><span class="p">.</span><span class="na">gainsDb</span><span class="p">.</span><span class="na">size</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"Wrong number of bands"</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">safe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">gainsDb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="na">gainsDb</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">coerceIn</span><span class="p">(</span><span class="o">-</span><span class="m">6f</span><span class="p">,</span><span class="w"> </span><span class="m">6f</span><span class="p">)</span><span class="w"> </span><span class="p">})</span></code></pre>
+<h2 id="s5">Ein zweites Modell bereithalten</h2>
 <p>Modelle sind zeitweise überlastet, und alte Namen werden abgeschaltet. Schlägt die erste Anfrage fehl, versuch es einmal mit einem zweiten Modell. Danach zeigst du den Fehler an.</p>
-<pre dir="ltr" lang="en" tabindex="0"><code>val answer = runCatching { ask(mainModel, rules, question) }
-    .getOrElse { failure -&gt;
-        if (mainModel == FALLBACK_MODEL) throw failure
-        ask(FALLBACK_MODEL, rules, question)
-    }</code></pre>
-<h2>Den Schlüssel nicht in die APK packen</h2>
+<pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">answer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ask</span><span class="p">(</span><span class="n">mainModel</span><span class="p">,</span><span class="w"> </span><span class="n">rules</span><span class="p">,</span><span class="w"> </span><span class="n">question</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">.</span><span class="na">getOrElse</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">failure</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mainModel</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FALLBACK_MODEL</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">failure</span>
+<span class="w">        </span><span class="n">ask</span><span class="p">(</span><span class="n">FALLBACK_MODEL</span><span class="p">,</span><span class="w"> </span><span class="n">rules</span><span class="p">,</span><span class="w"> </span><span class="n">question</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span></code></pre>
+<h2 id="s6">Den Schlüssel nicht in die APK packen</h2>
 <p>Jeder kann eine APK entpacken und einen Schlüssel darin auslesen. Lass die Leute ihren eigenen Schlüssel eingeben und speichere ihn verschlüsselt, oder schick die Anfragen über deinen eigenen Server.</p>
-<p><a href="https://github.com/MahmoudAlmasi/SomiMusic/blob/main/app/src/main/java/com/music/bitchord/ai/SomiAiSoundTuner.kt">Vollständiger Quelltext auf GitHub</a></p>
+<p class="source"><a href="https://github.com/MahmoudAlmasi/SomiMusic/blob/main/app/src/main/java/com/music/bitchord/ai/SomiAiSoundTuner.kt">Vollständiger Quelltext auf GitHub</a></p>
+</article>
+<nav class="toc" aria-label="Auf dieser Seite"><h2>Auf dieser Seite</h2><ol><li><a href="#s1">JSON in der Anfrage verlangen</a></li><li><a href="#s2">Die genaue Form in den Regeln zeigen</a></li><li><a href="#s3">Tolerant einlesen</a></li><li><a href="#s4">Die Werte prüfen</a></li><li><a href="#s5">Ein zweites Modell bereithalten</a></li><li><a href="#s6">Den Schlüssel nicht in die APK packen</a></li></ol></nav>
 </main>
+<footer class="foot"><div class="wrap">
+<h2>Hier findest du mich</h2>
+<p><a class="gh" rel="me" href="https://github.com/MahmoudAlmasi">MahmoudAlmasi auf GitHub</a></p>
+<p class="note">Dies ist die Seite des App-Entwicklers Mahmoud Almasi. Den Namen tragen auch andere, darunter ein Arzt in Teheran.</p>
+<div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span class="sig" lang="fa" dir="rtl">محمود الماسی</span><a class="rss" href="/feed.xml">RSS</a></div>
+</div></footer>
 </body>
 </html>

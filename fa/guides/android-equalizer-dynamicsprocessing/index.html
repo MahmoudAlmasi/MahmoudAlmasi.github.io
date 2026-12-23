@@ -7,6 +7,7 @@
 <meta name="description" content="ساخت اکولایزر ۱۰ باند با لیمیتر برای ExoPlayer با DynamicsProcessing اندروید: مرز باندها، فضای خالی صدا و نشست صوتی، همراه کد کاتلین.">
 <meta name="author" content="Mahmoud Almasi">
 <meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#16256A">
 <link rel="canonical" href="https://mahmoudalmasi.github.io/fa/guides/android-equalizer-dynamicsprocessing/">
 <link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/">
 <link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/guides/android-equalizer-dynamicsprocessing/">
@@ -18,9 +19,15 @@
 <meta property="og:title" content="اکولایزر ۱۰ باند برای ExoPlayer با DynamicsProcessing | محمود الماسی">
 <meta property="og:description" content="ساخت اکولایزر ۱۰ باند با لیمیتر برای ExoPlayer با DynamicsProcessing اندروید: مرز باندها، فضای خالی صدا و نشست صوتی، همراه کد کاتلین.">
 <meta property="og:url" content="https://mahmoudalmasi.github.io/fa/guides/android-equalizer-dynamicsprocessing/">
-<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="محمود الماسی، برنامه‌نویس اندروید در فرانکفورت">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
@@ -99,72 +106,83 @@
 }
 </script>
 </head>
-<body class="article">
-<header class="hero slim">
-<nav class="langs"><a class="me" href="/fa/">محمود الماسی</a><a href="/guides/android-equalizer-dynamicsprocessing/" lang="en" hreflang="en">English</a><a href="/de/guides/android-equalizer-dynamicsprocessing/" lang="de" hreflang="de">Deutsch</a><a href="/fa/guides/android-equalizer-dynamicsprocessing/" lang="fa" hreflang="fa" aria-current="page">فارسی</a></nav>
-<h1 class="t">اکولایزر ۱۰ باند برای ExoPlayer با DynamicsProcessing</h1>
-<p class="lead by">نویسنده: <a rel="author" href="/fa/">محمود الماسی</a>. <time datetime="2026-12-23">انتشار: ۲ دی ۱۴۰۵</time></p>
+<body>
+<a class="skip" href="#content">رفتن به متن</a>
+<header class="hero">
+<div class="wrap bar"><a class="brand" href="/fa/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>محمود الماسی</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/fa/#projects">پروژه‌ها</a><a href="/fa/#guides">راهنماها</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="زبان"><a href="/guides/android-equalizer-dynamicsprocessing/" lang="en" hreflang="en">English</a><a href="/de/guides/android-equalizer-dynamicsprocessing/" lang="de" hreflang="de">Deutsch</a><a href="/fa/guides/android-equalizer-dynamicsprocessing/" lang="fa" hreflang="fa" aria-current="page">فارسی</a></nav></div>
+<div class="wrap"><div class="narrow ahead">
+<h1>اکولایزر ۱۰ باند برای ExoPlayer با DynamicsProcessing</h1>
+<p class="by">نویسنده: <a rel="author" href="/fa/">محمود الماسی</a>. <time datetime="2026-12-23">انتشار: ۲ دی ۱۴۰۵</time></p>
+</div></div>
 </header>
-<main class="guide">
-<p class="intro">اندروید از نسخهٔ ۹ (API 28) افکت DynamicsProcessing را دارد. این افکت یک‌جا اکولایزر چندباندی و لیمیتر می‌دهد و به نشست صوتی پلیر وصل می‌شود. کد این راهنما بر پایهٔ موتور صوتی <a href="/fa/somimusic/">SomiMusic</a> است.</p>
-<h2>ساختن افکت</h2>
+<main id="content" class="wrap prose with-toc"><article class="narrow">
+<p class="intro-p">اندروید از نسخهٔ ۹ (API 28) افکت DynamicsProcessing را دارد. این افکت یک‌جا اکولایزر چندباندی و لیمیتر می‌دهد و به نشست صوتی پلیر وصل می‌شود. کد این راهنما بر پایهٔ موتور صوتی <a href="/fa/somimusic/">SomiMusic</a> است.</p>
+<h2 id="s1">ساختن افکت</h2>
 <p>همان اول تعیین می‌کنی افکت چه مرحله‌هایی داشته باشد. برای اکولایزر، مرحلهٔ اول اکولایزر و لیمیتر لازم است. کمپرسور را خاموش بگذار تا فاصلهٔ بخش‌های آرام و بلند حفظ شود.</p>
-<pre dir="ltr" lang="en" tabindex="0"><code>val config = DynamicsProcessing.Config.Builder(
-    DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,
-    2,         // channels
-    true, 10,  // equalizer with ten bands
-    false, 0,  // no compressor
-    false, 0,  // no second equalizer
-    true,      // limiter
-).build()
+<pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DynamicsProcessing</span><span class="p">.</span><span class="na">Config</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span>
+<span class="w">    </span><span class="n">DynamicsProcessing</span><span class="p">.</span><span class="na">VARIANT_FAVOR_FREQUENCY_RESOLUTION</span><span class="p">,</span>
+<span class="w">    </span><span class="m">2</span><span class="p">,</span><span class="w">         </span><span class="c1">// channels</span>
+<span class="w">    </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w">  </span><span class="c1">// equalizer with ten bands</span>
+<span class="w">    </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w">  </span><span class="c1">// no compressor</span>
+<span class="w">    </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w">  </span><span class="c1">// no second equalizer</span>
+<span class="w">    </span><span class="kc">true</span><span class="p">,</span><span class="w">      </span><span class="c1">// limiter</span>
+<span class="p">).</span><span class="na">build</span><span class="p">()</span>
 
-val effect = DynamicsProcessing(0, audioSessionId, config)</code></pre>
-<h2>باندها را با مرز بالایی‌شان تعریف کن</h2>
+<span class="kd">val</span><span class="w"> </span><span class="nv">effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DynamicsProcessing</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">audioSessionId</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">)</span></code></pre>
+<h2 id="s2">باندها را با مرز بالایی‌شان تعریف کن</h2>
 <p>مقدار دوم <code>EqBand</code> وسط باند نیست. <a href="https://developer.android.com/reference/android/media/audiofx/DynamicsProcessing.EqBand">بالاترین فرکانسی است که باند پوشش می‌دهد</a> و هر باند از جایی شروع می‌شود که باند قبلی تمام شده. اگر فرکانس‌های مرکزی معمول را بدهی، همهٔ باندها پایین‌تر از جای درست می‌افتند. پس اول مرز بین هر دو باند همسایه را حساب کن.</p>
-<pre dir="ltr" lang="en" tabindex="0"><code>val centers = floatArrayOf(
-    32f, 64f, 125f, 250f, 500f,
-    1000f, 2000f, 4000f, 8000f, 16000f,
-)
+<pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">centers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">floatArrayOf</span><span class="p">(</span>
+<span class="w">    </span><span class="m">32f</span><span class="p">,</span><span class="w"> </span><span class="m">64f</span><span class="p">,</span><span class="w"> </span><span class="m">125f</span><span class="p">,</span><span class="w"> </span><span class="m">250f</span><span class="p">,</span><span class="w"> </span><span class="m">500f</span><span class="p">,</span>
+<span class="w">    </span><span class="m">1000f</span><span class="p">,</span><span class="w"> </span><span class="m">2000f</span><span class="p">,</span><span class="w"> </span><span class="m">4000f</span><span class="p">,</span><span class="w"> </span><span class="m">8000f</span><span class="p">,</span><span class="w"> </span><span class="m">16000f</span><span class="p">,</span>
+<span class="p">)</span>
 
-val edges = FloatArray(centers.size) { i -&gt;
-    if (i &lt; centers.lastIndex) sqrt(centers[i] * centers[i + 1]) else 20_000f
-}
+<span class="kd">val</span><span class="w"> </span><span class="nv">edges</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FloatArray</span><span class="p">(</span><span class="n">centers</span><span class="p">.</span><span class="na">size</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">centers</span><span class="p">.</span><span class="na">lastIndex</span><span class="p">)</span><span class="w"> </span><span class="n">sqrt</span><span class="p">(</span><span class="n">centers</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">centers</span><span class="o">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="o">]</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="m">20</span><span class="n">_000f</span>
+<span class="p">}</span>
 
-val eq = DynamicsProcessing.Eq(true, true, centers.size)
-gainsDb.forEachIndexed { i, gain -&gt;
-    eq.setBand(i, DynamicsProcessing.EqBand(true, edges[i], gain.coerceIn(-8f, 8f)))
-}
-effect.setPreEqAllChannelsTo(eq)</code></pre>
+<span class="kd">val</span><span class="w"> </span><span class="nv">eq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DynamicsProcessing</span><span class="p">.</span><span class="na">Eq</span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">centers</span><span class="p">.</span><span class="na">size</span><span class="p">)</span>
+<span class="n">gainsDb</span><span class="p">.</span><span class="na">forEachIndexed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">gain</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">eq</span><span class="p">.</span><span class="na">setBand</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">DynamicsProcessing</span><span class="p">.</span><span class="na">EqBand</span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">edges</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">gain</span><span class="p">.</span><span class="na">coerceIn</span><span class="p">(</span><span class="o">-</span><span class="m">8f</span><span class="p">,</span><span class="w"> </span><span class="m">8f</span><span class="p">)))</span>
+<span class="p">}</span>
+<span class="n">effect</span><span class="p">.</span><span class="na">setPreEqAllChannelsTo</span><span class="p">(</span><span class="n">eq</span><span class="p">)</span></code></pre>
 <p>برای فرکانس‌های مرکزی بالا، مرزهای اول حدود ۴۵، ۸۹ و ۱۷۷ هرتز می‌شوند.</p>
-<h2>برای تقویت، جا باز کن</h2>
+<h2 id="s3">برای تقویت، جا باز کن</h2>
 <p>باندی که ۳ دسی‌بل بالا رفته، می‌تواند آهنگ بلند را از حد مجاز بگذراند. ورودی را به اندازهٔ بیشترین تقویت به‌اضافهٔ کمی ذخیره پایین بیاور: برای ۳ دسی‌بل تقویت، پیش‌تقویت می‌شود منفی ۳٫۸ دسی‌بل. آن‌وقت لیمیتر فقط اوج‌های باقی‌مانده را می‌گیرد.</p>
-<pre dir="ltr" lang="en" tabindex="0"><code>val maxBoost = gainsDb.max().coerceAtLeast(0f)
-val preamp = if (maxBoost &gt; 0f) -(maxBoost + 0.8f) else 0f
-effect.setInputGainAllChannelsTo(preamp)
+<pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">maxBoost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gainsDb</span><span class="p">.</span><span class="na">max</span><span class="p">().</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">0f</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">preamp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">maxBoost</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0f</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="p">(</span><span class="n">maxBoost</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">0.8f</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="m">0f</span>
+<span class="n">effect</span><span class="p">.</span><span class="na">setInputGainAllChannelsTo</span><span class="p">(</span><span class="n">preamp</span><span class="p">)</span>
 
-effect.setLimiterAllChannelsTo(
-    DynamicsProcessing.Limiter(
-        true, true, // in use, enabled
-        0,          // link group: both channels together
-        1f, 60f,    // attack and release in ms
-        10f,        // ratio
-        -0.3f,      // threshold in dB
-        0f,         // gain after the limiter
-    )
-)
-effect.enabled = true</code></pre>
-<h2>نشست صوتی را دنبال کن</h2>
+<span class="n">effect</span><span class="p">.</span><span class="na">setLimiterAllChannelsTo</span><span class="p">(</span>
+<span class="w">    </span><span class="n">DynamicsProcessing</span><span class="p">.</span><span class="na">Limiter</span><span class="p">(</span>
+<span class="w">        </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="c1">// in use, enabled</span>
+<span class="w">        </span><span class="m">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// link group: both channels together</span>
+<span class="w">        </span><span class="m">1f</span><span class="p">,</span><span class="w"> </span><span class="m">60f</span><span class="p">,</span><span class="w">    </span><span class="c1">// attack and release in ms</span>
+<span class="w">        </span><span class="m">10f</span><span class="p">,</span><span class="w">        </span><span class="c1">// ratio</span>
+<span class="w">        </span><span class="o">-</span><span class="m">0.3f</span><span class="p">,</span><span class="w">      </span><span class="c1">// threshold in dB</span>
+<span class="w">        </span><span class="m">0f</span><span class="p">,</span><span class="w">         </span><span class="c1">// gain after the limiter</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">effect</span><span class="p">.</span><span class="na">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span></code></pre>
+<h2 id="s4">نشست صوتی را دنبال کن</h2>
 <p>افکت به یک نشست صوتی وصل است. وقتی اپ پلیر تازه می‌سازد، مثلاً برای محو تدریجی بین دو آهنگ، مقدار <code>exoPlayer.audioSessionId</code> ممکن است عوض شود. افکت قبلی را آزاد کن و یکی تازه بساز. ساخت افکت روی بعضی دستگاه‌ها ممکن است خطا بدهد، پس پلیر باید بدون آن هم کار کند.</p>
-<pre dir="ltr" lang="en" tabindex="0"><code>fun attach(sessionId: Int) {
-    if (sessionId &lt;= 0) return
-    effect?.release()
-    effect = null
-    if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.P) return
-    effect = runCatching { DynamicsProcessing(0, sessionId, config) }.getOrNull()
-}</code></pre>
-<h2>درست خاموشش کن</h2>
+<pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">fun</span><span class="w"> </span><span class="nf">attach</span><span class="p">(</span><span class="n">sessionId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sessionId</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="w">    </span><span class="n">effect</span><span class="o">?.</span><span class="na">release</span><span class="p">()</span>
+<span class="w">    </span><span class="n">effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">P</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="w">    </span><span class="n">effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">DynamicsProcessing</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">sessionId</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">)</span><span class="w"> </span><span class="p">}.</span><span class="na">getOrNull</span><span class="p">()</span>
+<span class="p">}</span></code></pre>
+<h2 id="s5">درست خاموشش کن</h2>
 <p>برای صدای دست‌نخورده، به‌جای صفر کردن باندها <code>effect.enabled = false</code> را بگذار. وقتی پخش تمام شد، افکت را آزاد کن.</p>
-<p><a href="https://github.com/MahmoudAlmasi/SomiMusic/blob/main/app/src/main/java/com/music/bitchord/audio/SomiHiResEngine.kt">کد کامل در گیتهاب</a></p>
+<p class="source"><a href="https://github.com/MahmoudAlmasi/SomiMusic/blob/main/app/src/main/java/com/music/bitchord/audio/SomiHiResEngine.kt">کد کامل در گیتهاب</a></p>
+</article>
+<nav class="toc" aria-label="در این صفحه"><h2>در این صفحه</h2><ol><li><a href="#s1">ساختن افکت</a></li><li><a href="#s2">باندها را با مرز بالایی‌شان تعریف کن</a></li><li><a href="#s3">برای تقویت، جا باز کن</a></li><li><a href="#s4">نشست صوتی را دنبال کن</a></li><li><a href="#s5">درست خاموشش کن</a></li></ol></nav>
 </main>
+<footer class="foot"><div class="wrap">
+<h2>مرا اینجا پیدا کن</h2>
+<p><a class="gh" rel="me" href="https://github.com/MahmoudAlmasi">MahmoudAlmasi در گیتهاب</a></p>
+<p class="note">این سایتِ محمود الماسیِ برنامه‌نویس است. این نام را افراد دیگری هم دارند، از جمله پزشکی در تهران.</p>
+<div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span lang="en" dir="ltr">Mahmoud Almasi</span><a class="rss" href="/feed.xml">RSS</a></div>
+</div></footer>
 </body>
 </html>
