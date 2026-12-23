@@ -28,7 +28,8 @@
 <link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){window.__motion||document.documentElement.classList.remove("motion")},4000)}</script>
+<link rel="stylesheet" href="/assets/style.css?v=8291f007">
 <link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
 <script type="application/ld+json">
 {
@@ -98,28 +99,32 @@
 }
 </script>
 </head>
-<body>
+<body class="page">
 <a class="skip" href="#content">Skip to content</a>
-<header class="hero doghi">
+
+<header class="hero doghi" data-scene="dogpage">
+<canvas id="gl" aria-hidden="true"></canvas>
 <div class="wrap bar"><a class="brand" href="/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/#projects">Projects</a><a href="/#guides">Guides</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Language"><a href="/doghiplayer/" lang="en" hreflang="en" aria-current="page">English</a><a href="/de/doghiplayer/" lang="de" hreflang="de">Deutsch</a><a href="/fa/doghiplayer/" lang="fa" hreflang="fa">فارسی</a></nav></div>
 <div class="wrap phead">
-<div class="txt"><h1><span lang="en" dir="ltr">DoghiPlayer</span></h1>
+<div class="txt"><h1><span lang="en" dir="ltr" data-split="chars">DoghiPlayer</span></h1>
 <p class="lead">A dedicated player for Telegram.</p>
 <p class="actions"><a class="btn" href="https://github.com/MahmoudAlmasi/DoghiPlayer">DoghiPlayer source code on GitHub</a></p></div>
 <div class="art"><img src="/assets/doghi.webp" width="331" height="373" alt="DoghiPlayer app icon"></div>
 </div>
 </header>
 <main id="content" class="wrap rows">
-<section><h2>What I changed</h2><div><ul><li>Gave the app its own name, icon, TV banner and splash screen</li><li>Set up the GitHub Actions workflow that builds the APK</li></ul></div></section>
-<section><h2>Credits</h2><div><p>DoghiPlayer is a modified version of <a href="https://github.com/dracu-lah/TMPlayer">TMPlayer</a> by Nevil Krishna K. Modified by <a href="/">Mahmoud Almasi</a> (<span lang="fa" dir="rtl">محمود الماسی</span>) since 22 December 2026.</p>
+<section data-reveal><h2 data-decode>What I changed</h2><div><ul><li>Gave the app its own name, icon, TV banner and splash screen</li><li>Set up the GitHub Actions workflow that builds the APK</li></ul></div></section>
+<section data-reveal><h2 data-decode>Credits</h2><div><p>DoghiPlayer is a modified version of <a href="https://github.com/dracu-lah/TMPlayer">TMPlayer</a> by Nevil Krishna K. Modified by <a href="/">Mahmoud Almasi</a> (<span lang="fa" dir="rtl">محمود الماسی</span>) since 22 December 2026.</p>
 <p>Free software under the GNU General Public License, version 3 or later. DoghiPlayer is unofficial and is not affiliated with Telegram.</p>
 <p><a href="https://github.com/MahmoudAlmasi/DoghiPlayer">DoghiPlayer source code on GitHub</a></p></div></section>
 </main>
 <footer class="foot"><div class="wrap">
-<h2>Find me</h2>
+<h2 data-decode>Find me</h2>
 <p><a class="gh" rel="me" href="https://github.com/MahmoudAlmasi">MahmoudAlmasi on GitHub</a></p>
 <p class="note">This is the site of Mahmoud Almasi the app developer. Several other people share the name, including a physician in Tehran.</p>
 <div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span class="sig" lang="fa" dir="rtl">محمود الماسی</span><a class="rss" href="/feed.xml">RSS</a></div>
 </div></footer>
+<script src="/assets/gem.js?v=6f547065" defer></script>
+<script src="/assets/motion.js?v=f69caf24" defer></script>
 </body>
 </html>

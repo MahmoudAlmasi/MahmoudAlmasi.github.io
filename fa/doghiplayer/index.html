@@ -29,7 +29,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){window.__motion||document.documentElement.classList.remove("motion")},4000)}</script>
+<link rel="stylesheet" href="/assets/style.css?v=8291f007">
 <link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
 <script type="application/ld+json">
 {
@@ -99,28 +100,32 @@
 }
 </script>
 </head>
-<body>
+<body class="page">
 <a class="skip" href="#content">رفتن به متن</a>
-<header class="hero doghi">
+
+<header class="hero doghi" data-scene="dogpage">
+<canvas id="gl" aria-hidden="true"></canvas>
 <div class="wrap bar"><a class="brand" href="/fa/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>محمود الماسی</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/fa/#projects">پروژه‌ها</a><a href="/fa/#guides">راهنماها</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="زبان"><a href="/doghiplayer/" lang="en" hreflang="en">English</a><a href="/de/doghiplayer/" lang="de" hreflang="de">Deutsch</a><a href="/fa/doghiplayer/" lang="fa" hreflang="fa" aria-current="page">فارسی</a></nav></div>
 <div class="wrap phead">
-<div class="txt"><h1><span lang="en" dir="ltr">DoghiPlayer</span></h1>
+<div class="txt"><h1><span lang="en" dir="ltr" data-split="chars">DoghiPlayer</span></h1>
 <p class="lead">پلیر اختصاصی برای تلگرام.</p>
 <p class="actions"><a class="btn" href="https://github.com/MahmoudAlmasi/DoghiPlayer">کد DoghiPlayer در گیتهاب</a></p></div>
 <div class="art"><img src="/assets/doghi.webp" width="331" height="373" alt="آیکون اپ DoghiPlayer"></div>
 </div>
 </header>
 <main id="content" class="wrap rows">
-<section><h2>چه چیزی را تغییر داده‌ام</h2><div><ul><li>نام، آیکون، بنر تلویزیون و صفحهٔ شروع اختصاصی</li><li>گردش‌کار GitHub Actions که فایل APK را می‌سازد</li></ul></div></section>
-<section><h2>منبع و مجوز</h2><div><p>DoghiPlayer نسخهٔ تغییریافتهٔ <a href="https://github.com/dracu-lah/TMPlayer">TMPlayer</a> نوشتهٔ Nevil Krishna K است. تغییرات از <a href="/fa/">محمود الماسی</a> (<span lang="en" dir="ltr">Mahmoud Almasi</span>)، از ۲۲ دسامبر ۲۰۲۶.</p>
+<section data-reveal><h2 data-decode>چه چیزی را تغییر داده‌ام</h2><div><ul><li>نام، آیکون، بنر تلویزیون و صفحهٔ شروع اختصاصی</li><li>گردش‌کار GitHub Actions که فایل APK را می‌سازد</li></ul></div></section>
+<section data-reveal><h2 data-decode>منبع و مجوز</h2><div><p>DoghiPlayer نسخهٔ تغییریافتهٔ <a href="https://github.com/dracu-lah/TMPlayer">TMPlayer</a> نوشتهٔ Nevil Krishna K است. تغییرات از <a href="/fa/">محمود الماسی</a> (<span lang="en" dir="ltr">Mahmoud Almasi</span>)، از ۲۲ دسامبر ۲۰۲۶.</p>
 <p>نرم‌افزار آزاد با مجوز GNU GPL نسخهٔ ۳ یا جدیدتر. DoghiPlayer غیررسمی است و وابسته به تلگرام نیست.</p>
 <p><a href="https://github.com/MahmoudAlmasi/DoghiPlayer">کد DoghiPlayer در گیتهاب</a></p></div></section>
 </main>
 <footer class="foot"><div class="wrap">
-<h2>مرا اینجا پیدا کن</h2>
+<h2 data-decode>مرا اینجا پیدا کن</h2>
 <p><a class="gh" rel="me" href="https://github.com/MahmoudAlmasi">MahmoudAlmasi در گیتهاب</a></p>
 <p class="note">این سایتِ محمود الماسیِ برنامه‌نویس است. این نام را افراد دیگری هم دارند، از جمله پزشکی در تهران.</p>
 <div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span lang="en" dir="ltr">Mahmoud Almasi</span><a class="rss" href="/feed.xml">RSS</a></div>
 </div></footer>
+<script src="/assets/gem.js?v=6f547065" defer></script>
+<script src="/assets/motion.js?v=f69caf24" defer></script>
 </body>
 </html>

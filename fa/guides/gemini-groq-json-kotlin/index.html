@@ -29,7 +29,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){window.__motion||document.documentElement.classList.remove("motion")},4000)}</script>
+<link rel="stylesheet" href="/assets/style.css?v=8291f007">
 <link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
 <script type="application/ld+json">
 {
@@ -106,18 +107,21 @@
 }
 </script>
 </head>
-<body>
+<body class="page">
 <a class="skip" href="#content">رفتن به متن</a>
-<header class="hero">
+
+<header class="hero" data-scene="guide">
+<canvas id="gl" aria-hidden="true"></canvas>
 <div class="wrap bar"><a class="brand" href="/fa/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>محمود الماسی</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/fa/#projects">پروژه‌ها</a><a href="/fa/#guides">راهنماها</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="زبان"><a href="/guides/gemini-groq-json-kotlin/" lang="en" hreflang="en">English</a><a href="/de/guides/gemini-groq-json-kotlin/" lang="de" hreflang="de">Deutsch</a><a href="/fa/guides/gemini-groq-json-kotlin/" lang="fa" hreflang="fa" aria-current="page">فارسی</a></nav></div>
 <div class="wrap"><div class="narrow ahead">
-<h1>گرفتن JSON قابل‌اعتماد از Gemini و Groq در اپ کاتلین</h1>
+<h1 data-split="words">گرفتن JSON قابل‌اعتماد از Gemini و Groq در اپ کاتلین</h1>
 <p class="by">نویسنده: <a rel="author" href="/fa/">محمود الماسی</a>. <time datetime="2026-12-23">انتشار: ۲ دی ۱۴۰۵</time></p>
+<div class="gemspot" aria-hidden="true"></div>
 </div></div>
 </header>
 <main id="content" class="wrap prose with-toc"><article class="narrow">
 <p class="intro-p">مدل زبانی متن می‌نویسد، ولی اپ تو داده لازم دارد. با این پنج گام، جواب به شیئی تبدیل می‌شود که می‌توانی از آن استفاده کنی. کد کوتاه‌شده و از <a href="/fa/somimusic/">SomiMusic</a> است؛ این اپ از Gemini یا Groq منحنی اکولایزری می‌خواهد که به آهنگ بخورد.</p>
-<h2 id="s1">در خود درخواست JSON بخواه</h2>
+<h2 id="s1" data-decode>در خود درخواست JSON بخواه</h2>
 <p>هر دو سرویس تنظیمی برای این کار دارند: در Gemini گزینهٔ <code>responseMimeType</code> و در Groq گزینهٔ <code>response_format</code>. برای داده، دمای پایین بهتر از دمای بالا جواب می‌دهد.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="c1">// Gemini</span>
 <span class="n">GeminiRequest</span><span class="p">(</span>
@@ -133,7 +137,7 @@
 <span class="w">    </span><span class="n">responseFormat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GroqFormat</span><span class="p">(</span><span class="s">"json_object"</span><span class="p">),</span>
 <span class="w">    </span><span class="n">temperature</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.35</span><span class="p">,</span>
 <span class="p">)</span></code></pre>
-<h2 id="s2">شکل دقیق جواب را در قاعده‌ها نشان بده</h2>
+<h2 id="s2" data-decode>شکل دقیق جواب را در قاعده‌ها نشان بده</h2>
 <p>آن تنظیم فقط تضمین می‌کند جواب JSON باشد، نه JSON مورد نظر تو. در پیام سیستم یک نمونهٔ کامل بگذار، با نام همهٔ فیلدها و حد مقدارها.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code>Return ONLY valid JSON:
 {
@@ -141,7 +145,7 @@
   "gainsDb": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 }
 gainsDb MUST contain exactly 10 numbers between -6.0 and +6.0.</code></pre>
-<h2 id="s3">با مدارا بخوان</h2>
+<h2 id="s3" data-decode>با مدارا بخوان</h2>
 <p>بعضی جواب‌ها باز هم داخل بلوک کد مارک‌داون می‌آیند یا یک فیلد اضافه دارند. قاب را بردار و بگذار پارسر چیزی را که نمی‌شناسد نادیده بگیرد.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Json</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">ignoreUnknownKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
@@ -155,28 +159,30 @@ gainsDb MUST contain exactly 10 numbers between -6.0 and +6.0.</code></pre>
 <span class="w">    </span><span class="p">.</span><span class="na">trim</span><span class="p">()</span>
 
 <span class="kd">val</span><span class="w"> </span><span class="nv">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">.</span><span class="na">decodeFromString</span><span class="o">&lt;</span><span class="n">SoundProfile</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cleaned</span><span class="p">)</span></code></pre>
-<h2 id="s4">مقدارها را بررسی کن</h2>
+<h2 id="s4" data-decode>مقدارها را بررسی کن</h2>
 <p>JSON درست هم می‌تواند مقدار غلط داشته باشد. پیش از رسیدن داده به بقیهٔ اپ، طول فهرست‌ها را بررسی و عددها را محدود کن. اینجا یک عدد غلط، بلندی صدا را در گوش کاربر عوض می‌کند.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="n">require</span><span class="p">(</span><span class="n">profile</span><span class="p">.</span><span class="na">gainsDb</span><span class="p">.</span><span class="na">size</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"Wrong number of bands"</span><span class="w"> </span><span class="p">}</span>
 <span class="kd">val</span><span class="w"> </span><span class="nv">safe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">gainsDb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="na">gainsDb</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">coerceIn</span><span class="p">(</span><span class="o">-</span><span class="m">6f</span><span class="p">,</span><span class="w"> </span><span class="m">6f</span><span class="p">)</span><span class="w"> </span><span class="p">})</span></code></pre>
-<h2 id="s5">یک مدل دوم آماده داشته باش</h2>
+<h2 id="s5" data-decode>یک مدل دوم آماده داشته باش</h2>
 <p>گاهی مدل‌ها شلوغ‌اند و نام‌های قدیمی هم از کار می‌افتند. اگر درخواست اول شکست خورد، یک بار با مدل دوم امتحان کن. بعد از آن خطا را نشان بده.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">answer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ask</span><span class="p">(</span><span class="n">mainModel</span><span class="p">,</span><span class="w"> </span><span class="n">rules</span><span class="p">,</span><span class="w"> </span><span class="n">question</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="p">.</span><span class="na">getOrElse</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">failure</span><span class="w"> </span><span class="o">-&gt;</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mainModel</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FALLBACK_MODEL</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">failure</span>
 <span class="w">        </span><span class="n">ask</span><span class="p">(</span><span class="n">FALLBACK_MODEL</span><span class="p">,</span><span class="w"> </span><span class="n">rules</span><span class="p">,</span><span class="w"> </span><span class="n">question</span><span class="p">)</span>
 <span class="w">    </span><span class="p">}</span></code></pre>
-<h2 id="s6">کلیدت را داخل APK نگذار</h2>
+<h2 id="s6" data-decode>کلیدت را داخل APK نگذار</h2>
 <p>هر کسی می‌تواند APK را باز کند و کلید داخلش را بخواند. بگذار هر کس کلید خودش را وارد کند و آن را رمزشده ذخیره کن، یا درخواست‌ها را از سرور خودت بفرست.</p>
 <p class="source"><a href="https://github.com/MahmoudAlmasi/SomiMusic/blob/main/app/src/main/java/com/music/bitchord/ai/SomiAiSoundTuner.kt">کد کامل در گیتهاب</a></p>
 </article>
 <nav class="toc" aria-label="در این صفحه"><h2>در این صفحه</h2><ol><li><a href="#s1">در خود درخواست JSON بخواه</a></li><li><a href="#s2">شکل دقیق جواب را در قاعده‌ها نشان بده</a></li><li><a href="#s3">با مدارا بخوان</a></li><li><a href="#s4">مقدارها را بررسی کن</a></li><li><a href="#s5">یک مدل دوم آماده داشته باش</a></li><li><a href="#s6">کلیدت را داخل APK نگذار</a></li></ol></nav>
 </main>
 <footer class="foot"><div class="wrap">
-<h2>مرا اینجا پیدا کن</h2>
+<h2 data-decode>مرا اینجا پیدا کن</h2>
 <p><a class="gh" rel="me" href="https://github.com/MahmoudAlmasi">MahmoudAlmasi در گیتهاب</a></p>
 <p class="note">این سایتِ محمود الماسیِ برنامه‌نویس است. این نام را افراد دیگری هم دارند، از جمله پزشکی در تهران.</p>
 <div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span lang="en" dir="ltr">Mahmoud Almasi</span><a class="rss" href="/feed.xml">RSS</a></div>
 </div></footer>
+<script src="/assets/gem.js?v=6f547065" defer></script>
+<script src="/assets/motion.js?v=f69caf24" defer></script>
 </body>
 </html>
