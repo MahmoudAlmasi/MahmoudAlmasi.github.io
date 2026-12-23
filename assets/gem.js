@@ -65,23 +65,127 @@ const PLANES = brilliant(), MIDS = middles(PLANES);
 
 /* ---------- shaders ---------- */
 const ENV = `
-uniform float uTime;
-uniform vec3 uL[4];
-float box(vec3 d, vec3 l, float s){ return smoothstep(1.0 - s, 1.0 - s * 0.55, dot(d, l)); }
-vec3 env(vec3 d){
-  float y = d.y, az = atan(d.x, d.z);
-  vec3 c = mix(vec3(0.012, 0.016, 0.075), vec3(0.10, 0.15, 0.48), smoothstep(-0.7, 0.9, y));
-  c += vec3(0.80, 0.88, 1.0) * 1.15 * smoothstep(0.55, 0.95, sin(az * 7.0 + uTime * 0.22 + y * 2.0)) * smoothstep(-0.2, 0.2, y) * smoothstep(0.98, 0.45, y);
-  c += vec3(0.45, 0.60, 1.0) * 0.8 * smoothstep(0.65, 1.0, sin(az * 3.0 - uTime * 0.17) * sin(y * 7.0 + 1.0));
-  c += vec3(1.00, 0.97, 0.93) * 3.8 * box(d, uL[0], 0.11);
-  c += vec3(0.85, 0.90, 1.00) * 2.4 * box(d, uL[1], 0.20);
-  c += vec3(1.00, 0.60, 0.10) * 3.0 * box(d, uL[2], 0.17);
-  c += vec3(0.18, 0.72, 1.00) * 2.4 * box(d, uL[3], 0.21);
-  return c;
-}
+uniform samplerCube uEnv;
+uniform mat3 uEnvRot;
+vec3 env(vec3 d){ vec3 e = texture(uEnv, uEnvRot * d).rgb; e = min(e * e, vec3(0.995)); return e / (1.0 - e); }
 vec3 tone(vec3 c){ c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14); return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2)); }
 float schlick(float c){ return 0.172 + 0.828 * pow(1.0 - c, 5.0); }
 `;
+/* ---------- a jeweller's photo studio, painted once into a cube map ---------- */
+const STUDIO_FS = `
+uniform int uFace; uniform float uSize; out vec4 o;
+float panel(vec3 d, vec3 c, vec2 h, float soft){
+  float k = dot(d, c); if (k <= 0.05) return 0.0;
+  vec3 u = normalize(cross(abs(c.y) > 0.95 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0), c)), v = cross(c, u);
+  vec2 q = 1.0 - smoothstep(h - soft, h + soft, abs(vec2(dot(d, u), dot(d, v)) / k));
+  return q.x * q.y;
+}
+float lamp(vec3 d, vec3 c, float a){ return smoothstep(cos(a), cos(a * 0.55), dot(d, c)); }
+vec3 studio(vec3 d){
+  vec3 c = mix(vec3(0.010, 0.012, 0.022), vec3(0.11, 0.125, 0.17), smoothstep(-0.3, 1.0, d.y));
+  c += vec3(1.00, 0.98, 0.95) * 1.5 * panel(d, normalize(vec3(0.05, 1.0, 0.15)), vec2(0.46, 0.34), 0.20);
+  c *= 1.0 - 0.75 * panel(d, normalize(vec3(-0.16, 1.0, 0.02)), vec2(0.07, 0.60), 0.03) - 0.70 * panel(d, normalize(vec3(0.30, 1.0, 0.30)), vec2(0.60, 0.05), 0.02);
+  c += vec3(1.00, 0.94, 0.86) * 4.2 * panel(d, normalize(vec3(-0.78, 0.42, 0.46)), vec2(0.20, 0.30), 0.035);
+  c += vec3(0.80, 0.89, 1.00) * 2.8 * panel(d, normalize(vec3(0.86, 0.12, 0.42)), vec2(0.10, 0.48), 0.025);
+  c += vec3(1.00, 1.00, 1.00) * 5.0 * panel(d, normalize(vec3(-0.52, 0.12, -0.84)), vec2(0.045, 0.62), 0.012);
+  c += vec3(0.62, 0.78, 1.00) * 4.5 * panel(d, normalize(vec3(0.62, 0.32, -0.72)), vec2(0.035, 0.50), 0.010);
+  c += vec3(1.00, 0.66, 0.28) * 1.6 * panel(d, normalize(vec3(0.35, -0.55, -0.75)), vec2(0.30, 0.06), 0.03);
+  c += vec3(0.90, 0.93, 0.97) * 0.8 * panel(d, normalize(vec3(0.10, -0.75, 0.66)), vec2(0.50, 0.16), 0.10);
+  for (int i = 0; i < 56; i++) {                       // small hard lamps: sparkle and fire come from these
+    float f = float(i), y = 0.97 - f / 56.0 * 1.35, r = sqrt(1.0 - y * y), a = f * 2.39996 + 0.7;
+    vec3 tint = mix(vec3(1.0, 0.84, 0.62), vec3(0.76, 0.87, 1.0), fract(f * 0.37));
+    c += tint * (14.0 + 46.0 * fract(f * 0.618)) * lamp(d, vec3(cos(a) * r, y, sin(a) * r), 0.028 + 0.022 * fract(f * 0.771));
+  }
+  c += vec3(0.86, 0.90, 1.00) * 0.55 * smoothstep(0.35, 0.75, dot(d, normalize(vec3(0.0, 0.25, 1.0)))) * smoothstep(0.1, 0.6, sin(atan(d.y, d.x) * 6.0));   // a ring of soft boxes around the lens
+  c *= 1.0 - 0.93 * panel(d, normalize(vec3(0.0, 0.08, 1.0)), vec2(0.26, 0.26), 0.06);    // the camera itself
+  c *= 1.0 - 0.80 * panel(d, normalize(vec3(-1.0, -0.12, -0.12)), vec2(0.55, 0.11), 0.04); // black cards give contrast
+  c *= 1.0 - 0.80 * panel(d, normalize(vec3(0.92, 0.55, -0.12)), vec2(0.11, 0.60), 0.04);
+  c *= 1.0 - 0.65 * panel(d, normalize(vec3(0.05, -0.30, -0.95)), vec2(0.45, 0.10), 0.05);
+  return c;
+}
+void main(){
+  vec2 p = gl_FragCoord.xy / uSize * 2.0 - 1.0;
+  vec3 d = uFace == 0 ? vec3(1.0, -p.y, -p.x) : uFace == 1 ? vec3(-1.0, -p.y, p.x) : uFace == 2 ? vec3(p.x, 1.0, p.y)
+         : uFace == 3 ? vec3(p.x, -1.0, -p.y) : uFace == 4 ? vec3(p.x, -p.y, 1.0) : vec3(-p.x, -p.y, -1.0);
+  vec3 c = studio(normalize(d));
+  o = vec4(sqrt(c / (1.0 + c)), 1.0);
+}`;
+const TRI_VS = `
+out vec2 vUv;
+void main(){ vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); vUv = p; gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
+const BRIGHT_FS = `
+uniform sampler2D uA; uniform vec2 uStep; uniform float uCut; in vec2 vUv; out vec4 o;
+void main(){
+  vec3 s = (texture(uA, vUv + uStep).rgb + texture(uA, vUv - uStep).rgb + texture(uA, vUv + vec2(uStep.x, -uStep.y)).rgb + texture(uA, vUv + vec2(-uStep.x, uStep.y)).rgb) * 0.25;
+  o = vec4(s * smoothstep(uCut, uCut + 0.14, max(s.r, max(s.g, s.b))), 1.0);
+}`;
+const BLUR_FS = `
+uniform sampler2D uA; uniform vec2 uStep; in vec2 vUv; out vec4 o;
+void main(){
+  vec3 s = texture(uA, vUv).rgb * 0.227;
+  s += (texture(uA, vUv + uStep * 1.385).rgb + texture(uA, vUv - uStep * 1.385).rgb) * 0.316;
+  s += (texture(uA, vUv + uStep * 3.231).rgb + texture(uA, vUv - uStep * 3.231).rgb) * 0.070;
+  o = vec4(s, 1.0);
+}`;
+const GLOW_FS = `
+uniform sampler2D uA, uB, uC; in vec2 vUv; out vec4 o;
+void main(){                                   // bloom near and far, plus the sideways streak of a cinema lens
+  vec3 g = texture(uA, vUv).rgb * 0.42 + texture(uB, vUv).rgb * 0.60 + texture(uC, vUv).rgb * vec3(0.42, 0.62, 1.0) * 1.15;
+  o = vec4(g, min(1.0, max(g.r, max(g.g, g.b)) * 0.5));
+}`;
+// a faint mirror image of everything above the floor line: the stone floats over polished black glass
+const MIRROR_FS = `
+uniform sampler2D uA; uniform vec4 uM; uniform float uK; uniform vec2 uRes; in vec2 vUv; out vec4 o;
+void main(){                                   // uM: floor height, centre, half width, fade depth (all in pixels)
+  vec2 px = vUv * uRes;
+  float below = uM.x - px.y; if (below <= 0.0) discard;
+  float fade = exp(-below / uM.w) * smoothstep(0.0, uM.w * 0.7, below) * (1.0 - smoothstep(uM.z * 0.5, uM.z * 1.2, abs(px.x - uM.y))) * uK * 1.6;
+  if (fade < 0.004) discard;
+  vec2 q = vec2(px.x + sin(below * 0.09) * 1.4, uM.x + below), e = vec2(1.0 + below * 0.03);
+  vec3 c = (texture(uA, q / uRes).rgb * 2.0 + texture(uA, (q + e) / uRes).rgb + texture(uA, (q - e) / uRes).rgb + texture(uA, (q + e * vec2(-2.0, 2.0)) / uRes).rgb) / 5.0;
+  c *= fade;
+  o = vec4(c, max(c.r, max(c.g, c.b)) * 0.3);
+}`;
+// beams of light standing behind the stone
+const RAYS_VS = `
+uniform mat4 uVP; uniform vec3 uCenter; uniform float uR;
+out vec2 vQ;
+void main(){
+  vec2 q = vec2(float((gl_VertexID & 1) * 2 - 1), float((gl_VertexID >> 1) * 2 - 1));
+  vQ = q; gl_Position = uVP * vec4(uCenter + vec3(q * uR, 0.0), 1.0);
+}`;
+const RAYS_FS = `
+in vec2 vQ; out vec4 o; uniform float uTime, uK;
+void main(){
+  float r = length(vQ); if (r > 1.0) discard;
+  float a = atan(vQ.y, vQ.x);
+  float beam = pow(0.5 + 0.5 * sin(a * 11.0 + uTime * 0.23), 7.0) * 0.55 + pow(0.5 + 0.5 * sin(a * 19.0 - uTime * 0.15 + 1.7), 12.0) * 0.6
+             + pow(0.5 + 0.5 * sin(a * 5.0 + uTime * 0.09 + 4.0), 3.0) * 0.3;
+  beam *= 0.72 + 0.28 * sin(a * 3.0 - uTime * 0.11 + 2.0);
+  float fall = smoothstep(1.0, 0.12, r) * smoothstep(0.04, 0.32, r), halo = exp(-r * r * 9.0);
+  float k = (beam * fall * 0.15 + halo * 0.14) * uK;
+  vec3 col = mix(vec3(0.40, 0.54, 1.0), vec3(0.86, 0.92, 1.0), halo);
+  o = vec4(col * k, k * 0.35);
+}`;
+// the light the facets throw into the room: small patches of colour on the wall behind and the floor below
+const SPOT_VS = `
+in vec4 aP, aC;                               // aP: place and size (negative: on the floor); aC: direction, shift, rainbow, strength
+uniform mat4 uVP; out vec2 vQ; out vec4 vC;
+void main(){
+  vec2 q = vec2(float((gl_VertexID & 1) * 2 - 1), float((gl_VertexID >> 1) * 2 - 1));
+  float c = cos(aC.x), s = sin(aC.x), w = abs(aP.w);
+  vec2 p = mat2(c, s, -s, c) * (q * vec2(1.0 + aC.z * 0.9, 0.5)) * w;
+  vec3 at = aP.w < 0.0 ? aP.xyz + vec3(p.x * 1.6, 0.0, p.y * 3.0) : aP.xyz + vec3(p, 0.0);
+  vQ = q; vC = aC; gl_Position = uVP * vec4(at, 1.0);
+}`;
+const SPOT_FS = `
+in vec2 vQ; in vec4 vC; out vec4 o;
+void main(){
+  float d = mix(length(vQ), abs(vQ.x) + abs(vQ.y), 0.45); if (d > 1.0) discard;
+  float a = vC.w * smoothstep(1.0, 0.15, d), x = vQ.x * 0.62 + 0.5 + vC.y;
+  vec3 spectrum = clamp(vec3(1.5 - abs(x * 4.0 - 1.0), 1.5 - abs(x * 4.0 - 2.0), 1.5 - abs(x * 4.0 - 3.0)), 0.0, 1.0);
+  o = vec4(mix(vec3(0.90, 0.95, 1.0), spectrum, vC.z) * a, a * 0.25);
+}`;
 const GEM_VS = `
 uniform mat4 uVP; uniform vec3 uCenter; uniform float uRadius;
 out vec3 vW;
@@ -97,7 +201,7 @@ uniform mat3 uRot;
 uniform mat4 uVP;
 uniform vec3 uCam, uCenter, uAbsorb;
 uniform float uScale, uFire, uAlpha;
-uniform int uBounce;
+uniform int uBounce, uStep;
 in vec3 vW;
 out vec4 o;
 ${ENV}
@@ -123,7 +227,7 @@ void main(){
   float F = schlick(clamp(dot(-d, n), 0.0, 1.0));
   vec3 col = F * env(uRot * reflect(d, n));
   vec3 dir = refract(d, n, 1.0 / 2.42), thr = vec3(1.0 - F);
-  for (int k = 0; k < 6; k++) {
+  for (int k = 0; k < 8; k++) {
     if (k >= uBounce) break;
     float te = 1e9; vec3 m = vec3(0.0, 1.0, 0.0);
     for (int i = 0; i < N; i++) {
@@ -138,19 +242,25 @@ void main(){
     p += dir * te;
     thr *= exp(-uAbsorb * te);
     vec3 g = refract(dir, -m, 2.43);
-    if (dot(g, g) > 0.0) {                       // light gets out here: split it into colours
-      vec3 r = refract(dir, -m, 2.43 - 0.075 * uFire), bl = refract(dir, -m, 2.43 + 0.095 * uFire);
-      if (dot(bl, bl) == 0.0) bl = g;
+    if (dot(g, g) > 0.0) {                       // light gets out here: split it into the spectrum
+      vec3 sum = vec3(0.0);
+      for (int j = 0; j < 5; j += uStep) {         // five colours on a big screen, three on a phone
+        vec3 r = refract(dir, -m, 2.43 + (float(j) - 2.0) * 0.028 * uFire);
+        vec3 w = uStep == 2 ? vec3(float(j == 0), float(j == 2), float(j == 4))
+          : j == 0 ? vec3(0.58, 0.0, 0.0) : j == 1 ? vec3(0.34, 0.24, 0.0) : j == 2 ? vec3(0.08, 0.52, 0.08) : j == 3 ? vec3(0.0, 0.24, 0.34) : vec3(0.0, 0.0, 0.58);
+        sum += w * env(uRot * (dot(r, r) > 0.0 ? r : g));
+      }
       float Fo = schlick(clamp(dot(g, m), 0.0, 1.0));
-      col += thr * (1.0 - Fo) * vec3(env(uRot * r).r, env(uRot * g).g, env(uRot * bl).b);
+      col += thr * (1.0 - Fo) * sum;
       thr *= Fo;
+      if (max(thr.r, max(thr.g, thr.b)) < 0.02) break;   // nothing left worth tracing
     }
     dir = reflect(dir, m);
   }
-  col += thr * env(uRot * dir) * 0.75;
+  col += thr * env(uRot * dir) * 0.6;
   vec4 clip = uVP * vec4(uCenter + uRot * hit * uScale, 1.0);
   gl_FragDepth = clip.z / clip.w * 0.5 + 0.5;
-  o = vec4(tone(col * 0.92) * uAlpha, uAlpha);
+  o = vec4(tone(col * 1.05) * uAlpha, uAlpha);
 }`;
 const SHARD_VS = `
 in vec3 aPos, aNor;
@@ -174,9 +284,10 @@ void main(){
   vec3 n = normalize(vN), v = normalize(uCam - vW);
   if (dot(n, v) < 0.0) n = -n;
   float c = clamp(dot(n, v), 0.0, 1.0), F = schlick(c);
-  vec3 col = env(reflect(-v, n)) * (F + 0.3) + env(refract(-v, n, 0.66)) * vC.rgb * 1.4 + vC.rgb * (0.12 + 0.7 * pow(1.0 - c, 2.0));
+  vec3 tint = mix(vec3(dot(vC.rgb, vec3(0.3, 0.5, 0.2))), vC.rgb, 0.5) + 0.1;
+  vec3 col = env(reflect(-v, n)) * (F + 0.75) + vec3(env(refract(-v, n, 0.68)).r, env(refract(-v, n, 0.655)).g, env(refract(-v, n, 0.63)).b) * tint * 1.6 + tint * 0.08;
   float far = clamp((-vW.z - 0.8) / 5.0, 0.0, 1.0), a = vC.a * (1.0 - far * 0.5);
-  o = vec4(mix(tone(col), vec3(0.09, 0.13, 0.33), far * 0.62) * a, a);
+  o = vec4(mix(tone(col), vec3(0.05, 0.07, 0.2), far * 0.55) * a, a);
 }`;
 // soft shapes: out-of-focus crystals in front of everything and the pool of light under the stone
 const SOFT_VS = `
@@ -193,19 +304,20 @@ const SOFT_FS = `
 in vec2 vQ; in vec4 vC; in vec2 vK; out vec4 o;
 void main(){
   bool round = vK.y > 0.5;
-  float d = round ? length(vQ) : abs(vQ.x) + abs(vQ.y);
+  vec2 h = abs(vQ);
+  float d = round ? length(vQ) : max(h.x * 0.866 + h.y * 0.5, h.y);
   if (d > 1.0) discard;
   float a = vC.a * smoothstep(1.0, 1.0 - vK.x, d);
-  if (!round) a *= 0.8 + 0.5 * smoothstep(0.35, 0.0, abs(d - 0.78)) + 0.25 * smoothstep(-0.6, 0.6, vQ.y - vQ.x);
+  if (!round) a *= 0.55 + 0.4 * smoothstep(0.72, 0.9, d);
   o = vec4(vC.rgb * a, a);
 }`;
 const DUST_VS = `
 in vec4 aD;
-uniform mat4 uVP; uniform float uTime, uPx;
+uniform mat4 uVP; uniform float uTime, uPx, uScroll;
 out float vA;
 void main(){
   vec3 p = aD.xyz;
-  p.y = mod(p.y + uTime * (0.04 + 0.08 * fract(aD.w * 5.7)) + 5.0, 10.0) - 5.0;
+  p.y = mod(p.y + uTime * (0.04 + 0.08 * fract(aD.w * 5.7)) + uScroll + 5.0, 10.0) - 5.0;
   p.x += cos(uTime * 0.13 + aD.w * 12.0) * 0.15;
   gl_Position = uVP * vec4(p, 1.0);
   gl_PointSize = (1.5 + 4.5 * fract(aD.w * 7.3)) * uPx * 9.0 / gl_Position.w;
@@ -226,15 +338,23 @@ out vec2 vQ; out float vI;
 void main(){
   vec2 q = vec2(float((gl_VertexID & 1) * 2 - 1), float((gl_VertexID >> 1) * 2 - 1));
   vec4 c = uVP * vec4(aG.xyz, 1.0);
-  c.xy += q * (16.0 + 52.0 * aG.w) * uPx * 2.0 / uRes * c.w;
+  c.xy += q * (26.0 + 84.0 * aG.w) * uPx * 2.0 / uRes * c.w;
   gl_Position = c; vQ = q; vI = aG.w;
 }`;
 const GLINT_FS = `
 in vec2 vQ; in float vI; out vec4 o;
 void main(){
-  float a = max(0.0, 1.0 - length(vQ * vec2(14.0, 1.0))) + max(0.0, 1.0 - length(vQ * vec2(1.0, 14.0))) + max(0.0, 1.0 - length(vQ) * 3.5) * 0.8;
-  a = clamp(a * vI, 0.0, 1.0);
-  o = vec4(vec3(1.0, 0.95, 0.88) * a, a);
+  float r2 = dot(vQ, vQ), r = sqrt(r2);
+  float a = exp(-r2 * 130.0) + 0.22 * exp(-r * 8.0);
+  for (int i = 0; i < 3; i++) {
+    float t = 0.26 + float(i) * 1.0472;
+    vec2 p = mat2(cos(t), -sin(t), sin(t), cos(t)) * vQ;
+    a += 0.22 * exp(-abs(p.y) * 120.0) * exp(-abs(p.x) * 3.6);
+  }
+  float ring = exp(-pow((r - 0.4) * 15.0, 2.0)) * 0.09;
+  vec3 c = vec3(1.0, 0.97, 0.93) * a + (0.5 + 0.5 * cos(6.2831 * (r * 2.4 + vec3(0.0, 0.33, 0.67)))) * ring;
+  c *= clamp(vI, 0.0, 1.0) * (1.0 - smoothstep(0.75, 1.0, r));
+  o = vec4(c, max(c.r, max(c.g, c.b)) * 0.6);
 }`;
 
 function program(vs, fs) {
@@ -255,11 +375,76 @@ function program(vs, fs) {
   }
   return {p, u};
 }
-let gem, shardP, dustP, glintP, softP;
+let gem, shardP, dustP, glintP, softP, raysP, spotP, mirrorP, studioP, brightP, blurP, glowP;
 try {
   gem = program(GEM_VS, GEM_FS); shardP = program(SHARD_VS, SHARD_FS);
   dustP = program(DUST_VS, DUST_FS); glintP = program(GLINT_VS, GLINT_FS); softP = program(SOFT_VS, SOFT_FS);
+  raysP = program(RAYS_VS, RAYS_FS); spotP = program(SPOT_VS, SPOT_FS); mirrorP = program(TRI_VS, MIRROR_FS);
+  studioP = program(TRI_VS, STUDIO_FS); brightP = program(TRI_VS, BRIGHT_FS); blurP = program(TRI_VS, BLUR_FS); glowP = program(TRI_VS, GLOW_FS);
 } catch (e) { console.warn(e.message); return fail(); }
+const triVao = gl.createVertexArray();
+const cube = gl.createTexture(), CUBE = Math.min(innerWidth, innerHeight) < 700 ? 256 : 384;
+gl.bindTexture(gl.TEXTURE_CUBE_MAP, cube);
+gl.texStorage2D(gl.TEXTURE_CUBE_MAP, 1, gl.RGBA8, CUBE, CUBE);
+gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+{
+  const fb = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+  gl.useProgram(studioP.p); gl.uniform1f(studioP.u.uSize, CUBE); gl.bindVertexArray(triVao); gl.viewport(0, 0, CUBE, CUBE);
+  for (let f = 0; f < 6; f++) {
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_CUBE_MAP_POSITIVE_X + f, cube, 0);
+    gl.uniform1i(studioP.u.uFace, f); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(fb);
+}
+/* after each frame: what a camera lens would add (glow, a sideways streak) and the mirror floor */
+let post = null;
+function target(w, h) {
+  const tex = gl.createTexture(), fb = gl.createFramebuffer();
+  gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, w, h);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  return {tex, fb, w, h};
+}
+function glow(mirror, streak) {
+  const W = canvas.width, H = canvas.height;
+  gl.activeTexture(gl.TEXTURE1);
+  if (!post || post.W !== W || post.H !== H) {
+    if (post) for (const k of ['src', 'a', 'b', 'c', 'd', 's', 't']) { gl.deleteTexture(post[k].tex); gl.deleteFramebuffer(post[k].fb); }
+    const q = [Math.max(W >> 2, 1), Math.max(H >> 2, 1)], e = [Math.max(W >> 3, 1), Math.max(H >> 3, 1)];
+    post = {W, H, src: target(W, H), a: target(...q), b: target(...q), c: target(...e), d: target(...e), s: target(...q), t: target(...q)};
+  }
+  gl.bindTexture(gl.TEXTURE_2D, post.src.tex); gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, W, H);
+  gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(triVao);
+  const pass = (p, from, to, sx, sy, cutoff) => {
+    gl.useProgram(p.p); gl.uniform1i(p.u.uA, 1); gl.uniform2f(p.u.uStep, sx, sy);
+    if (cutoff) gl.uniform1f(p.u.uCut, cutoff);
+    gl.bindTexture(gl.TEXTURE_2D, from.tex); gl.bindFramebuffer(gl.FRAMEBUFFER, to.fb); gl.viewport(0, 0, to.w, to.h); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  pass(brightP, post.src, post.a, 1 / W, 1 / H, .86);
+  pass(blurP, post.a, post.b, 1 / post.a.w, 0); pass(blurP, post.b, post.a, 0, 1 / post.a.h);
+  pass(blurP, post.a, post.c, 2 / post.a.w, 0); pass(blurP, post.c, post.d, 0, 2 / post.c.h); pass(blurP, post.d, post.c, 2 / post.c.w, 0);
+  if (streak) {
+    pass(brightP, post.src, post.s, 1 / W, 1 / H, .93);
+    pass(blurP, post.s, post.t, 1.5 / post.s.w, 0); pass(blurP, post.t, post.s, 5 / post.s.w, 0); pass(blurP, post.s, post.t, 14 / post.s.w, 0);
+  } else { gl.bindFramebuffer(gl.FRAMEBUFFER, post.t.fb); gl.clear(gl.COLOR_BUFFER_BIT); }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  if (mirror) {
+    gl.useProgram(mirrorP.p); gl.uniform1i(mirrorP.u.uA, 1); gl.uniform2f(mirrorP.u.uRes, W, H);
+    gl.uniform4f(mirrorP.u.uM, mirror[0], mirror[1], mirror[2], mirror[3]); gl.uniform1f(mirrorP.u.uK, mirror[4]);
+    gl.bindTexture(gl.TEXTURE_2D, post.src.tex);
+    const [floor, mid, half, depth] = mirror;           // only the strip under the stone needs any work
+    gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor(mid - half * 1.25), Math.floor(floor - depth * 4.5), Math.ceil(half * 2.5), Math.max(0, Math.ceil(depth * 4.5)));
+    gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST);
+  }
+  gl.useProgram(glowP.p); gl.uniform1i(glowP.u.uA, 1); gl.uniform1i(glowP.u.uB, 2); gl.uniform1i(glowP.u.uC, 3);
+  gl.bindTexture(gl.TEXTURE_2D, post.a.tex); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, post.c.tex);
+  gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, post.t.tex); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.activeTexture(gl.TEXTURE0); gl.enable(gl.DEPTH_TEST);
+}
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fail(); });
 
 /* ---------- buffers ---------- */
@@ -283,7 +468,7 @@ for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
   for (const v of sx * sy * sz > 0 ? [a, b, c] : [a, c, b]) oct.push(...v, ...n);
 }
 const small = Math.min(innerWidth, innerHeight) < 700;
-const COUNT = BARE ? 0 : small ? 108 : 190;
+const COUNT = BARE ? 0 : small ? 60 : 104;
 const shardData = new Float32Array(Math.max(COUNT, 1) * 12);
 const shardVao = gl.createVertexArray();
 gl.bindVertexArray(shardVao);
@@ -308,7 +493,8 @@ attrib(glintP, 'aG', 4, 16, 0, 1);
 
 // one pool of light (the first instance) and the foreground crystals: [x, y as parts of the screen, depth, half width, colour, alpha]
 const BOKEH = BARE ? [] : [[-.93, .5, 3.1, .3, 0, .17], [.96, .72, 2.4, .22, 1, .2], [-.74, -.86, 3.6, .36, 1, .13], [.9, -.6, 3.2, .26, 2, .17],
-  [-1.02, -.12, 1.8, .17, 0, .24], [.5, 1.02, 3.4, .3, 0, .12], [-.3, -1.04, 2.2, .2, 2, .15], [1.03, .06, 1.4, .13, 1, .28]];
+  [-1.02, -.12, 1.8, .17, 0, .24], [.5, 1.02, 3.4, .3, 0, .12], [-.3, -1.04, 2.2, .2, 2, .15], [1.03, .06, 1.4, .13, 1, .28],
+  [-1, -.55, 5.2, .36, 0, .36, .42], [.98, .38, 4.7, .3, 1, .44, .38], [-.9, .78, 4.3, .22, 2, .3, .5], [1.05, -.95, 5, .34, 0, .3, .55]];
 const softData = new Float32Array((BOKEH.length + 1) * 12);
 const softVao = gl.createVertexArray();
 gl.bindVertexArray(softVao);
@@ -318,11 +504,22 @@ gl.bindVertexArray(null);
 
 const flat = new Float32Array(PLANES.flat());
 
+const SPOTS = 100, spotData = new Float32Array(SPOTS * 8);
+const spotVao = gl.createVertexArray();
+gl.bindVertexArray(spotVao);
+const spotBuf = buffer(spotData, gl.DYNAMIC_DRAW);
+attrib(spotP, 'aP', 4, 32, 0, 1); attrib(spotP, 'aC', 4, 32, 16, 1);
+gl.bindVertexArray(null);
+/* lamps that throw those patches, and how much of each effect every part of the page gets */
+const LAMPS = [[-.55, .55, .62], [.72, .34, .6], [.08, .96, .26], [-.86, -.08, .5], [.46, -.4, .8]];
+const SHINE = {hero: [1, 1, 1], about: [.2, .25, 0], doghi: [.45, .5, 0], somi: [.45, .5, 0], guides: [.18, .2, 0], finale: [1, 1, .8],
+  dogpage: [.4, .5, 0], somipage: [.4, .5, 0], guide: [.3, .3, 0], lost: [.8, .8, .6], solo: [0, 0, 0], card: [1, .9, 0]};   // [rays, patches, mirror]
+
 /* ---------- shards and the shapes they form ---------- */
 const shards = Array.from({length: COUNT}, (_, i) => {
   const th = rnd() * Math.PI * 2;
   return {
-    i, size: .016 + Math.pow(rnd(), 3) * .09, axis: norm([rnd() - .5, rnd() - .5, rnd() - .5]), spin: (rnd() - .5) * 2, ph: rnd() * 6.28,
+    i, size: .012 + Math.pow(rnd(), 3) * .072, axis: norm([rnd() - .5, rnd() - .5, rnd() - .5]), spin: (rnd() - .5) * 2, ph: rnd() * 6.28,
     delay: rnd() * .35, far: norm([rnd() - .5, rnd() - .5, rnd() - .25]),
     halo: [Math.cos(th) * (1.4 + Math.pow(rnd(), 1.7) * 1.7), Math.sin(th) * (.95 + rnd() * .85), (rnd() - .55) * 3.2],
     drift: [rnd() * 2 - 1, rnd() * 2 - 1, rnd()], j: [rnd() - .5, rnd() - .5, rnd() - .5]
@@ -380,7 +577,7 @@ const SCENES = {
 const scenes = [...document.querySelectorAll('[data-scene]')].map(el => {
   const def = SCENES[el.dataset.scene] || SCENES.hero;
   const one = q => q ? document.querySelector(q) : null;
-  return {el, def, at: one(def.at), tallAt: one(def.tallAt)};
+  return {el, def, at: one(def.at), tallAt: one(def.tallAt), shine: SHINE[el.dataset.scene] || SHINE.hero};
 });
 if (!scenes.length) return fail();
 const home = document.body.classList.contains('home');
@@ -390,7 +587,7 @@ let glassAt = [0, 0, 0];
 
 /* ---------- camera, size and input ---------- */
 const DIST = 9, HALF_H = DIST * Math.tan(rad(17.5));
-let clock = 0, prevT = null, quality = 1, bounces = small ? 4 : 5, px = 0, py = 0, tx = 0, ty = 0, fire = 0, lastY = scrollY, born = null;
+let clock = 0, prevT = null, quality = 1, fx = 2, bounces = small ? 4 : 5, px = 0, py = 0, tx = 0, ty = 0, fire = 0, lastY = scrollY, born = null;
 addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, {passive: true});
 addEventListener('deviceorientation', e => { if (e.gamma != null) { tx = clamp(e.gamma / 30, -1, 1); ty = clamp((e.beta - 45) / 40, -1, 1); } }, {passive: true});
 
@@ -441,6 +638,7 @@ function draw(t) {
   if (born === null) born = t;
   clock = TEST ? t : clock + (prevT === null ? 0 : Math.min(t - prevT, .1)) * (1 + fire * 3); prevT = t;
   const intro = TEST ? 1 : clamp((t - born) / 2.6);
+  const travel = home ? y / innerHeight * 2 * HALF_H : 0;   // how far the page has moved, in world units at the stone
 
   const [ia, ib, k] = blend(y, H);
   const A = scenes[ia], B = scenes[ib], a = place(A, W, H, hw, hh, box), b = place(B, W, H, hw, hh, box);
@@ -478,7 +676,10 @@ function draw(t) {
   gl.clearColor(0, 0, 0, 0);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.BLEND);
-  const env = (p) => { gl.useProgram(p.p); gl.uniform1f(p.u.uTime, t); gl.uniform3fv(p.u.uL, lights); };
+  const ya = Math.sin(t * .17) * .35 + px * .9, xa = py * .35, cy = Math.cos(ya), sy = Math.sin(ya), cx = Math.cos(xa), sx = Math.sin(xa);
+  const envRot = new Float32Array([cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy]);
+  const env = (p) => { gl.useProgram(p.p); gl.uniformMatrix3fv(p.u.uEnvRot, false, envRot); gl.uniform1i(p.u.uEnv, 0); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_CUBE_MAP, cube); };
+  const [rayK, spotK, mirrorK] = [0, 1, 2].map(i => mix(A.shine[i], B.shine[i], k) * alpha);
 
   if (glass && ia === 0 && k < .5) {
     const r = glass.getBoundingClientRect(), y0 = mix(a.y, b.y, k);   // without the gentle bob, so the layer rarely repaints
@@ -492,10 +693,12 @@ function draw(t) {
   // light pooling under the stone, then (at the end) the crystals too close to be in focus
   const strength = mix(A.def.bokeh || 0, B.def.bokeh || 0, k) * smooth((intro - .5) / .5), pool = mix(A.def.pool || 0, B.def.pool || 0, k) * alpha;
   softData.set([c.x, c.y - c.S * 1.22, -.6, c.S * 1.75, c.S * .34, 0, 1, 1, .46, .56, 1, .24 * pool]);
-  BOKEH.forEach(([u, v, z, size, tint, al], i) => {
-    const reach = (DIST - z) / DIST, col = [ICE, BLUE, [1, .72, .3]][tint];
-    softData.set([u * hw * reach + Math.sin(t * .13 + i * 2.1) * .09, v * hh * reach + Math.cos(t * .11 + i * 1.7) * .11, z, size,
-                  size * 1.5, Math.sin(t * .09 + i) * .5 + i, .7, 0, col[0], col[1], col[2], al * strength], (i + 1) * 12);
+  BOKEH.forEach(([u, v, z, size, tint, al, blur = .7], i) => {
+    const reach = (DIST - z) / DIST, col = [ICE, BLUE, [1, .72, .3]][tint], wide = size * (z > 4 ? clamp(hw / hh, .45, 1) : 1), span = hh * reach + wide * 1.6;
+    // close to the lens the crystals stream past faster than the page, farther ones slower
+    const run = v * hh * reach + travel * .62 + Math.cos(t * .11 + i * 1.7) * .11, yy = ((run + span) % (2 * span) + 2 * span) % (2 * span) - span;
+    softData.set([u * hw * reach + Math.sin(t * .13 + i * 2.1) * .09, yy, z, wide,
+                  wide * 1.5, Math.sin(t * .09 + i) * .5 + i, blur, 0, col[0], col[1], col[2], al * (z > 4 ? Math.min(strength * 1.6, .7) : strength)], (i + 1) * 12);
   });
   const soft = (first, n) => {
     gl.disable(gl.DEPTH_TEST);
@@ -512,11 +715,55 @@ function draw(t) {
     gl.disable(gl.DEPTH_TEST);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(dustP.p);
-    gl.uniformMatrix4fv(dustP.u.uVP, false, vp); gl.uniform1f(dustP.u.uTime, t); gl.uniform1f(dustP.u.uPx, s);
+    gl.uniformMatrix4fv(dustP.u.uVP, false, vp); gl.uniform1f(dustP.u.uTime, t); gl.uniform1f(dustP.u.uPx, s); gl.uniform1f(dustP.u.uScroll, travel * .4);
     gl.bindVertexArray(dustVao);
     gl.drawArrays(gl.POINTS, 0, DUST);
   }
   if (pool > .01) soft(0, 1);
+
+  // beams behind the stone
+  if (rayK > .01 && fx > 1) {
+    gl.disable(gl.DEPTH_TEST);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(raysP.p);
+    gl.uniformMatrix4fv(raysP.u.uVP, false, vp); gl.uniform3f(raysP.u.uCenter, gc[0], gc[1], -.6);
+    gl.uniform1f(raysP.u.uR, c.S * 3.7); gl.uniform1f(raysP.u.uTime, t); gl.uniform1f(raysP.u.uK, rayK * (1 - swoop * .5));
+    gl.bindVertexArray(gemVao);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  // patches of light thrown by the facets: mirror each lamp in each facet and see where that ray lands
+  const turn = v => [0, 1, 2].map(r => rot[r][0] * v[0] + rot[r][1] * v[1] + rot[r][2] * v[2]);
+  const faceN = PLANES.map(turn), faceAt = MIDS.map(m => { const w = turn(m); return [gc[0] + w[0] * c.S, gc[1] + w[1] * c.S, gc[2] + w[2] * c.S]; });
+  if (spotK > .01 && fx > 0 && c.S > .2) {
+    let n = 0;
+    const floor = c.y - c.S * 1.2, wall = -2.6, sway = t * .07 + px * .7, cs = Math.cos(sway), sn = Math.sin(sway);
+    for (let i = 0; i < PLANES.length && n < SPOTS; i++) for (let j = 0; j < LAMPS.length && n < SPOTS; j++) {
+      const l0 = LAMPS[(i + j) % LAMPS.length], L = norm([l0[0] * cs + l0[2] * sn, l0[1], l0[2] * cs - l0[0] * sn]);
+      const N = faceN[i], d = dot(N, L);
+      if (d < .2) continue;
+      const r = [2 * d * N[0] - L[0], 2 * d * N[1] - L[1], 2 * d * N[2] - L[2]], p = faceAt[i];
+      const tw = r[2] < -.1 ? (wall - p[2]) / r[2] : 1e9, tf = r[1] < -.25 ? (floor - p[1]) / r[1] : 1e9;
+      const onFloor = tf < tw, hit = Math.min(tw, tf);
+      if (hit <= 0 || hit > 16) continue;
+      const q = [p[0] + r[0] * hit, p[1] + r[1] * hit, p[2] + r[2] * hit], reach = (DIST - q[2]) / DIST;
+      if (Math.abs(q[0]) > hw * reach * 1.1 || Math.abs(q[1]) > hh * reach * 1.1) continue;
+      const size = c.S * (.035 + .02 * Math.min(hit, 7)), a = Math.min(1, (d - .2) * 1.8) * Math.exp(-hit * .1) * .62 * spotK;
+      const white = (i + j) % 3 === 0;                                    // one in three stays white, the rest split into colours
+      spotData.set([q[0], q[1], q[2], onFloor ? -size : size, Math.atan2(q[1] - c.y, q[0] - c.x), ((i * 7 + j) % 5 - 2) * .07, white ? 0 : .92, a * (white ? .8 : 1)], n * 8);
+      n++;
+    }
+    if (n) {
+      gl.disable(gl.DEPTH_TEST);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(spotP.p);
+      gl.uniformMatrix4fv(spotP.u.uVP, false, vp);
+      gl.bindVertexArray(spotVao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, spotBuf);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, spotData.subarray(0, n * 8));
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
+    }
+  }
 
   gl.enable(gl.DEPTH_TEST);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -532,7 +779,7 @@ function draw(t) {
     gl.uniform1f(gem.u.uRadius, c.S * 1.34);
     gl.uniform1f(gem.u.uFire, 1 + fire + swoop * 1.6 + flash * 4);
     gl.uniform1f(gem.u.uAlpha, alpha);
-    gl.uniform1i(gem.u.uBounce, bounces);
+    gl.uniform1i(gem.u.uBounce, bounces); gl.uniform1i(gem.u.uStep, small ? 2 : 1);
     gl.bindVertexArray(gemVao);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
@@ -574,22 +821,27 @@ function draw(t) {
   // glints: facets that happen to mirror one of the lights into the camera
   let count = 0;
   if (alpha > .5) {
-    const turn = v => [0, 1, 2].map(r => rot[r][0] * v[0] + rot[r][1] * v[1] + rot[r][2] * v[2]);
-    const found = [];
+    const found = [], facing = [];
     for (let i = 0; i < PLANES.length; i++) {
-      const nrm = turn(PLANES[i]), m = turn(MIDS[i]);
-      const pos = [gc[0] + m[0] * c.S, gc[1] + m[1] * c.S, gc[2] + m[2] * c.S];
-      const v = norm([eye[0] - pos[0], eye[1] - pos[1], eye[2] - pos[2]]), nv = dot(nrm, v);
+      const nrm = faceN[i], p = faceAt[i];
+      const pos = [p[0] + nrm[0] * .02, p[1] + nrm[1] * .02, p[2] + nrm[2] * .02];
+      const v = norm([eye[0] - p[0], eye[1] - p[1], eye[2] - p[2]]), nv = dot(nrm, v);
       if (nv <= 0) continue;
+      if (nv > .45) facing.push(pos);
       const r = [0, 1, 2].map(j => 2 * nv * nrm[j] - v[j]);
       let best = 0;
-      for (const l of L) best = Math.max(best, Math.pow(Math.max(dot(r, l), 0), 45));
-      const twinkle = Math.pow(Math.max(0, Math.sin(t * 1.7 + i * 2.399)), 40) * .8;
+      for (const l of L) best = Math.max(best, Math.pow(Math.max(dot(r, l), 0), 40));
+      const twinkle = Math.pow(Math.max(0, Math.sin(t * 2.1 + i * 2.399)), 30) * .85;
       const power = Math.max(best, twinkle);
-      if (power > .16) found.push([pos[0] + nrm[0] * .02, pos[1] + nrm[1] * .02, pos[2] + nrm[2] * .02, power * alpha]);
+      if (power > .24) found.push([pos[0], pos[1], pos[2], power * alpha]);
     }
     found.sort((u, v) => v[3] - u[3]);
-    for (const g of found.slice(0, 14)) glintData.set(g, count++ * 4);
+    for (const g of found.slice(0, 11)) glintData.set(g, count++ * 4);
+    const beat = t / 3.8, turnNo = Math.floor(beat), phase = beat - turnNo;
+    if (phase < .3 && facing.length) {
+      const pos = facing[(turnNo * 13 + 5) % facing.length];
+      glintData.set([pos[0], pos[1], pos[2], Math.pow(Math.sin(phase / .3 * Math.PI), 2) * 1.7 * alpha], count++ * 4);
+    }
   }
   if (count) {
     gl.disable(gl.DEPTH_TEST);
@@ -603,13 +855,16 @@ function draw(t) {
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
   }
   if (strength > .02 && BOKEH.length) soft(1, BOKEH.length);
+  const unit = canvas.height / (2 * hh), floorPx = (c.y - c.S * 1.14 + hh) * unit;
+  if (fx > 0) glow(mirrorK > .02 && fx > 1 ? [floorPx, (c.x / hw + 1) / 2 * canvas.width, c.S * 1.2 * unit, c.S * .6 * unit, .42 * mirrorK] : null, fx > 1);
   gl.bindVertexArray(null);
 }
 
 /* ---------- loop, with quality that follows the device ---------- */
 window.__gem = {render: t => draw(t)};
 if (TEST) return;
-let frames = 0, spent = 0, last = 0, total = 0;
+let frames = 0, spent = 0, last = 0, total = 0, step = 0;
+const STEPS = [() => fx = 1, () => quality = .85, () => { quality = .7; bounces = Math.max(3, bounces - 1); }, () => fx = 0, () => { quality = .56; bounces = 3; }];
 const tick = now => {
   if (dead) return;
   requestAnimationFrame(tick);
@@ -620,8 +875,8 @@ const tick = now => {
   last = now;
   if (frames === 30) {
     const avg = spent / frames; frames = spent = 0;
-    if (avg > 100) return fail();
-    if (avg > 26 && quality > .56) { quality -= .15; bounces = Math.max(3, bounces - 1); }
+    if (avg > 100) { if (step) return fail(); STEPS[step++](); STEPS[step++](); return draw(now / 1000); }
+    if (avg > 26 && step < STEPS.length) STEPS[step++]();
   }
   draw(now / 1000);
 };
