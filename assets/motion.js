@@ -1,3 +1,4 @@
+/*! © 2026 Mahmoud Almasi. All rights reserved. */
 /* Movement of the page itself: words that rise, text that decodes, parallax, cursor, tilt and the equalizer. */
 (() => {
 'use strict';

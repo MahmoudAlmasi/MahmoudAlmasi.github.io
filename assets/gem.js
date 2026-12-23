@@ -1,3 +1,4 @@
+/*! © 2026 Mahmoud Almasi. All rights reserved. */
 /* The stage behind the page: a real-time brilliant-cut diamond, crystal shards, diamond dust and glints.
    No libraries. A still picture takes its place when WebGL 2 is missing or the visitor asks for less motion. */
 (() => {

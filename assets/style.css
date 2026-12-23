@@ -1,3 +1,4 @@
+/*! © 2026 Mahmoud Almasi. All rights reserved. */
 @font-face{font-family:Archivo;src:url(/assets/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 
 :root{
@@ -168,8 +169,11 @@ body.home::after{content:"";position:fixed;inset:-8rem;z-index:-1;opacity:.55;
 .finale .title{margin-bottom:1.25rem}
 .sign{position:relative;z-index:3;width:min(100%,var(--max));display:flex;align-items:center;justify-content:flex-start;gap:1rem;flex-wrap:wrap;margin-top:auto;border-top:1px solid rgba(255,255,255,.16);padding-top:1.1rem}
 .sign svg{width:2.75rem;height:auto;color:var(--amber);flex:none}
-.sign .who{font-weight:750;font-stretch:112%;color:#fff}
+.sign .who{flex:1 1 0;min-width:0;text-align:start;font-weight:750;font-stretch:112%;color:#fff}
 .sign .rss{margin-inline-start:auto;font-size:.95rem;color:var(--mist)}
+.legal{position:relative;z-index:3;width:min(100%,var(--max));margin-top:1rem;font-size:.8rem;line-height:1.6;text-align:start;color:var(--mist)}
+.legal p{max-width:78ch;margin:0}
+.legal p+p{margin-top:.5rem}
 
 /* ---------- diamonds that travel with you ---------- */
 .dots{position:fixed;z-index:6;inset-inline-end:1.15rem;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:1.15rem}
