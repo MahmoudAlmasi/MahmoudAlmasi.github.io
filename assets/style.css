@@ -174,8 +174,8 @@ body.home::after{content:"";position:fixed;inset:-8rem;z-index:-1;opacity:.55;
 .legal p{max-width:78ch;margin:0}
 .legal p+p{margin-top:.5rem}
 
-/* ---------- where to find me: one cut plate, three facets ---------- */
-.places{--cut:1.75rem;list-style:none;position:relative;z-index:3;width:min(100%,60rem);margin:.75rem 0 3.25rem;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;text-align:start;
+/* ---------- where to find me: one cut plate, four facets ---------- */
+.places{--cut:1.75rem;list-style:none;position:relative;z-index:3;width:min(100%,68rem);margin:.75rem 0 3.25rem;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;text-align:start;
   background:rgba(191,201,245,.26);clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .places li{display:flex}
 .places a{position:relative;flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.2rem 1.1rem;padding:1.6rem 1.75rem 1.7rem;color:#fff;text-decoration:none;
@@ -187,6 +187,7 @@ body.home::after{content:"";position:fixed;inset:-8rem;z-index:-1;opacity:.55;
 .places a:hover::before,.places a:focus-visible::before{background:var(--amber);rotate:225deg;box-shadow:0 0 1.4rem rgba(244,166,35,.65)}
 .places a:hover::after,.places a:focus-visible::after{transform:none}
 .places a:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+@media(max-width:64rem){.places{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:46rem){
   .places{grid-template-columns:minmax(0,1fr);--cut:1.25rem}
   .places a{padding:1.15rem 1.5rem}
