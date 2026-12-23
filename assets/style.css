@@ -12,7 +12,7 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .langs{grid-column:1/3;display:flex;gap:1.5rem;padding-block:1.5rem;font-size:1rem}
 .langs a{padding-block:.35rem;text-decoration:none}
 .langs a:hover,.langs [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
-h1{grid-column:1/3;margin:clamp(1rem,4vw,3.5rem) 0 0;font-weight:850;font-size:clamp(2.6rem,6.6vw,6.25rem);line-height:1.12;letter-spacing:-.025em}
+h1{grid-column:1/3;margin:clamp(1rem,4vw,3.5rem) 0 0;font-weight:850;font-size:clamp(2.6rem,5.9vw,6.25rem);line-height:1.12;letter-spacing:-.025em}
 h1 span{display:block}
 h1 span[lang=fa]{line-height:1.45;letter-spacing:0;text-align:right}
 [dir=rtl] h1 span[lang=en]{text-align:left}
@@ -32,7 +32,7 @@ p,ul{margin:0 0 .85rem;max-width:40rem}
 ul{padding-inline-start:1.2rem}
 .note{color:var(--coat);font-size:1rem}
 .project section,.find{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:.25rem 2rem;padding-top:1.75rem;border-top:2px solid var(--ink)}
-@media(max-width:52rem){
+@media(max-width:62rem){
  .hero{grid-template-columns:minmax(0,1fr);padding-inline:var(--pad)}
  .langs,h1,.lead{grid-column:1}
  .hero img{grid-column:1;grid-row:auto;min-height:0;height:auto;aspect-ratio:1;width:calc(100% + 2*var(--pad));margin-inline:calc(-1*var(--pad))}
