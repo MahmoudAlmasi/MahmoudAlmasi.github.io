@@ -7,11 +7,10 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches && !window.__GEM_TEST
 root.classList.add('motion');
 const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
 const $$ = s => [...document.querySelectorAll(s)];
-const arabic = /[\u0600-\u06FF]/;
 
-/* split into letters or words; Persian is only ever split into words, so letters stay joined */
+/* split into letters or words */
 for (const el of $$('[data-split]')) {
-  const text = el.textContent, letters = el.dataset.split === 'chars' && !arabic.test(text);
+  const text = el.textContent, letters = el.dataset.split === 'chars';
   el.textContent = '';
   let i = 0;
   for (const part of letters ? [...text] : text.split(/(\s+)/)) {
@@ -27,7 +26,6 @@ for (const el of $$('[data-split]')) {
 /* headings decode out of small diamonds */
 function decode(el) {
   const text = el.textContent;
-  if (arabic.test(text)) return;
   const glyphs = '◇◆', total = 34;
   let f = 0;
   el.setAttribute('aria-label', text);
@@ -49,7 +47,7 @@ $$('[data-reveal],[data-split],[data-decode]').forEach(el => seen.observe(el));
 
 /* scroll driven things */
 const scrubbed = $$('[data-scrub]'), sections = $$('[data-scene]'), dots = $$('.dots a'), top = document.querySelector('.top');
-let lastY = scrollY, speed = 0, queued = false;
+let queued = false;
 function onScroll() {
   queued = false;
   const h = innerHeight, y = scrollY;
@@ -74,10 +72,10 @@ addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimatio
 addEventListener('resize', onScroll);
 onScroll();
 
-/* pointer: parallax, cursor, sparks, magnetic buttons, tilting cards */
+/* pointer: parallax, cursor, magnetic buttons, tilting cards */
 let mx = 0, my = 0;
 const fine = matchMedia('(pointer: fine)').matches;
-let cursor = null, cx = -100, cy = -100, x = -100, y = -100, sx = 0, sy = 0;
+let cursor = null, cx = -100, cy = -100, x = -100, y = -100;
 if (fine) {
   cursor = document.createElement('div');
   cursor.className = 'cursor';
@@ -88,16 +86,6 @@ if (fine) {
     mx = x / innerWidth * 2 - 1; my = y / innerHeight * 2 - 1;
     cursor.classList.add('on');
     cursor.classList.toggle('big', !!e.target.closest('a,button'));
-    if (Math.hypot(x - sx, y - sy) > 54) {
-      sx = x; sy = y;
-      const s = document.createElement('i');
-      s.className = 'spark';
-      s.setAttribute('aria-hidden', 'true');
-      s.style.left = x + (Math.random() - .5) * 26 + 'px';
-      s.style.top = y + (Math.random() - .5) * 26 + 'px';
-      s.addEventListener('animationend', () => s.remove());
-      document.body.append(s);
-    }
   }, {passive: true});
   for (const b of $$('.btn')) {
     b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .22}px ${(e.clientY - r.top - r.height / 2) * .35}px`; });
@@ -146,8 +134,6 @@ let px = 0, py = 0;
   px += (mx - px) * .06; py += (my - py) * .06;
   root.style.setProperty('--px', px.toFixed(3));
   root.style.setProperty('--py', py.toFixed(3));
-  speed += ((scrollY - lastY) - speed) * .1; lastY = scrollY;
-  root.style.setProperty('--v', Math.max(-1, Math.min(1, speed / 40)).toFixed(3));
   if (cursor) { cx += (x - cx) * .24; cy += (y - cy) * .24; cursor.style.transform = `translate3d(${cx}px,${cy}px,0)`; }
   for (const q of eqs) if (q.seen) playEq(q, now / 1000);
 })();

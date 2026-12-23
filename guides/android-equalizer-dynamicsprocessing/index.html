@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,6 @@
 <link rel="canonical" href="https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/">
 <link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/">
 <link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/guides/android-equalizer-dynamicsprocessing/">
-<link rel="alternate" hreflang="fa" href="https://mahmoudalmasi.github.io/fa/guides/android-equalizer-dynamicsprocessing/">
 <link rel="alternate" hreflang="x-default" href="https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/">
 <link rel="me" href="https://github.com/MahmoudAlmasi">
 <meta property="og:type" content="article">
@@ -29,7 +28,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){window.__motion||document.documentElement.classList.remove("motion")},4000)}</script>
-<link rel="stylesheet" href="/assets/style.css?v=8291f007">
+<link rel="stylesheet" href="/assets/style.css?v=6b22740a">
 <link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
 <script type="application/ld+json">
 {
@@ -62,19 +61,16 @@
    "@id": "https://mahmoudalmasi.github.io/#person",
    "name": "Mahmoud Almasi",
    "alternateName": [
-    "محمود الماسی",
     "MahmoudAlmasi"
    ],
    "url": "https://mahmoudalmasi.github.io/",
    "image": "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg",
-   "jobTitle": "Android developer",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Frankfurt",
     "addressCountry": "DE"
    },
-   "description": "Android developer in Frankfurt, maker of DoghiPlayer and SomiMusic.",
-   "disambiguatingDescription": "Android developer in Frankfurt, not the physician of the same name.",
+   "description": "Android developer in Frankfurt who builds apps mostly as a hobby: DoghiPlayer and SomiMusic.",
    "knowsAbout": [
     "Android",
     "Kotlin",
@@ -111,7 +107,7 @@
 
 <header class="hero" data-scene="guide">
 <canvas id="gl" aria-hidden="true"></canvas>
-<div class="wrap bar"><a class="brand" href="/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/#projects">Projects</a><a href="/#guides">Guides</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Language"><a href="/guides/android-equalizer-dynamicsprocessing/" lang="en" hreflang="en" aria-current="page">English</a><a href="/de/guides/android-equalizer-dynamicsprocessing/" lang="de" hreflang="de">Deutsch</a><a href="/fa/guides/android-equalizer-dynamicsprocessing/" lang="fa" hreflang="fa">فارسی</a></nav></div>
+<div class="wrap bar"><a class="brand" href="/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/#projects">Projects</a><a href="/#guides">Guides</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Language"><a href="/guides/android-equalizer-dynamicsprocessing/" lang="en" hreflang="en" aria-current="page">English</a><a href="/de/guides/android-equalizer-dynamicsprocessing/" lang="de" hreflang="de">Deutsch</a></nav></div>
 <div class="wrap"><div class="narrow ahead">
 <h1 data-split="words">10-band equalizer for ExoPlayer with DynamicsProcessing</h1>
 <p class="by">By <a rel="author" href="/">Mahmoud Almasi</a>. <time datetime="2026-12-23">Published 23 December 2026</time></p>
@@ -184,10 +180,9 @@
 <footer class="foot"><div class="wrap">
 <h2 data-decode>Find me</h2>
 <p><a class="gh" rel="me" href="https://github.com/MahmoudAlmasi">MahmoudAlmasi on GitHub</a></p>
-<p class="note">This is the site of Mahmoud Almasi the app developer. Several other people share the name, including a physician in Tehran.</p>
-<div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span class="sig" lang="fa" dir="rtl">محمود الماسی</span><a class="rss" href="/feed.xml">RSS</a></div>
+<div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span class="who">Mahmoud Almasi, Frankfurt</span><a class="rss" href="/feed.xml">RSS</a></div>
 </div></footer>
-<script src="/assets/gem.js?v=6f547065" defer></script>
-<script src="/assets/motion.js?v=f69caf24" defer></script>
+<script src="/assets/gem.js?v=2d3f626f" defer></script>
+<script src="/assets/motion.js?v=22e921cc" defer></script>
 </body>
 </html>

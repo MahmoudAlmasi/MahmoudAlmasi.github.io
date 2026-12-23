@@ -174,7 +174,29 @@ void main(){
   if (dot(n, v) < 0.0) n = -n;
   float c = clamp(dot(n, v), 0.0, 1.0), F = schlick(c);
   vec3 col = env(reflect(-v, n)) * (F + 0.3) + env(refract(-v, n, 0.66)) * vC.rgb * 1.4 + vC.rgb * (0.12 + 0.7 * pow(1.0 - c, 2.0));
-  o = vec4(tone(col) * vC.a, vC.a);
+  float far = clamp((-vW.z - 0.8) / 5.0, 0.0, 1.0), a = vC.a * (1.0 - far * 0.5);
+  o = vec4(mix(tone(col), vec3(0.09, 0.13, 0.33), far * 0.62) * a, a);
+}`;
+// soft shapes: out-of-focus crystals in front of everything and the pool of light under the stone
+const SOFT_VS = `
+in vec4 aP, aQ, aC;
+uniform mat4 uVP;
+out vec2 vQ; out vec4 vC; out vec2 vK;
+void main(){
+  vec2 q = vec2(float((gl_VertexID & 1) * 2 - 1), float((gl_VertexID >> 1) * 2 - 1));
+  vec2 p = q * vec2(aP.w, aQ.x); float c = cos(aQ.y), s = sin(aQ.y);
+  gl_Position = uVP * vec4(aP.xyz + vec3(c * p.x - s * p.y, s * p.x + c * p.y, 0.0), 1.0);
+  vQ = q; vC = aC; vK = aQ.zw;
+}`;
+const SOFT_FS = `
+in vec2 vQ; in vec4 vC; in vec2 vK; out vec4 o;
+void main(){
+  bool round = vK.y > 0.5;
+  float d = round ? length(vQ) : abs(vQ.x) + abs(vQ.y);
+  if (d > 1.0) discard;
+  float a = vC.a * smoothstep(1.0, 1.0 - vK.x, d);
+  if (!round) a *= 0.8 + 0.5 * smoothstep(0.35, 0.0, abs(d - 0.78)) + 0.25 * smoothstep(-0.6, 0.6, vQ.y - vQ.x);
+  o = vec4(vC.rgb * a, a);
 }`;
 const DUST_VS = `
 in vec4 aD;
@@ -232,10 +254,10 @@ function program(vs, fs) {
   }
   return {p, u};
 }
-let gem, shardP, dustP, glintP;
+let gem, shardP, dustP, glintP, softP;
 try {
   gem = program(GEM_VS, GEM_FS); shardP = program(SHARD_VS, SHARD_FS);
-  dustP = program(DUST_VS, DUST_FS); glintP = program(GLINT_VS, GLINT_FS);
+  dustP = program(DUST_VS, DUST_FS); glintP = program(GLINT_VS, GLINT_FS); softP = program(SOFT_VS, SOFT_FS);
 } catch (e) { console.warn(e.message); return fail(); }
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fail(); });
 
@@ -282,6 +304,15 @@ const glintVao = gl.createVertexArray();
 gl.bindVertexArray(glintVao);
 const glintBuf = buffer(glintData, gl.DYNAMIC_DRAW);
 attrib(glintP, 'aG', 4, 16, 0, 1);
+
+// one pool of light (the first instance) and the foreground crystals: [x, y as parts of the screen, depth, half width, colour, alpha]
+const BOKEH = BARE ? [] : [[-.93, .5, 3.1, .3, 0, .17], [.96, .72, 2.4, .22, 1, .2], [-.74, -.86, 3.6, .36, 1, .13], [.9, -.6, 3.2, .26, 2, .17],
+  [-1.02, -.12, 1.8, .17, 0, .24], [.5, 1.02, 3.4, .3, 0, .12], [-.3, -1.04, 2.2, .2, 2, .15], [1.03, .06, 1.4, .13, 1, .28]];
+const softData = new Float32Array((BOKEH.length + 1) * 12);
+const softVao = gl.createVertexArray();
+gl.bindVertexArray(softVao);
+const softBuf = buffer(softData, gl.DYNAMIC_DRAW);
+attrib(softP, 'aP', 4, 48, 0, 1); attrib(softP, 'aQ', 4, 48, 16, 1); attrib(softP, 'aC', 4, 48, 32, 1);
 gl.bindVertexArray(null);
 
 const flat = new Float32Array(PLANES.flat());
@@ -292,7 +323,7 @@ const shards = Array.from({length: COUNT}, (_, i) => {
   return {
     i, size: .016 + Math.pow(rnd(), 3) * .09, axis: norm([rnd() - .5, rnd() - .5, rnd() - .5]), spin: (rnd() - .5) * 2, ph: rnd() * 6.28,
     delay: rnd() * .35, far: norm([rnd() - .5, rnd() - .5, rnd() - .25]),
-    halo: [Math.cos(th) * (1.45 + Math.pow(rnd(), 1.5) * 2), Math.sin(th) * (1 + rnd() * 1.1), (rnd() - .55) * 3.2],
+    halo: [Math.cos(th) * (1.4 + Math.pow(rnd(), 1.7) * 1.7), Math.sin(th) * (.95 + rnd() * .85), (rnd() - .55) * 3.2],
     drift: [rnd() * 2 - 1, rnd() * 2 - 1, rnd()], j: [rnd() - .5, rnd() - .5, rnd() - .5]
   };
 });
@@ -300,6 +331,8 @@ const ICE = [.62, .74, 1], BLUE = [.12, .66, 1], AMBER = [1, .6, .08], WHITE = [
 /* every shape returns [x, y, z, size, colour, alpha] for one shard */
 const SHAPES = {
   halo(s, c, t) {
+    if (s.i % 10 < 4)                        // the far field
+      return [s.drift[0] * c.hw * 1.5 + Math.sin(t * .11 + s.ph) * .12, s.drift[1] * c.hh * 1.5, -3 - s.drift[2] * 5.5, s.size * 1.1, ICE, .8];
     const a = t * .06 * (s.i % 2 ? 1 : -1), x = s.halo[0], z = s.halo[2], narrow = Math.min(1, c.hw / (c.S * 2.1));
     return [c.x + (x * Math.cos(a) - z * Math.sin(a) * .35) * c.S * narrow, c.y + s.halo[1] * c.S * .8 + Math.sin(t * .5 + s.ph) * .07,
             z * Math.cos(a) * .7, s.size * 1.05, s.i % 9 ? ICE : AMBER, .95];
@@ -329,19 +362,19 @@ const SHAPES = {
 
 /* ---------- where the diamond is in each part of the page ----------
    at: the element it sits on (none: the screen), wide/tall: [offset x, offset y, diameter] for landscape and portrait.
-   Offsets are in half sizes of the element; x is mirrored on right-to-left pages. */
+   Offsets are in half sizes of the element; */
 const SCENES = {
-  hero:   {wide: [0, .01, .6], tall: [0, -.1, .9], tilt: .36, ab: [0, 0, 0], shape: 'halo'},
-  about:  {at: '.about .portrait', wide: [.82, -.82, .2], tall: [.78, -.92, .3], tilt: .55, ab: [0, 0, 0], shape: 'drift'},
-  doghi:  {at: '.doghi .art', wide: [.82, -.66, .2], tall: [.74, -.72, .28], tilt: .45, ab: [1.5, .42, .03], shape: 'orbit'},
-  somi:   {at: '.somi .art', wide: [.86, -1.3, .18], tall: [.76, -1.18, .25], tilt: .4, ab: [.02, .42, 1.7], shape: 'eq'},
-  guides: {at: '.guides .title', wide: [.86, -.1, .22], tall: [.74, -.3, .28], tilt: .5, ab: [0, 0, 0], shape: 'drift'},
-  finale: {at: '.gemspot', wide: [0, .16, .42], tall: [0, 0, .64], tilt: .36, ab: [0, 0, 0], shape: 'crown'},
-  dogpage: {at: '.phead .art', wide: [.9, -.45, .2], tall: [.76, -.55, .26], tilt: .45, ab: [0, 0, 0], shape: 'orbit'},
-  somipage: {at: '.phead .art', wide: [.86, -.85, .18], tall: [.74, -1.05, .24], tilt: .4, ab: [.02, .42, 1.7], shape: 'crown'},
-  guide:  {at: '.ahead', tallAt: '.ahead .gemspot', wide: [1.55, 0, .36], tall: [0, 0, .34], tilt: .42, ab: [0, 0, 0], shape: 'drift'},
-  lost:   {at: '.gemspot', wide: [0, 0, .42], tall: [0, 0, .6], tilt: .36, ab: [0, 0, 0], shape: 'crown'},
-  solo:   {wide: [0, 0, .86], tall: [0, 0, .86], tilt: .36, ab: [0, 0, 0], shape: 'none'}
+  hero:   {wide: [0, .01, .6], tall: [0, -.1, .9], tilt: .36, ab: [0, 0, 0], shape: 'halo', bokeh: 1, pool: 1},
+  about:  {at: '.about .portrait', wide: [.82, -.82, .2], tall: [.78, -.92, .3], tilt: .55, ab: [0, 0, 0], shape: 'drift', bokeh: 0.45, pool: 0.5},
+  doghi:  {at: '.doghi .art', wide: [.82, -.66, .2], tall: [.74, -.72, .28], tilt: .45, ab: [1.5, .42, .03], shape: 'orbit', bokeh: 0.4, pool: 0.4},
+  somi:   {at: '.somi .art', wide: [.86, -1.3, .18], tall: [.76, -1.18, .25], tilt: .4, ab: [.02, .42, 1.7], shape: 'eq', bokeh: 0.4, pool: 0.4},
+  guides: {at: '.guides .title', wide: [.86, -.1, .22], tall: [.74, -.3, .28], tilt: .5, ab: [0, 0, 0], shape: 'drift', bokeh: 0.45, pool: 0.4},
+  finale: {at: '.gemspot', wide: [0, .16, .42], tall: [0, 0, .64], tilt: .36, ab: [0, 0, 0], shape: 'crown', bokeh: 0.85, pool: 1},
+  dogpage: {at: '.phead .art', wide: [.9, -.45, .2], tall: [.76, -.55, .26], tilt: .45, ab: [0, 0, 0], shape: 'orbit', bokeh: 0.55, pool: 0.45},
+  somipage: {at: '.phead .art', wide: [.86, -.85, .18], tall: [.8, -.74, .18], tilt: .4, ab: [.02, .42, 1.7], shape: 'crown', bokeh: 0.55, pool: 0.45},
+  guide:  {at: '.ahead', tallAt: '.ahead .gemspot', wide: [1.55, 0, .36], tall: [0, 0, .34], tilt: .42, ab: [0, 0, 0], shape: 'drift', bokeh: 0.45, pool: 0.5},
+  lost:   {at: '.gemspot', wide: [0, 0, .42], tall: [0, 0, .6], tilt: .36, ab: [0, 0, 0], shape: 'crown', bokeh: 0.8, pool: 1},
+  solo:   {wide: [0, 0, .86], tall: [0, 0, .86], tilt: .36, ab: [0, 0, 0], shape: 'none', bokeh: 0, pool: 0}
 };
 const scenes = [...document.querySelectorAll('[data-scene]')].map(el => {
   const def = SCENES[el.dataset.scene] || SCENES.hero;
@@ -349,8 +382,10 @@ const scenes = [...document.querySelectorAll('[data-scene]')].map(el => {
   return {el, def, at: one(def.at), tallAt: one(def.tallAt)};
 });
 if (!scenes.length) return fail();
-const mirror = root.dir === 'rtl' ? -1 : 1;
 const home = document.body.classList.contains('home');
+// the glass copy of the name shows only over the stone: tell it where the stone is
+const glass = document.querySelector('.glassy');
+let glassAt = [0, 0, 0];
 
 /* ---------- camera, size and input ---------- */
 const DIST = 9, HALF_H = DIST * Math.tan(rad(17.5));
@@ -375,7 +410,7 @@ function place(sc, W, H, hw, hh, box) {
   const toX = x => (x / W * 2 - 1) * hw, toY = y => -(y / H * 2 - 1) * hh;
   const unit = Math.min(2 * HALF_H, 2 * HALF_H * W / (home ? H : innerHeight));
   return {
-    x: toX(ex + k[0] * mirror * r.width / 2), y: toY(ey + k[1] * r.height / 2), S: k[2] * unit / 2,
+    x: toX(ex + k[0] * r.width / 2), y: toY(ey + k[1] * r.height / 2), S: k[2] * unit / 2,
     ax: toX(ex), ay: toY(ey), ahw: r.width / W * hw, ahh: r.height / H * hh, hw, hh
   };
 }
@@ -415,7 +450,7 @@ function draw(t) {
   const flash = TEST ? 0 : Math.exp(-Math.pow((intro - .4) * 11, 2));
   const tilt = mix(A.def.tilt, B.def.tilt, k) + py * .22;
   const spin = t * .33 + (ia + k) * 1.9 + px * .7 + (1 - out(intro)) * 7;
-  const [rot, rotGl] = rotation(tilt, spin, Math.sin(t * .27) * .07 + swoop * .2 * mirror);
+  const [rot, rotGl] = rotation(tilt, spin, Math.sin(t * .27) * .07 + swoop * .2);
   const absorb = A.def.ab.map((v, i) => mix(v, B.def.ab[i], k) * .62);
   // the stone hangs below its girdle: lift it so that c is the middle of what you see
   const lift = .28 * c.S, gc = [c.x + rot[0][1] * lift, c.y + rot[1][1] * lift, rot[2][1] * lift];
@@ -444,6 +479,34 @@ function draw(t) {
   gl.enable(gl.BLEND);
   const env = (p) => { gl.useProgram(p.p); gl.uniform1f(p.u.uTime, t); gl.uniform3fv(p.u.uL, lights); };
 
+  if (glass && ia === 0 && k < .5) {
+    const r = glass.getBoundingClientRect(), y0 = mix(a.y, b.y, k);   // without the gentle bob, so the layer rarely repaints
+    const at = [(c.x / hw + 1) / 2 * W + box.left - r.left, (1 - y0 / hh) / 2 * H + box.top - r.top, c.S / hw * W / 2];
+    if (at.some((v, i) => Math.abs(v - glassAt[i]) > 3)) {
+      glassAt = at;
+      ['--gx', '--gy', '--gr'].forEach((n, i) => glass.style.setProperty(n, at[i].toFixed(0) + 'px'));
+    }
+  }
+
+  // light pooling under the stone, then (at the end) the crystals too close to be in focus
+  const strength = mix(A.def.bokeh || 0, B.def.bokeh || 0, k) * smooth((intro - .5) / .5), pool = mix(A.def.pool || 0, B.def.pool || 0, k) * alpha;
+  softData.set([c.x, c.y - c.S * 1.22, -.6, c.S * 1.75, c.S * .34, 0, 1, 1, .46, .56, 1, .24 * pool]);
+  BOKEH.forEach(([u, v, z, size, tint, al], i) => {
+    const reach = (DIST - z) / DIST, col = [ICE, BLUE, [1, .72, .3]][tint];
+    softData.set([u * hw * reach + Math.sin(t * .13 + i * 2.1) * .09, v * hh * reach + Math.cos(t * .11 + i * 1.7) * .11, z, size,
+                  size * 1.5, Math.sin(t * .09 + i) * .5 + i, .7, 0, col[0], col[1], col[2], al * strength], (i + 1) * 12);
+  });
+  const soft = (first, n) => {
+    gl.disable(gl.DEPTH_TEST);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(softP.p);
+    gl.uniformMatrix4fv(softP.u.uVP, false, vp);
+    gl.bindVertexArray(softVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, softBuf);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, softData.subarray(first * 12, (first + n) * 12));
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
+  };
+
   if (DUST) {
     gl.disable(gl.DEPTH_TEST);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -452,6 +515,7 @@ function draw(t) {
     gl.bindVertexArray(dustVao);
     gl.drawArrays(gl.POINTS, 0, DUST);
   }
+  if (pool > .01) soft(0, 1);
 
   gl.enable(gl.DEPTH_TEST);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -537,6 +601,7 @@ function draw(t) {
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, glintData);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
   }
+  if (strength > .02 && BOKEH.length) soft(1, BOKEH.length);
   gl.bindVertexArray(null);
 }
 

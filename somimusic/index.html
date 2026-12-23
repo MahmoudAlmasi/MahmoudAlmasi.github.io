@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,6 @@
 <link rel="canonical" href="https://mahmoudalmasi.github.io/somimusic/">
 <link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/somimusic/">
 <link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/somimusic/">
-<link rel="alternate" hreflang="fa" href="https://mahmoudalmasi.github.io/fa/somimusic/">
 <link rel="alternate" hreflang="x-default" href="https://mahmoudalmasi.github.io/somimusic/">
 <link rel="me" href="https://github.com/MahmoudAlmasi">
 <meta property="og:type" content="website">
@@ -29,7 +28,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){window.__motion||document.documentElement.classList.remove("motion")},4000)}</script>
-<link rel="stylesheet" href="/assets/style.css?v=8291f007">
+<link rel="stylesheet" href="/assets/style.css?v=6b22740a">
 <link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
 <script type="application/ld+json">
 {
@@ -55,19 +54,16 @@
    "@id": "https://mahmoudalmasi.github.io/#person",
    "name": "Mahmoud Almasi",
    "alternateName": [
-    "محمود الماسی",
     "MahmoudAlmasi"
    ],
    "url": "https://mahmoudalmasi.github.io/",
    "image": "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg",
-   "jobTitle": "Android developer",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Frankfurt",
     "addressCountry": "DE"
    },
-   "description": "Android developer in Frankfurt, maker of DoghiPlayer and SomiMusic.",
-   "disambiguatingDescription": "Android developer in Frankfurt, not the physician of the same name.",
+   "description": "Android developer in Frankfurt who builds apps mostly as a hobby: DoghiPlayer and SomiMusic.",
    "knowsAbout": [
     "Android",
     "Kotlin",
@@ -104,7 +100,7 @@
 
 <header class="hero somi" data-scene="somipage">
 <canvas id="gl" aria-hidden="true"></canvas>
-<div class="wrap bar"><a class="brand" href="/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/#projects">Projects</a><a href="/#guides">Guides</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Language"><a href="/somimusic/" lang="en" hreflang="en" aria-current="page">English</a><a href="/de/somimusic/" lang="de" hreflang="de">Deutsch</a><a href="/fa/somimusic/" lang="fa" hreflang="fa">فارسی</a></nav></div>
+<div class="wrap bar"><a class="brand" href="/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/#projects">Projects</a><a href="/#guides">Guides</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Language"><a href="/somimusic/" lang="en" hreflang="en" aria-current="page">English</a><a href="/de/somimusic/" lang="de" hreflang="de">Deutsch</a></nav></div>
 <div class="wrap phead">
 <div class="txt"><h1><span lang="en" dir="ltr" data-split="chars">SomiMusic</span></h1>
 <p class="lead">An Android music player with an AI studio that recommends tracks and tunes the sound.</p>
@@ -114,19 +110,28 @@
 </header>
 <main id="content" class="wrap rows">
 <section data-reveal><h2 data-decode>What it does</h2><div><p>SomiMusic builds a taste profile from what you play, skip and favorite. On the phone, the profile decides which tracks autoplay puts first. When you ask SomiAI Studio for new music, the app sends a summary of the profile to Gemini or Groq.</p></div></section>
+<section class="how" id="how">
+<h2 data-decode>How it works</h2>
+<div class="board" data-reveal>
+<h3>The sound, on your phone</h3>
+<ol class="flow path"><li style="--i:0"><b>Player</b><span>ExoPlayer and its audio session</span></li><li style="--i:1"><b>Headroom</b><span>Input lowered by the biggest boost plus 0.8 dB</span></li><li style="--i:2"><b>Equalizer</b><span>Ten bands, from a preset or from the model</span></li><li style="--i:3"><b>Limiter</b><span>Catches peaks above −0.3 dB</span></li><li style="--i:4"><b>Output</b><span>USB DAC, wired, Bluetooth or speaker: the tuner is told which</span></li></ol>
+<h3>From what you play to what comes next</h3>
+<ol class="flow cycle"><li style="--i:0"><b>You listen</b><span>Finished and skipped tracks are noted</span></li><li style="--i:1"><b>History</b><span>The last 250 entries, in a private file</span></li><li style="--i:2"><b>Summary</b><span>Favorites, recent skips, time of day</span></li><li style="--i:3"><b>Gemini or Groq</b><span>Asked with your own API key</span></li><li style="--i:4"><b>Result</b><span>Checked, then played or applied to the equalizer</span></li></ol>
+</div>
+<ul class="notes"><li data-reveal><h3>Room before the boost</h3><p>A raised band can push a loud track past full scale, so the input comes down first and the limiter only handles what is left. <a href="/guides/android-equalizer-dynamicsprocessing/">The guide shows the code.</a></p></li><li data-reveal><h3>Checked before you hear it</h3><p>A curve from the model needs exactly ten values, and each one is held between −6 and +6 dB.</p></li><li data-reveal><h3>Your key stays encrypted</h3><p>API keys sit in Android's encrypted preferences. The history file stays on the phone: the model gets a short summary of it, plus your request.</p></li><li data-reveal><h3>Music first</h3><p>The equalizer needs Android 9. On Android 8, or where the effect cannot be created, playback goes on without it.</p></li></ul>
+</section>
 <section data-reveal><h2 data-decode>What I changed</h2><div><ul><li>Built SomiAI Studio, the screen for recommendations and sound</li><li>Wrote the recommendation client for Gemini and Groq, and the taste profile behind it</li><li>Wrote the per-track sound tuner and an audio engine that detects a USB DAC, wired headphones, Bluetooth or the speaker</li></ul></div></section>
 <section data-reveal><h2 data-decode>Guides</h2><div><p><a href="/guides/android-equalizer-dynamicsprocessing/">10-band equalizer for ExoPlayer with DynamicsProcessing</a></p><p><a href="/guides/gemini-groq-json-kotlin/">Reliable JSON from Gemini and Groq in a Kotlin app</a></p></div></section>
-<section data-reveal><h2 data-decode>Credits</h2><div><p>SomiMusic is a modified version of <a href="https://github.com/kushagrasinghx/BitChord">BitChord</a> by Kushagra Singh and contributors. Modified by <a href="/">Mahmoud Almasi</a> (<span lang="fa" dir="rtl">محمود الماسی</span>) and contributors since 1 December 2026.</p>
+<section data-reveal><h2 data-decode>Credits</h2><div><p>SomiMusic is a modified version of <a href="https://github.com/kushagrasinghx/BitChord">BitChord</a> by Kushagra Singh and contributors. Modified by <a href="/">Mahmoud Almasi</a> and contributors since 1 December 2026.</p>
 <p>Free software under the GNU General Public License, version 3. SomiMusic is not affiliated with YouTube or Google.</p>
 <p><a href="https://github.com/MahmoudAlmasi/SomiMusic">SomiMusic source code on GitHub</a></p></div></section>
 </main>
 <footer class="foot"><div class="wrap">
 <h2 data-decode>Find me</h2>
 <p><a class="gh" rel="me" href="https://github.com/MahmoudAlmasi">MahmoudAlmasi on GitHub</a></p>
-<p class="note">This is the site of Mahmoud Almasi the app developer. Several other people share the name, including a physician in Tehran.</p>
-<div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span class="sig" lang="fa" dir="rtl">محمود الماسی</span><a class="rss" href="/feed.xml">RSS</a></div>
+<div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span class="who">Mahmoud Almasi, Frankfurt</span><a class="rss" href="/feed.xml">RSS</a></div>
 </div></footer>
-<script src="/assets/gem.js?v=6f547065" defer></script>
-<script src="/assets/motion.js?v=f69caf24" defer></script>
+<script src="/assets/gem.js?v=2d3f626f" defer></script>
+<script src="/assets/motion.js?v=22e921cc" defer></script>
 </body>
 </html>
