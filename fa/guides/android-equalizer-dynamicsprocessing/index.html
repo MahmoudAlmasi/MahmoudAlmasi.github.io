@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اکولایزر ۱۰ باند برای ExoPlayer با DynamicsProcessing | محمود الماسی</title>
+<meta name="description" content="ساخت اکولایزر ۱۰ باند با لیمیتر برای ExoPlayer با DynamicsProcessing اندروید: مرز باندها، فضای خالی صدا و نشست صوتی، همراه کد کاتلین.">
+<meta name="author" content="Mahmoud Almasi">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mahmoudalmasi.github.io/fa/guides/android-equalizer-dynamicsprocessing/">
+<link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/">
+<link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/guides/android-equalizer-dynamicsprocessing/">
+<link rel="alternate" hreflang="fa" href="https://mahmoudalmasi.github.io/fa/guides/android-equalizer-dynamicsprocessing/">
+<link rel="alternate" hreflang="x-default" href="https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/">
+<link rel="me" href="https://github.com/MahmoudAlmasi">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mahmoud Almasi">
+<meta property="og:title" content="اکولایزر ۱۰ باند برای ExoPlayer با DynamicsProcessing | محمود الماسی">
+<meta property="og:description" content="ساخت اکولایزر ۱۰ باند با لیمیتر برای ExoPlayer با DynamicsProcessing اندروید: مرز باندها، فضای خالی صدا و نشست صوتی، همراه کد کاتلین.">
+<meta property="og:url" content="https://mahmoudalmasi.github.io/fa/guides/android-equalizer-dynamicsprocessing/">
+<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mahmoudalmasi.github.io/fa/guides/android-equalizer-dynamicsprocessing/#article",
+   "headline": "اکولایزر ۱۰ باند برای ExoPlayer با DynamicsProcessing",
+   "description": "ساخت اکولایزر ۱۰ باند با لیمیتر برای ExoPlayer با DynamicsProcessing اندروید: مرز باندها، فضای خالی صدا و نشست صوتی، همراه کد کاتلین.",
+   "inLanguage": "fa",
+   "datePublished": "2026-12-23T15:00:00+01:00",
+   "dateModified": "2026-12-23T15:00:00+01:00",
+   "image": [
+    "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg"
+   ],
+   "mainEntityOfPage": "https://mahmoudalmasi.github.io/fa/guides/android-equalizer-dynamicsprocessing/",
+   "author": {
+    "@type": "Person",
+    "@id": "https://mahmoudalmasi.github.io/#person",
+    "name": "Mahmoud Almasi",
+    "url": "https://mahmoudalmasi.github.io/"
+   },
+   "publisher": {
+    "@id": "https://mahmoudalmasi.github.io/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mahmoudalmasi.github.io/#person",
+   "name": "Mahmoud Almasi",
+   "alternateName": [
+    "محمود الماسی",
+    "MahmoudAlmasi"
+   ],
+   "url": "https://mahmoudalmasi.github.io/",
+   "image": "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg",
+   "jobTitle": "Android developer",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Frankfurt",
+    "addressCountry": "DE"
+   },
+   "description": "Android developer in Frankfurt, maker of DoghiPlayer and SomiMusic.",
+   "disambiguatingDescription": "Android developer in Frankfurt, not the physician of the same name.",
+   "knowsAbout": [
+    "Android",
+    "Kotlin",
+    "Android TV",
+    "GitHub Actions"
+   ],
+   "sameAs": [
+    "https://github.com/MahmoudAlmasi"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "محمود الماسی",
+     "item": "https://mahmoudalmasi.github.io/fa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "اکولایزر ۱۰ باند برای ExoPlayer با DynamicsProcessing",
+     "item": "https://mahmoudalmasi.github.io/fa/guides/android-equalizer-dynamicsprocessing/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="article">
+<header class="hero slim">
+<nav class="langs"><a class="me" href="/fa/">محمود الماسی</a><a href="/guides/android-equalizer-dynamicsprocessing/" lang="en" hreflang="en">English</a><a href="/de/guides/android-equalizer-dynamicsprocessing/" lang="de" hreflang="de">Deutsch</a><a href="/fa/guides/android-equalizer-dynamicsprocessing/" lang="fa" hreflang="fa" aria-current="page">فارسی</a></nav>
+<h1 class="t">اکولایزر ۱۰ باند برای ExoPlayer با DynamicsProcessing</h1>
+<p class="lead by">نویسنده: <a rel="author" href="/fa/">محمود الماسی</a>. <time datetime="2026-12-23">انتشار: ۲ دی ۱۴۰۵</time></p>
+</header>
+<main class="guide">
+<p class="intro">اندروید از نسخهٔ ۹ (API 28) افکت DynamicsProcessing را دارد. این افکت یک‌جا اکولایزر چندباندی و لیمیتر می‌دهد و به نشست صوتی پلیر وصل می‌شود. کد این راهنما بر پایهٔ موتور صوتی <a href="/fa/somimusic/">SomiMusic</a> است.</p>
+<h2>ساختن افکت</h2>
+<p>همان اول تعیین می‌کنی افکت چه مرحله‌هایی داشته باشد. برای اکولایزر، مرحلهٔ اول اکولایزر و لیمیتر لازم است. کمپرسور را خاموش بگذار تا فاصلهٔ بخش‌های آرام و بلند حفظ شود.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>val config = DynamicsProcessing.Config.Builder(
+    DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,
+    2,         // channels
+    true, 10,  // equalizer with ten bands
+    false, 0,  // no compressor
+    false, 0,  // no second equalizer
+    true,      // limiter
+).build()
+
+val effect = DynamicsProcessing(0, audioSessionId, config)</code></pre>
+<h2>باندها را با مرز بالایی‌شان تعریف کن</h2>
+<p>مقدار دوم <code>EqBand</code> وسط باند نیست. <a href="https://developer.android.com/reference/android/media/audiofx/DynamicsProcessing.EqBand">بالاترین فرکانسی است که باند پوشش می‌دهد</a> و هر باند از جایی شروع می‌شود که باند قبلی تمام شده. اگر فرکانس‌های مرکزی معمول را بدهی، همهٔ باندها پایین‌تر از جای درست می‌افتند. پس اول مرز بین هر دو باند همسایه را حساب کن.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>val centers = floatArrayOf(
+    32f, 64f, 125f, 250f, 500f,
+    1000f, 2000f, 4000f, 8000f, 16000f,
+)
+
+val edges = FloatArray(centers.size) { i -&gt;
+    if (i &lt; centers.lastIndex) sqrt(centers[i] * centers[i + 1]) else 20_000f
+}
+
+val eq = DynamicsProcessing.Eq(true, true, centers.size)
+gainsDb.forEachIndexed { i, gain -&gt;
+    eq.setBand(i, DynamicsProcessing.EqBand(true, edges[i], gain.coerceIn(-8f, 8f)))
+}
+effect.setPreEqAllChannelsTo(eq)</code></pre>
+<p>برای فرکانس‌های مرکزی بالا، مرزهای اول حدود ۴۵، ۸۹ و ۱۷۷ هرتز می‌شوند.</p>
+<h2>برای تقویت، جا باز کن</h2>
+<p>باندی که ۳ دسی‌بل بالا رفته، می‌تواند آهنگ بلند را از حد مجاز بگذراند. ورودی را به اندازهٔ بیشترین تقویت به‌اضافهٔ کمی ذخیره پایین بیاور: برای ۳ دسی‌بل تقویت، پیش‌تقویت می‌شود منفی ۳٫۸ دسی‌بل. آن‌وقت لیمیتر فقط اوج‌های باقی‌مانده را می‌گیرد.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>val maxBoost = gainsDb.max().coerceAtLeast(0f)
+val preamp = if (maxBoost &gt; 0f) -(maxBoost + 0.8f) else 0f
+effect.setInputGainAllChannelsTo(preamp)
+
+effect.setLimiterAllChannelsTo(
+    DynamicsProcessing.Limiter(
+        true, true, // in use, enabled
+        0,          // link group: both channels together
+        1f, 60f,    // attack and release in ms
+        10f,        // ratio
+        -0.3f,      // threshold in dB
+        0f,         // gain after the limiter
+    )
+)
+effect.enabled = true</code></pre>
+<h2>نشست صوتی را دنبال کن</h2>
+<p>افکت به یک نشست صوتی وصل است. وقتی اپ پلیر تازه می‌سازد، مثلاً برای محو تدریجی بین دو آهنگ، مقدار <code>exoPlayer.audioSessionId</code> ممکن است عوض شود. افکت قبلی را آزاد کن و یکی تازه بساز. ساخت افکت روی بعضی دستگاه‌ها ممکن است خطا بدهد، پس پلیر باید بدون آن هم کار کند.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>fun attach(sessionId: Int) {
+    if (sessionId &lt;= 0) return
+    effect?.release()
+    effect = null
+    if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.P) return
+    effect = runCatching { DynamicsProcessing(0, sessionId, config) }.getOrNull()
+}</code></pre>
+<h2>درست خاموشش کن</h2>
+<p>برای صدای دست‌نخورده، به‌جای صفر کردن باندها <code>effect.enabled = false</code> را بگذار. وقتی پخش تمام شد، افکت را آزاد کن.</p>
+<p><a href="https://github.com/MahmoudAlmasi/SomiMusic/blob/main/app/src/main/java/com/music/bitchord/audio/SomiHiResEngine.kt">کد کامل در گیتهاب</a></p>
+</main>
+</body>
+</html>

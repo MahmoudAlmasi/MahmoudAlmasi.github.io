@@ -39,3 +39,21 @@ ul{padding-inline-start:1.2rem}
  article,.project section,.find{grid-template-columns:minmax(0,1fr)}
 }
 .project section+section{margin-top:1.75rem}
+.langs{flex-wrap:wrap}
+.langs .me{margin-inline-end:auto;font-weight:650}
+.g{display:block}
+.g h3{font-size:1.25rem;margin-bottom:.35rem}
+[dir=rtl] .g h3{text-align:start}
+h1.t{font-size:clamp(2rem,4.6vw,3.75rem);max-width:22ch;letter-spacing:-.02em;text-wrap:balance}
+[dir=rtl] h1.t{line-height:1.5;letter-spacing:0;max-width:26ch}
+.by{font-size:1.1rem;font-weight:450}
+.guide{max-width:calc(46rem + 2*var(--pad))}
+.guide p{max-width:42rem}
+.guide h2{margin:2.75rem 0 .75rem}
+.intro{font-size:1.25rem;line-height:1.6}
+[dir=rtl] .intro{line-height:1.9}
+pre{margin:1.25rem 0;padding:1.1rem 1.25rem;background:#F1F0EE;border-inline-start:4px solid var(--amber);overflow-x:auto;font-size:.95rem;line-height:1.55;text-align:left}
+pre:focus-visible{outline:3px solid var(--ink)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.92em}
+p code{direction:ltr;unicode-bidi:isolate;background:#F1F0EE;padding:.1em .3em}
+[dir=rtl] .slim h1 span[lang=en]{text-align:right}

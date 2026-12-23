@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Mahmoud Almasi</title><link>https://mahmoudalmasi.github.io/</link><description>Android guides by Mahmoud Almasi</description><language>en</language><atom:link href="https://mahmoudalmasi.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>10-band equalizer for ExoPlayer with DynamicsProcessing</title><link>https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/</link><guid isPermaLink="true">https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/</guid><pubDate>Wed, 23 Dec 2026 15:00:00 +0100</pubDate><description>&lt;p&gt;Android has shipped DynamicsProcessing since version 9 (API 28). One effect gives you a multi-band equalizer and a limiter, attached to the audio session of your player. The code here is based on the audio engine of &lt;a href="https://mahmoudalmasi.github.io/somimusic/"&gt;SomiMusic&lt;/a&gt;.&lt;/p&gt;&lt;h2&gt;Create the effect&lt;/h2&gt;&lt;p&gt;You decide at the start which stages the effect has. For an equalizer you need the first equalizer stage and the limiter. Leave the compressor off, so quiet and loud passages keep their distance.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;val config = DynamicsProcessing.Config.Builder(
+    DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,
+    2,         // channels
+    true, 10,  // equalizer with ten bands
+    false, 0,  // no compressor
+    false, 0,  // no second equalizer
+    true,      // limiter
+).build()
+
+val effect = DynamicsProcessing(0, audioSessionId, config)&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Set the bands by their upper edge&lt;/h2&gt;&lt;p&gt;The second value of &lt;code&gt;EqBand&lt;/code&gt; is not the center of the band. It is the &lt;a href="https://developer.android.com/reference/android/media/audiofx/DynamicsProcessing.EqBand"&gt;highest frequency the band covers&lt;/a&gt;, and the band starts where the previous one ends. If you pass the usual center frequencies, every band sits too low. So calculate the edge between two neighbors first.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;val centers = floatArrayOf(
+    32f, 64f, 125f, 250f, 500f,
+    1000f, 2000f, 4000f, 8000f, 16000f,
+)
+
+val edges = FloatArray(centers.size) { i -&amp;gt;
+    if (i &amp;lt; centers.lastIndex) sqrt(centers[i] * centers[i + 1]) else 20_000f
+}
+
+val eq = DynamicsProcessing.Eq(true, true, centers.size)
+gainsDb.forEachIndexed { i, gain -&amp;gt;
+    eq.setBand(i, DynamicsProcessing.EqBand(true, edges[i], gain.coerceIn(-8f, 8f)))
+}
+effect.setPreEqAllChannelsTo(eq)&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;For the centers above, the first edges are about 45, 89 and 177 Hz.&lt;/p&gt;&lt;h2&gt;Leave room for the boost&lt;/h2&gt;&lt;p&gt;A band raised by 3 dB can push a loud track over the maximum level. Lower the input by the largest boost plus a small reserve: a boost of 3 dB gives a preamp of -3.8 dB. The limiter then only catches the peaks that are left.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;val maxBoost = gainsDb.max().coerceAtLeast(0f)
+val preamp = if (maxBoost &amp;gt; 0f) -(maxBoost + 0.8f) else 0f
+effect.setInputGainAllChannelsTo(preamp)
+
+effect.setLimiterAllChannelsTo(
+    DynamicsProcessing.Limiter(
+        true, true, // in use, enabled
+        0,          // link group: both channels together
+        1f, 60f,    // attack and release in ms
+        10f,        // ratio
+        -0.3f,      // threshold in dB
+        0f,         // gain after the limiter
+    )
+)
+effect.enabled = true&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Follow the audio session&lt;/h2&gt;&lt;p&gt;The effect belongs to one audio session. When the app creates a new player, for example for a crossfade, &lt;code&gt;exoPlayer.audioSessionId&lt;/code&gt; can change. Release the old effect and create a new one. The constructor can fail on some devices, so the player must keep working without the effect.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;fun attach(sessionId: Int) {
+    if (sessionId &amp;lt;= 0) return
+    effect?.release()
+    effect = null
+    if (Build.VERSION.SDK_INT &amp;lt; Build.VERSION_CODES.P) return
+    effect = runCatching { DynamicsProcessing(0, sessionId, config) }.getOrNull()
+}&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Turn it off properly&lt;/h2&gt;&lt;p&gt;For unchanged output, set &lt;code&gt;effect.enabled = false&lt;/code&gt; instead of setting all bands to zero. Release the effect when playback ends.&lt;/p&gt;</description></item>
+<item><title>Reliable JSON from Gemini and Groq in a Kotlin app</title><link>https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/</link><guid isPermaLink="true">https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/</guid><pubDate>Wed, 23 Dec 2026 15:00:00 +0100</pubDate><description>&lt;p&gt;A language model writes text, but your app needs data. These five steps turn the answer into an object you can use. The code is shortened from &lt;a href="https://mahmoudalmasi.github.io/somimusic/"&gt;SomiMusic&lt;/a&gt;, which asks Gemini or Groq for an equalizer curve that fits the track.&lt;/p&gt;&lt;h2&gt;Ask for JSON in the request&lt;/h2&gt;&lt;p&gt;Both services have a setting for it. Gemini uses &lt;code&gt;responseMimeType&lt;/code&gt;, Groq uses &lt;code&gt;response_format&lt;/code&gt;. For data, a low temperature works better than a high one.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;// Gemini
+GeminiRequest(
+    systemInstruction = GeminiContent(listOf(GeminiPart(rules))),
+    contents = listOf(GeminiContent(listOf(GeminiPart(question)))),
+    generationConfig = GeminiConfig(responseMimeType = "application/json", temperature = 0.35),
+)
+
+// Groq
+GroqRequest(
+    model = model,
+    messages = listOf(GroqMessage("system", rules), GroqMessage("user", question)),
+    responseFormat = GroqFormat("json_object"),
+    temperature = 0.35,
+)&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Show the exact shape in the rules&lt;/h2&gt;&lt;p&gt;The setting makes the answer JSON, but not your JSON. Put a complete example into the system prompt, with every field name and the limits for the values.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;Return ONLY valid JSON:
+{
+  "name": "Short profile name",
+  "gainsDb": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+gainsDb MUST contain exactly 10 numbers between -6.0 and +6.0.&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Read it with tolerance&lt;/h2&gt;&lt;p&gt;Some answers still arrive inside a Markdown code fence, or with an extra field. Remove the fence and let the parser ignore what it does not know.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;private val json = Json {
+    ignoreUnknownKeys = true
+    isLenient = true
+}
+
+val cleaned = answer.trim()
+    .removePrefix("```json")
+    .removePrefix("```")
+    .removeSuffix("```")
+    .trim()
+
+val profile = json.decodeFromString&amp;lt;SoundProfile&amp;gt;(cleaned)&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Check the values&lt;/h2&gt;&lt;p&gt;Valid JSON can still hold wrong values. Check the length of lists and limit numbers before they reach the rest of the app. Here a wrong number would change the volume in someone's ears.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;require(profile.gainsDb.size == 10) { "Wrong number of bands" }
+val safe = profile.copy(gainsDb = profile.gainsDb.map { it.coerceIn(-6f, 6f) })&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Have a second model ready&lt;/h2&gt;&lt;p&gt;Models are overloaded at times, and old names get switched off. If the first request fails, try once with a second model. After that, show the error.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;val answer = runCatching { ask(mainModel, rules, question) }
+    .getOrElse { failure -&amp;gt;
+        if (mainModel == FALLBACK_MODEL) throw failure
+        ask(FALLBACK_MODEL, rules, question)
+    }&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Keep your key out of the APK&lt;/h2&gt;&lt;p&gt;Anyone can unpack an APK and read a key inside it. Let people enter their own key and store it encrypted, or send the requests through your own server.&lt;/p&gt;</description></item>
+</channel></rss>

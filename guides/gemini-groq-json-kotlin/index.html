@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reliable JSON from Gemini and Groq in a Kotlin app | Mahmoud Almasi</title>
+<meta name="description" content="How to get JSON your Kotlin app can trust from Gemini and Groq: request format, clear rules, tolerant parsing, value checks and a fallback model.">
+<meta name="author" content="Mahmoud Almasi">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/">
+<link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/">
+<link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/guides/gemini-groq-json-kotlin/">
+<link rel="alternate" hreflang="fa" href="https://mahmoudalmasi.github.io/fa/guides/gemini-groq-json-kotlin/">
+<link rel="alternate" hreflang="x-default" href="https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/">
+<link rel="me" href="https://github.com/MahmoudAlmasi">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mahmoud Almasi">
+<meta property="og:title" content="Reliable JSON from Gemini and Groq in a Kotlin app | Mahmoud Almasi">
+<meta property="og:description" content="How to get JSON your Kotlin app can trust from Gemini and Groq: request format, clear rules, tolerant parsing, value checks and a fallback model.">
+<meta property="og:url" content="https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/">
+<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/#article",
+   "headline": "Reliable JSON from Gemini and Groq in a Kotlin app",
+   "description": "How to get JSON your Kotlin app can trust from Gemini and Groq: request format, clear rules, tolerant parsing, value checks and a fallback model.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-23T15:00:00+01:00",
+   "dateModified": "2026-12-23T15:00:00+01:00",
+   "image": [
+    "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg"
+   ],
+   "mainEntityOfPage": "https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/",
+   "author": {
+    "@type": "Person",
+    "@id": "https://mahmoudalmasi.github.io/#person",
+    "name": "Mahmoud Almasi",
+    "url": "https://mahmoudalmasi.github.io/"
+   },
+   "publisher": {
+    "@id": "https://mahmoudalmasi.github.io/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mahmoudalmasi.github.io/#person",
+   "name": "Mahmoud Almasi",
+   "alternateName": [
+    "محمود الماسی",
+    "MahmoudAlmasi"
+   ],
+   "url": "https://mahmoudalmasi.github.io/",
+   "image": "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg",
+   "jobTitle": "Android developer",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Frankfurt",
+    "addressCountry": "DE"
+   },
+   "description": "Android developer in Frankfurt, maker of DoghiPlayer and SomiMusic.",
+   "disambiguatingDescription": "Android developer in Frankfurt, not the physician of the same name.",
+   "knowsAbout": [
+    "Android",
+    "Kotlin",
+    "Android TV",
+    "GitHub Actions"
+   ],
+   "sameAs": [
+    "https://github.com/MahmoudAlmasi"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Mahmoud Almasi",
+     "item": "https://mahmoudalmasi.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Reliable JSON from Gemini and Groq in a Kotlin app",
+     "item": "https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="article">
+<header class="hero slim">
+<nav class="langs"><a class="me" href="/">Mahmoud Almasi</a><a href="/guides/gemini-groq-json-kotlin/" lang="en" hreflang="en" aria-current="page">English</a><a href="/de/guides/gemini-groq-json-kotlin/" lang="de" hreflang="de">Deutsch</a><a href="/fa/guides/gemini-groq-json-kotlin/" lang="fa" hreflang="fa">فارسی</a></nav>
+<h1 class="t">Reliable JSON from Gemini and Groq in a Kotlin app</h1>
+<p class="lead by">By <a rel="author" href="/">Mahmoud Almasi</a>. <time datetime="2026-12-23">Published 23 December 2026</time></p>
+</header>
+<main class="guide">
+<p class="intro">A language model writes text, but your app needs data. These five steps turn the answer into an object you can use. The code is shortened from <a href="/somimusic/">SomiMusic</a>, which asks Gemini or Groq for an equalizer curve that fits the track.</p>
+<h2>Ask for JSON in the request</h2>
+<p>Both services have a setting for it. Gemini uses <code>responseMimeType</code>, Groq uses <code>response_format</code>. For data, a low temperature works better than a high one.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>// Gemini
+GeminiRequest(
+    systemInstruction = GeminiContent(listOf(GeminiPart(rules))),
+    contents = listOf(GeminiContent(listOf(GeminiPart(question)))),
+    generationConfig = GeminiConfig(responseMimeType = "application/json", temperature = 0.35),
+)
+
+// Groq
+GroqRequest(
+    model = model,
+    messages = listOf(GroqMessage("system", rules), GroqMessage("user", question)),
+    responseFormat = GroqFormat("json_object"),
+    temperature = 0.35,
+)</code></pre>
+<h2>Show the exact shape in the rules</h2>
+<p>The setting makes the answer JSON, but not your JSON. Put a complete example into the system prompt, with every field name and the limits for the values.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>Return ONLY valid JSON:
+{
+  "name": "Short profile name",
+  "gainsDb": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+gainsDb MUST contain exactly 10 numbers between -6.0 and +6.0.</code></pre>
+<h2>Read it with tolerance</h2>
+<p>Some answers still arrive inside a Markdown code fence, or with an extra field. Remove the fence and let the parser ignore what it does not know.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>private val json = Json {
+    ignoreUnknownKeys = true
+    isLenient = true
+}
+
+val cleaned = answer.trim()
+    .removePrefix("```json")
+    .removePrefix("```")
+    .removeSuffix("```")
+    .trim()
+
+val profile = json.decodeFromString&lt;SoundProfile&gt;(cleaned)</code></pre>
+<h2>Check the values</h2>
+<p>Valid JSON can still hold wrong values. Check the length of lists and limit numbers before they reach the rest of the app. Here a wrong number would change the volume in someone's ears.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>require(profile.gainsDb.size == 10) { "Wrong number of bands" }
+val safe = profile.copy(gainsDb = profile.gainsDb.map { it.coerceIn(-6f, 6f) })</code></pre>
+<h2>Have a second model ready</h2>
+<p>Models are overloaded at times, and old names get switched off. If the first request fails, try once with a second model. After that, show the error.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>val answer = runCatching { ask(mainModel, rules, question) }
+    .getOrElse { failure -&gt;
+        if (mainModel == FALLBACK_MODEL) throw failure
+        ask(FALLBACK_MODEL, rules, question)
+    }</code></pre>
+<h2>Keep your key out of the APK</h2>
+<p>Anyone can unpack an APK and read a key inside it. Let people enter their own key and store it encrypted, or send the requests through your own server.</p>
+<p><a href="https://github.com/MahmoudAlmasi/SomiMusic/blob/main/app/src/main/java/com/music/bitchord/ai/SomiAiSoundTuner.kt">Full source on GitHub</a></p>
+</main>
+</body>
+</html>

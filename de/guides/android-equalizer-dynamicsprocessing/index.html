@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10-Band-Equalizer für ExoPlayer mit DynamicsProcessing | Mahmoud Almasi</title>
+<meta name="description" content="So baust du mit DynamicsProcessing einen 10-Band-Equalizer mit Limiter für ExoPlayer: Bandgrenzen, Reserve und Audio-Sessions, mit Kotlin-Code.">
+<meta name="author" content="Mahmoud Almasi">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mahmoudalmasi.github.io/de/guides/android-equalizer-dynamicsprocessing/">
+<link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/">
+<link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/guides/android-equalizer-dynamicsprocessing/">
+<link rel="alternate" hreflang="fa" href="https://mahmoudalmasi.github.io/fa/guides/android-equalizer-dynamicsprocessing/">
+<link rel="alternate" hreflang="x-default" href="https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/">
+<link rel="me" href="https://github.com/MahmoudAlmasi">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mahmoud Almasi">
+<meta property="og:title" content="10-Band-Equalizer für ExoPlayer mit DynamicsProcessing | Mahmoud Almasi">
+<meta property="og:description" content="So baust du mit DynamicsProcessing einen 10-Band-Equalizer mit Limiter für ExoPlayer: Bandgrenzen, Reserve und Audio-Sessions, mit Kotlin-Code.">
+<meta property="og:url" content="https://mahmoudalmasi.github.io/de/guides/android-equalizer-dynamicsprocessing/">
+<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mahmoudalmasi.github.io/de/guides/android-equalizer-dynamicsprocessing/#article",
+   "headline": "10-Band-Equalizer für ExoPlayer mit DynamicsProcessing",
+   "description": "So baust du mit DynamicsProcessing einen 10-Band-Equalizer mit Limiter für ExoPlayer: Bandgrenzen, Reserve und Audio-Sessions, mit Kotlin-Code.",
+   "inLanguage": "de",
+   "datePublished": "2026-12-23T15:00:00+01:00",
+   "dateModified": "2026-12-23T15:00:00+01:00",
+   "image": [
+    "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg"
+   ],
+   "mainEntityOfPage": "https://mahmoudalmasi.github.io/de/guides/android-equalizer-dynamicsprocessing/",
+   "author": {
+    "@type": "Person",
+    "@id": "https://mahmoudalmasi.github.io/#person",
+    "name": "Mahmoud Almasi",
+    "url": "https://mahmoudalmasi.github.io/"
+   },
+   "publisher": {
+    "@id": "https://mahmoudalmasi.github.io/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mahmoudalmasi.github.io/#person",
+   "name": "Mahmoud Almasi",
+   "alternateName": [
+    "محمود الماسی",
+    "MahmoudAlmasi"
+   ],
+   "url": "https://mahmoudalmasi.github.io/",
+   "image": "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg",
+   "jobTitle": "Android developer",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Frankfurt",
+    "addressCountry": "DE"
+   },
+   "description": "Android developer in Frankfurt, maker of DoghiPlayer and SomiMusic.",
+   "disambiguatingDescription": "Android developer in Frankfurt, not the physician of the same name.",
+   "knowsAbout": [
+    "Android",
+    "Kotlin",
+    "Android TV",
+    "GitHub Actions"
+   ],
+   "sameAs": [
+    "https://github.com/MahmoudAlmasi"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Mahmoud Almasi",
+     "item": "https://mahmoudalmasi.github.io/de/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "10-Band-Equalizer für ExoPlayer mit DynamicsProcessing",
+     "item": "https://mahmoudalmasi.github.io/de/guides/android-equalizer-dynamicsprocessing/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="article">
+<header class="hero slim">
+<nav class="langs"><a class="me" href="/de/">Mahmoud Almasi</a><a href="/guides/android-equalizer-dynamicsprocessing/" lang="en" hreflang="en">English</a><a href="/de/guides/android-equalizer-dynamicsprocessing/" lang="de" hreflang="de" aria-current="page">Deutsch</a><a href="/fa/guides/android-equalizer-dynamicsprocessing/" lang="fa" hreflang="fa">فارسی</a></nav>
+<h1 class="t">10-Band-Equalizer für ExoPlayer mit DynamicsProcessing</h1>
+<p class="lead by">Von <a rel="author" href="/de/">Mahmoud Almasi</a>. <time datetime="2026-12-23">Veröffentlicht am 23. Dezember 2026</time></p>
+</header>
+<main class="guide">
+<p class="intro">Seit Version 9 (API 28) gibt es in Android DynamicsProcessing. Ein einziger Effekt liefert Equalizer und Limiter und hängt an der Audio-Session deines Players. Der Code hier beruht auf der Audio-Engine von <a href="/de/somimusic/">SomiMusic</a>.</p>
+<h2>Den Effekt anlegen</h2>
+<p>Welche Stufen der Effekt hat, legst du am Anfang fest. Für einen Equalizer brauchst du die erste Equalizer-Stufe und den Limiter. Der Kompressor bleibt aus, damit leise und laute Stellen ihren Abstand behalten.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>val config = DynamicsProcessing.Config.Builder(
+    DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,
+    2,         // channels
+    true, 10,  // equalizer with ten bands
+    false, 0,  // no compressor
+    false, 0,  // no second equalizer
+    true,      // limiter
+).build()
+
+val effect = DynamicsProcessing(0, audioSessionId, config)</code></pre>
+<h2>Bänder über ihre obere Grenze setzen</h2>
+<p>Der zweite Wert von <code>EqBand</code> ist nicht die Mitte des Bandes. Er ist die <a href="https://developer.android.com/reference/android/media/audiofx/DynamicsProcessing.EqBand">höchste Frequenz, die das Band abdeckt</a>, und das Band beginnt dort, wo das vorige endet. Übergibst du die üblichen Mittenfrequenzen, liegt jedes Band zu tief. Berechne deshalb zuerst die Grenze zwischen zwei Nachbarn.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>val centers = floatArrayOf(
+    32f, 64f, 125f, 250f, 500f,
+    1000f, 2000f, 4000f, 8000f, 16000f,
+)
+
+val edges = FloatArray(centers.size) { i -&gt;
+    if (i &lt; centers.lastIndex) sqrt(centers[i] * centers[i + 1]) else 20_000f
+}
+
+val eq = DynamicsProcessing.Eq(true, true, centers.size)
+gainsDb.forEachIndexed { i, gain -&gt;
+    eq.setBand(i, DynamicsProcessing.EqBand(true, edges[i], gain.coerceIn(-8f, 8f)))
+}
+effect.setPreEqAllChannelsTo(eq)</code></pre>
+<p>Bei den Mittenfrequenzen oben liegen die ersten Grenzen bei etwa 45, 89 und 177 Hz.</p>
+<h2>Reserve für die Anhebung lassen</h2>
+<p>Ein um 3 dB angehobenes Band kann einen lauten Titel übersteuern. Senke den Eingang um die größte Anhebung plus eine kleine Reserve ab: Bei 3 dB Anhebung ergibt das -3,8 dB Vorverstärkung. Der Limiter fängt dann nur noch die übrigen Spitzen ab.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>val maxBoost = gainsDb.max().coerceAtLeast(0f)
+val preamp = if (maxBoost &gt; 0f) -(maxBoost + 0.8f) else 0f
+effect.setInputGainAllChannelsTo(preamp)
+
+effect.setLimiterAllChannelsTo(
+    DynamicsProcessing.Limiter(
+        true, true, // in use, enabled
+        0,          // link group: both channels together
+        1f, 60f,    // attack and release in ms
+        10f,        // ratio
+        -0.3f,      // threshold in dB
+        0f,         // gain after the limiter
+    )
+)
+effect.enabled = true</code></pre>
+<h2>Der Audio-Session folgen</h2>
+<p>Der Effekt gehört zu genau einer Audio-Session. Legt die App einen neuen Player an, etwa für eine Überblendung, kann sich <code>exoPlayer.audioSessionId</code> ändern. Gib den alten Effekt frei und lege einen neuen an. Der Konstruktor kann auf manchen Geräten fehlschlagen, deshalb muss der Player auch ohne Effekt laufen.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>fun attach(sessionId: Int) {
+    if (sessionId &lt;= 0) return
+    effect?.release()
+    effect = null
+    if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.P) return
+    effect = runCatching { DynamicsProcessing(0, sessionId, config) }.getOrNull()
+}</code></pre>
+<h2>Richtig ausschalten</h2>
+<p>Für unveränderten Klang setzt du <code>effect.enabled = false</code>, statt alle Bänder auf null zu stellen. Gib den Effekt frei, wenn die Wiedergabe endet.</p>
+<p><a href="https://github.com/MahmoudAlmasi/SomiMusic/blob/main/app/src/main/java/com/music/bitchord/audio/SomiHiResEngine.kt">Vollständiger Quelltext auf GitHub</a></p>
+</main>
+</body>
+</html>

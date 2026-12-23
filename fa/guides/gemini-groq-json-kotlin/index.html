@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گرفتن JSON قابل‌اعتماد از Gemini و Groq در اپ کاتلین | محمود الماسی</title>
+<meta name="description" content="چطور اپ کاتلین از Gemini و Groq جواب JSON قابل‌اعتماد بگیرد: قالب درخواست، قاعدهٔ روشن، خواندن با مدارا، بررسی مقدارها و مدل جایگزین.">
+<meta name="author" content="Mahmoud Almasi">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mahmoudalmasi.github.io/fa/guides/gemini-groq-json-kotlin/">
+<link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/">
+<link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/guides/gemini-groq-json-kotlin/">
+<link rel="alternate" hreflang="fa" href="https://mahmoudalmasi.github.io/fa/guides/gemini-groq-json-kotlin/">
+<link rel="alternate" hreflang="x-default" href="https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/">
+<link rel="me" href="https://github.com/MahmoudAlmasi">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mahmoud Almasi">
+<meta property="og:title" content="گرفتن JSON قابل‌اعتماد از Gemini و Groq در اپ کاتلین | محمود الماسی">
+<meta property="og:description" content="چطور اپ کاتلین از Gemini و Groq جواب JSON قابل‌اعتماد بگیرد: قالب درخواست، قاعدهٔ روشن، خواندن با مدارا، بررسی مقدارها و مدل جایگزین.">
+<meta property="og:url" content="https://mahmoudalmasi.github.io/fa/guides/gemini-groq-json-kotlin/">
+<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mahmoudalmasi.github.io/fa/guides/gemini-groq-json-kotlin/#article",
+   "headline": "گرفتن JSON قابل‌اعتماد از Gemini و Groq در اپ کاتلین",
+   "description": "چطور اپ کاتلین از Gemini و Groq جواب JSON قابل‌اعتماد بگیرد: قالب درخواست، قاعدهٔ روشن، خواندن با مدارا، بررسی مقدارها و مدل جایگزین.",
+   "inLanguage": "fa",
+   "datePublished": "2026-12-23T15:00:00+01:00",
+   "dateModified": "2026-12-23T15:00:00+01:00",
+   "image": [
+    "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg"
+   ],
+   "mainEntityOfPage": "https://mahmoudalmasi.github.io/fa/guides/gemini-groq-json-kotlin/",
+   "author": {
+    "@type": "Person",
+    "@id": "https://mahmoudalmasi.github.io/#person",
+    "name": "Mahmoud Almasi",
+    "url": "https://mahmoudalmasi.github.io/"
+   },
+   "publisher": {
+    "@id": "https://mahmoudalmasi.github.io/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mahmoudalmasi.github.io/#person",
+   "name": "Mahmoud Almasi",
+   "alternateName": [
+    "محمود الماسی",
+    "MahmoudAlmasi"
+   ],
+   "url": "https://mahmoudalmasi.github.io/",
+   "image": "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg",
+   "jobTitle": "Android developer",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Frankfurt",
+    "addressCountry": "DE"
+   },
+   "description": "Android developer in Frankfurt, maker of DoghiPlayer and SomiMusic.",
+   "disambiguatingDescription": "Android developer in Frankfurt, not the physician of the same name.",
+   "knowsAbout": [
+    "Android",
+    "Kotlin",
+    "Android TV",
+    "GitHub Actions"
+   ],
+   "sameAs": [
+    "https://github.com/MahmoudAlmasi"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "محمود الماسی",
+     "item": "https://mahmoudalmasi.github.io/fa/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "گرفتن JSON قابل‌اعتماد از Gemini و Groq در اپ کاتلین",
+     "item": "https://mahmoudalmasi.github.io/fa/guides/gemini-groq-json-kotlin/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="article">
+<header class="hero slim">
+<nav class="langs"><a class="me" href="/fa/">محمود الماسی</a><a href="/guides/gemini-groq-json-kotlin/" lang="en" hreflang="en">English</a><a href="/de/guides/gemini-groq-json-kotlin/" lang="de" hreflang="de">Deutsch</a><a href="/fa/guides/gemini-groq-json-kotlin/" lang="fa" hreflang="fa" aria-current="page">فارسی</a></nav>
+<h1 class="t">گرفتن JSON قابل‌اعتماد از Gemini و Groq در اپ کاتلین</h1>
+<p class="lead by">نویسنده: <a rel="author" href="/fa/">محمود الماسی</a>. <time datetime="2026-12-23">انتشار: ۲ دی ۱۴۰۵</time></p>
+</header>
+<main class="guide">
+<p class="intro">مدل زبانی متن می‌نویسد، ولی اپ تو داده لازم دارد. با این پنج گام، جواب به شیئی تبدیل می‌شود که می‌توانی از آن استفاده کنی. کد کوتاه‌شده و از <a href="/fa/somimusic/">SomiMusic</a> است؛ این اپ از Gemini یا Groq منحنی اکولایزری می‌خواهد که به آهنگ بخورد.</p>
+<h2>در خود درخواست JSON بخواه</h2>
+<p>هر دو سرویس تنظیمی برای این کار دارند: در Gemini گزینهٔ <code>responseMimeType</code> و در Groq گزینهٔ <code>response_format</code>. برای داده، دمای پایین بهتر از دمای بالا جواب می‌دهد.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>// Gemini
+GeminiRequest(
+    systemInstruction = GeminiContent(listOf(GeminiPart(rules))),
+    contents = listOf(GeminiContent(listOf(GeminiPart(question)))),
+    generationConfig = GeminiConfig(responseMimeType = "application/json", temperature = 0.35),
+)
+
+// Groq
+GroqRequest(
+    model = model,
+    messages = listOf(GroqMessage("system", rules), GroqMessage("user", question)),
+    responseFormat = GroqFormat("json_object"),
+    temperature = 0.35,
+)</code></pre>
+<h2>شکل دقیق جواب را در قاعده‌ها نشان بده</h2>
+<p>آن تنظیم فقط تضمین می‌کند جواب JSON باشد، نه JSON مورد نظر تو. در پیام سیستم یک نمونهٔ کامل بگذار، با نام همهٔ فیلدها و حد مقدارها.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>Return ONLY valid JSON:
+{
+  "name": "Short profile name",
+  "gainsDb": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+gainsDb MUST contain exactly 10 numbers between -6.0 and +6.0.</code></pre>
+<h2>با مدارا بخوان</h2>
+<p>بعضی جواب‌ها باز هم داخل بلوک کد مارک‌داون می‌آیند یا یک فیلد اضافه دارند. قاب را بردار و بگذار پارسر چیزی را که نمی‌شناسد نادیده بگیرد.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>private val json = Json {
+    ignoreUnknownKeys = true
+    isLenient = true
+}
+
+val cleaned = answer.trim()
+    .removePrefix("```json")
+    .removePrefix("```")
+    .removeSuffix("```")
+    .trim()
+
+val profile = json.decodeFromString&lt;SoundProfile&gt;(cleaned)</code></pre>
+<h2>مقدارها را بررسی کن</h2>
+<p>JSON درست هم می‌تواند مقدار غلط داشته باشد. پیش از رسیدن داده به بقیهٔ اپ، طول فهرست‌ها را بررسی و عددها را محدود کن. اینجا یک عدد غلط، بلندی صدا را در گوش کاربر عوض می‌کند.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>require(profile.gainsDb.size == 10) { "Wrong number of bands" }
+val safe = profile.copy(gainsDb = profile.gainsDb.map { it.coerceIn(-6f, 6f) })</code></pre>
+<h2>یک مدل دوم آماده داشته باش</h2>
+<p>گاهی مدل‌ها شلوغ‌اند و نام‌های قدیمی هم از کار می‌افتند. اگر درخواست اول شکست خورد، یک بار با مدل دوم امتحان کن. بعد از آن خطا را نشان بده.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code>val answer = runCatching { ask(mainModel, rules, question) }
+    .getOrElse { failure -&gt;
+        if (mainModel == FALLBACK_MODEL) throw failure
+        ask(FALLBACK_MODEL, rules, question)
+    }</code></pre>
+<h2>کلیدت را داخل APK نگذار</h2>
+<p>هر کسی می‌تواند APK را باز کند و کلید داخلش را بخواند. بگذار هر کس کلید خودش را وارد کند و آن را رمزشده ذخیره کن، یا درخواست‌ها را از سرور خودت بفرست.</p>
+<p><a href="https://github.com/MahmoudAlmasi/SomiMusic/blob/main/app/src/main/java/com/music/bitchord/ai/SomiAiSoundTuner.kt">کد کامل در گیتهاب</a></p>
+</main>
+</body>
+</html>

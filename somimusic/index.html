@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SomiMusic by Mahmoud Almasi</title>
+<title>SomiMusic by Mahmoud Almasi: Android music player with AI</title>
 <meta name="description" content="SomiMusic by Mahmoud Almasi is an open source Android music player with an AI studio for recommendations and sound tuning. Based on BitChord.">
 <meta name="author" content="Mahmoud Almasi">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://mahmoudalmasi.github.io/somimusic/">
+<link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/somimusic/">
+<link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/somimusic/">
+<link rel="alternate" hreflang="fa" href="https://mahmoudalmasi.github.io/fa/somimusic/">
+<link rel="alternate" hreflang="x-default" href="https://mahmoudalmasi.github.io/somimusic/">
 <link rel="me" href="https://github.com/MahmoudAlmasi">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mahmoud Almasi">
-<meta property="og:title" content="SomiMusic by Mahmoud Almasi">
+<meta property="og:title" content="SomiMusic by Mahmoud Almasi: Android music player with AI">
 <meta property="og:description" content="SomiMusic by Mahmoud Almasi is an open source Android music player with an AI studio for recommendations and sound tuning. Based on BitChord.">
 <meta property="og:url" content="https://mahmoudalmasi.github.io/somimusic/">
 <meta property="og:image" content="https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg">
@@ -19,6 +23,7 @@
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -65,6 +70,23 @@
    "sameAs": [
     "https://github.com/MahmoudAlmasi"
    ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Mahmoud Almasi",
+     "item": "https://mahmoudalmasi.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "SomiMusic",
+     "item": "https://mahmoudalmasi.github.io/somimusic/"
+    }
+   ]
   }
  ]
 }
@@ -72,14 +94,15 @@
 </head>
 <body class="project">
 <header class="hero slim">
-<nav class="langs" aria-label="Home"><a href="/">Mahmoud Almasi</a></nav>
-<h1><span>SomiMusic</span></h1>
+<nav class="langs"><a class="me" href="/">Mahmoud Almasi</a><a href="/somimusic/" lang="en" hreflang="en" aria-current="page">English</a><a href="/de/somimusic/" lang="de" hreflang="de">Deutsch</a><a href="/fa/somimusic/" lang="fa" hreflang="fa">فارسی</a></nav>
+<h1><span lang="en" dir="ltr">SomiMusic</span></h1>
 <p class="lead">An Android music player with an AI studio that recommends tracks and tunes the sound.</p>
 </header>
 <main>
 <section><h2>What it does</h2><div><p>SomiMusic builds a taste profile from what you play, skip and favorite. On the phone, the profile decides which tracks autoplay puts first. When you ask SomiAI Studio for new music, the app sends a summary of the profile to Gemini or Groq.</p></div></section>
 <section><h2>What I changed</h2><div><ul><li>Built SomiAI Studio, the screen for recommendations and sound</li><li>Wrote the recommendation client for Gemini and Groq, and the taste profile behind it</li><li>Wrote the per-track sound tuner and an audio engine that detects a USB DAC, wired headphones, Bluetooth or the speaker</li></ul></div></section>
-<section><h2>Credits</h2><div><p>SomiMusic is a modified version of <a href="https://github.com/kushagrasinghx/BitChord">BitChord</a> by Kushagra Singh and contributors. Modified by <a href="/">Mahmoud Almasi</a> (<span lang="fa" dir="rtl">محمود الماسی</span>) since 1 December 2026.</p>
+<section><h2>Guides</h2><div><p><a href="/guides/android-equalizer-dynamicsprocessing/">10-band equalizer for ExoPlayer with DynamicsProcessing</a></p><p><a href="/guides/gemini-groq-json-kotlin/">Reliable JSON from Gemini and Groq in a Kotlin app</a></p></div></section>
+<section><h2>Credits</h2><div><p>SomiMusic is a modified version of <a href="https://github.com/kushagrasinghx/BitChord">BitChord</a> by Kushagra Singh and contributors. Modified by <a href="/">Mahmoud Almasi</a> (<span lang="fa" dir="rtl">محمود الماسی</span>) and contributors since 1 December 2026.</p>
 <p>Free software under the GNU General Public License, version 3. SomiMusic is not affiliated with YouTube or Google.</p>
 <p><a href="https://github.com/MahmoudAlmasi/SomiMusic">SomiMusic source code on GitHub</a></p></div></section>
 </main>

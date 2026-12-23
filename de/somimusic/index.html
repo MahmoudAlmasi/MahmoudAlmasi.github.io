@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SomiMusic von Mahmoud Almasi: Musikplayer mit KI für Android</title>
+<meta name="description" content="SomiMusic von Mahmoud Almasi ist ein quelloffener Musikplayer für Android mit KI-Studio für Empfehlungen und Klang. Auf Basis von BitChord.">
+<meta name="author" content="Mahmoud Almasi">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://mahmoudalmasi.github.io/de/somimusic/">
+<link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/somimusic/">
+<link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/somimusic/">
+<link rel="alternate" hreflang="fa" href="https://mahmoudalmasi.github.io/fa/somimusic/">
+<link rel="alternate" hreflang="x-default" href="https://mahmoudalmasi.github.io/somimusic/">
+<link rel="me" href="https://github.com/MahmoudAlmasi">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mahmoud Almasi">
+<meta property="og:title" content="SomiMusic von Mahmoud Almasi: Musikplayer mit KI für Android">
+<meta property="og:description" content="SomiMusic von Mahmoud Almasi ist ein quelloffener Musikplayer für Android mit KI-Studio für Empfehlungen und Klang. Auf Basis von BitChord.">
+<meta property="og:url" content="https://mahmoudalmasi.github.io/de/somimusic/">
+<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://mahmoudalmasi.github.io/somimusic/#code",
+   "name": "SomiMusic",
+   "description": "SomiMusic von Mahmoud Almasi ist ein quelloffener Musikplayer für Android mit KI-Studio für Empfehlungen und Klang. Auf Basis von BitChord.",
+   "url": "https://mahmoudalmasi.github.io/de/somimusic/",
+   "codeRepository": "https://github.com/MahmoudAlmasi/SomiMusic",
+   "programmingLanguage": "Kotlin",
+   "runtimePlatform": "Android",
+   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "isBasedOn": "https://github.com/kushagrasinghx/BitChord",
+   "maintainer": {
+    "@id": "https://mahmoudalmasi.github.io/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mahmoudalmasi.github.io/#person",
+   "name": "Mahmoud Almasi",
+   "alternateName": [
+    "محمود الماسی",
+    "MahmoudAlmasi"
+   ],
+   "url": "https://mahmoudalmasi.github.io/",
+   "image": "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg",
+   "jobTitle": "Android developer",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Frankfurt",
+    "addressCountry": "DE"
+   },
+   "description": "Android developer in Frankfurt, maker of DoghiPlayer and SomiMusic.",
+   "disambiguatingDescription": "Android developer in Frankfurt, not the physician of the same name.",
+   "knowsAbout": [
+    "Android",
+    "Kotlin",
+    "Android TV",
+    "GitHub Actions"
+   ],
+   "sameAs": [
+    "https://github.com/MahmoudAlmasi"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Mahmoud Almasi",
+     "item": "https://mahmoudalmasi.github.io/de/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "SomiMusic",
+     "item": "https://mahmoudalmasi.github.io/de/somimusic/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="project">
+<header class="hero slim">
+<nav class="langs"><a class="me" href="/de/">Mahmoud Almasi</a><a href="/somimusic/" lang="en" hreflang="en">English</a><a href="/de/somimusic/" lang="de" hreflang="de" aria-current="page">Deutsch</a><a href="/fa/somimusic/" lang="fa" hreflang="fa">فارسی</a></nav>
+<h1><span lang="en" dir="ltr">SomiMusic</span></h1>
+<p class="lead">Ein Musikplayer für Android mit einem KI-Studio, das Titel vorschlägt und den Klang einstellt.</p>
+</header>
+<main>
+<section><h2>Was die App macht</h2><div><p>SomiMusic erstellt ein Geschmacksprofil aus dem, was du spielst, überspringst und als Favorit markierst. Auf dem Handy entscheidet das Profil, welche Titel die automatische Wiedergabe zuerst spielt. Fragst du SomiAI Studio nach neuer Musik, schickt die App eine Zusammenfassung des Profils an Gemini oder Groq.</p></div></section>
+<section><h2>Was ich verändert habe</h2><div><ul><li>SomiAI Studio, die Oberfläche für Empfehlungen und Klang</li><li>Die Anbindung an Gemini und Groq für Empfehlungen und das Geschmacksprofil dahinter</li><li>Die Klangeinstellung pro Titel und eine Audio-Engine, die USB-DAC, Kabelkopfhörer, Bluetooth oder Lautsprecher erkennt</li></ul></div></section>
+<section><h2>Anleitungen</h2><div><p><a href="/de/guides/android-equalizer-dynamicsprocessing/">10-Band-Equalizer für ExoPlayer mit DynamicsProcessing</a></p><p><a href="/de/guides/gemini-groq-json-kotlin/">Zuverlässiges JSON von Gemini und Groq in einer Kotlin-App</a></p></div></section>
+<section><h2>Herkunft und Lizenz</h2><div><p>SomiMusic ist eine veränderte Fassung von <a href="https://github.com/kushagrasinghx/BitChord">BitChord</a> von Kushagra Singh und Mitwirkenden. Verändert von <a href="/de/">Mahmoud Almasi</a> (<span lang="fa" dir="rtl">محمود الماسی</span>) und Mitwirkenden seit dem 1. Dezember 2026.</p>
+<p>Freie Software unter der GNU General Public License, Version 3. SomiMusic steht in keiner Verbindung zu YouTube oder Google.</p>
+<p><a href="https://github.com/MahmoudAlmasi/SomiMusic">Quelltext von SomiMusic auf GitHub</a></p></div></section>
+</main>
+</body>
+</html>
