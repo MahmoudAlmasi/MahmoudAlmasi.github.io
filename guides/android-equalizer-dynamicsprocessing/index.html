@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>10-band equalizer for ExoPlayer with DynamicsProcessing | Mahmoud Almasi</title>
-<meta name="description" content="Build a 10-band equalizer with a limiter for ExoPlayer using Android&#x27;s DynamicsProcessing: band edges, headroom and audio sessions, with Kotlin code.">
+<meta name="description" content="Build a 10-band equalizer with a limiter for ExoPlayer using DynamicsProcessing: band edges, frame length, headroom and sessions, with Kotlin code.">
 <meta name="author" content="Mahmoud Almasi (محمود الماسی)">
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#16256A">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mahmoud Almasi">
 <meta property="og:title" content="10-band equalizer for ExoPlayer with DynamicsProcessing | Mahmoud Almasi">
-<meta property="og:description" content="Build a 10-band equalizer with a limiter for ExoPlayer using Android&#x27;s DynamicsProcessing: band edges, headroom and audio sessions, with Kotlin code.">
+<meta property="og:description" content="Build a 10-band equalizer with a limiter for ExoPlayer using DynamicsProcessing: band edges, frame length, headroom and sessions, with Kotlin code.">
 <meta property="og:url" content="https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/">
 <meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){window.__motion||document.documentElement.classList.remove("motion")},4000)}</script>
-<link rel="stylesheet" href="/assets/style.css?v=413e266e">
+<link rel="stylesheet" href="/assets/style.css?v=32aefca5">
 <link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
 <script type="application/ld+json">
 {
@@ -42,10 +42,10 @@
    "@type": "Article",
    "@id": "https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/#article",
    "headline": "10-band equalizer for ExoPlayer with DynamicsProcessing",
-   "description": "Build a 10-band equalizer with a limiter for ExoPlayer using Android's DynamicsProcessing: band edges, headroom and audio sessions, with Kotlin code.",
+   "description": "Build a 10-band equalizer with a limiter for ExoPlayer using DynamicsProcessing: band edges, frame length, headroom and sessions, with Kotlin code.",
    "inLanguage": "en",
    "datePublished": "2026-12-23T15:00:00+01:00",
-   "dateModified": "2026-12-23T15:00:00+01:00",
+   "dateModified": "2026-12-24T22:25:00+01:00",
    "image": [
     "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg"
    ],
@@ -115,10 +115,10 @@
 
 <header class="hero" data-scene="guide">
 <canvas id="gl" aria-hidden="true"></canvas>
-<div class="wrap bar"><a class="brand" href="/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/#projects">Projects</a><a href="/#guides">Guides</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Language"><a href="/guides/android-equalizer-dynamicsprocessing/" lang="en" hreflang="en" aria-current="page">English</a><a href="/de/guides/android-equalizer-dynamicsprocessing/" lang="de" hreflang="de">Deutsch</a></nav></div>
+<div class="wrap bar"><a class="brand" href="/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/#projects">Projects</a><a href="/#guides">Guides</a><a href="/tools/dynamicsprocessing-equalizer/">Equalizer</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Language"><a href="/guides/android-equalizer-dynamicsprocessing/" lang="en" hreflang="en" aria-current="page">English</a><a href="/de/guides/android-equalizer-dynamicsprocessing/" lang="de" hreflang="de">Deutsch</a></nav></div>
 <div class="wrap"><div class="narrow ahead">
 <h1 data-split="words">10-band equalizer for ExoPlayer with DynamicsProcessing</h1>
-<p class="by">By <a rel="author" href="/">Mahmoud Almasi</a>. <time datetime="2026-12-23">Published 23 December 2026</time></p>
+<p class="by">By <a rel="author" href="/">Mahmoud Almasi</a>. <time datetime="2026-12-23">Published 23 December 2026</time>. <time datetime="2026-12-24">Updated 24 December 2026</time></p>
 <div class="gemspot" aria-hidden="true"></div>
 </div></div>
 </header>
@@ -133,7 +133,7 @@
 <span class="w">    </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w">  </span><span class="c1">// no compressor</span>
 <span class="w">    </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w">  </span><span class="c1">// no second equalizer</span>
 <span class="w">    </span><span class="kc">true</span><span class="p">,</span><span class="w">      </span><span class="c1">// limiter</span>
-<span class="p">).</span><span class="na">build</span><span class="p">()</span>
+<span class="p">).</span><span class="na">setPreferredFrameDuration</span><span class="p">(</span><span class="m">40f</span><span class="p">).</span><span class="na">build</span><span class="p">()</span><span class="w">  </span><span class="c1">// 40 ms: explained below</span>
 
 <span class="kd">val</span><span class="w"> </span><span class="nv">effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DynamicsProcessing</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">audioSessionId</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">)</span></code></pre>
 <h2 id="s2" data-decode>Set the bands by their upper edge</h2>
@@ -152,9 +152,13 @@
 <span class="w">    </span><span class="n">eq</span><span class="p">.</span><span class="na">setBand</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">DynamicsProcessing</span><span class="p">.</span><span class="na">EqBand</span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">edges</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="n">gain</span><span class="p">.</span><span class="na">coerceIn</span><span class="p">(</span><span class="o">-</span><span class="m">8f</span><span class="p">,</span><span class="w"> </span><span class="m">8f</span><span class="p">)))</span>
 <span class="p">}</span>
 <span class="n">effect</span><span class="p">.</span><span class="na">setPreEqAllChannelsTo</span><span class="p">(</span><span class="n">eq</span><span class="p">)</span></code></pre>
-<p>For the centers above, the first edges are about 45, 89 and 177 Hz.</p>
-<h2 id="s3" data-decode>Leave room for the boost</h2>
-<p>A band raised by 3 dB can push a loud track over the maximum level. Lower the input by the largest boost plus a small reserve: a boost of 3 dB gives a preamp of -3.8 dB. The limiter then only catches the peaks that are left.</p>
+<p>For the centers above, the first edges are about 45, 89 and 177 Hz.</p>
+<h2 id="s3" data-decode>Give it a longer frame</h2>
+<p>The effect cuts the sound into short frames and sets one gain per frequency step. In Android's default frame of 10 ms, those steps are about 94 Hz apart at 48 kHz, wider than any band in the bass. This is what a slider raised by 6 dB then does at its own frequency:</p>
+<div class="pair" role="group" aria-label="Gain at the slider's own frequency, in dB. The target is 6."><table class="measured"><caption>Output at 48 kHz</caption><thead><tr><th scope="col">Slider</th><th scope="col">10 ms, default</th><th scope="col">40 ms</th><th scope="col">80 ms</th></tr></thead><tbody><tr><th scope="row">32 Hz</th><td style="--v:72%"><span>4.3</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">64 Hz</th><td style="--v:74%"><span>4.4</span></td><td style="--v:78%"><span>4.7</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">125 Hz</th><td class="low" style="--v:41%"><span>2.5</span></td><td style="--v:99%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">250 Hz</th><td style="--v:73%"><span>4.4</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">500 Hz</th><td style="--v:99%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr></tbody></table><table class="measured"><caption>Output at 44.1 kHz</caption><thead><tr><th scope="col">Slider</th><th scope="col">10 ms, default</th><th scope="col">40 ms</th><th scope="col">80 ms</th></tr></thead><tbody><tr><th scope="row">32 Hz</th><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">64 Hz</th><td class="low" style="--v:0%"><span>0.0</span></td><td style="--v:92%"><span>5.5</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">125 Hz</th><td class="low" style="--v:53%"><span>3.2</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">250 Hz</th><td style="--v:88%"><span>5.3</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">500 Hz</th><td style="--v:99%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr></tbody></table></div><p class="under">Gain at the slider's own frequency, in dB. The target is 6.</p>
+<p>At 44.1 kHz the 64 Hz slider does nothing at all with the default, because no step falls into its band. <code>setPreferredFrameDuration(40f)</code> brings the steps down to about 23 Hz. The price is delay: the sound arrives about 43 ms later instead of 11 ms. <a href="/tools/dynamicsprocessing-equalizer/">Try both settings in the equalizer builder</a>; it also shows how these numbers were measured.</p>
+<h2 id="s4" data-decode>Leave room for the boost</h2>
+<p>A band raised by 3 dB can push a loud track over the maximum level. Lower the input by the largest boost plus a small reserve: a boost of 3 dB gives a preamp of -3.8 dB. The limiter then only catches the peaks that are left.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">maxBoost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gainsDb</span><span class="p">.</span><span class="na">max</span><span class="p">().</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">0f</span><span class="p">)</span>
 <span class="kd">val</span><span class="w"> </span><span class="nv">preamp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">maxBoost</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0f</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="p">(</span><span class="n">maxBoost</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">0.8f</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="m">0f</span>
 <span class="n">effect</span><span class="p">.</span><span class="na">setInputGainAllChannelsTo</span><span class="p">(</span><span class="n">preamp</span><span class="p">)</span>
@@ -170,7 +174,7 @@
 <span class="w">    </span><span class="p">)</span>
 <span class="p">)</span>
 <span class="n">effect</span><span class="p">.</span><span class="na">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span></code></pre>
-<h2 id="s4" data-decode>Follow the audio session</h2>
+<h2 id="s5" data-decode>Follow the audio session</h2>
 <p>The effect belongs to one audio session. When the app creates a new player, for example for a crossfade, <code>exoPlayer.audioSessionId</code> can change. Release the old effect and create a new one. The constructor can fail on some devices, so the player must keep working without the effect.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">fun</span><span class="w"> </span><span class="nf">attach</span><span class="p">(</span><span class="n">sessionId</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sessionId</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
@@ -179,11 +183,11 @@
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">P</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
 <span class="w">    </span><span class="n">effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">DynamicsProcessing</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">sessionId</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">)</span><span class="w"> </span><span class="p">}.</span><span class="na">getOrNull</span><span class="p">()</span>
 <span class="p">}</span></code></pre>
-<h2 id="s5" data-decode>Turn it off properly</h2>
+<h2 id="s6" data-decode>Turn it off properly</h2>
 <p>For unchanged output, set <code>effect.enabled = false</code> instead of setting all bands to zero. Release the effect when playback ends.</p>
-<p class="source"><a href="https://github.com/MahmoudAlmasi/SomiMusic/blob/main/app/src/main/java/com/music/bitchord/audio/SomiHiResEngine.kt">Full source on GitHub</a></p>
+<p class="source"><a href="https://github.com/MahmoudAlmasi/SomiMusic/blob/main/app/src/main/java/com/mahmoud/somimusic/audio/SomiHiResEngine.kt">The code in SomiMusic, on GitHub</a></p>
 </article>
-<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#s1">Create the effect</a></li><li><a href="#s2">Set the bands by their upper edge</a></li><li><a href="#s3">Leave room for the boost</a></li><li><a href="#s4">Follow the audio session</a></li><li><a href="#s5">Turn it off properly</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#s1">Create the effect</a></li><li><a href="#s2">Set the bands by their upper edge</a></li><li><a href="#s3">Give it a longer frame</a></li><li><a href="#s4">Leave room for the boost</a></li><li><a href="#s5">Follow the audio session</a></li><li><a href="#s6">Turn it off properly</a></li></ol></nav>
 </main>
 <footer class="foot"><div class="wrap">
 <h2 data-decode>Find me</h2>
@@ -196,7 +200,7 @@
 <div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span class="who">Mahmoud Almasi, Frankfurt</span><a class="rss" href="/feed.xml">RSS</a></div>
 <div class="legal"><p>© 2026 Mahmoud Almasi. All rights reserved.</p><p>Idea, concept and design: Mahmoud Almasi. No part of this website may be copied or reused without written permission; infringements may result in legal action.</p><p>Open-source software, including code quoted from it, and third-party material remain under their own licenses.</p></div>
 </div></footer>
-<script src="/assets/gem.js?v=d80fc552" defer></script>
+<script src="/assets/gem.js?v=f0d6d6b3" defer></script>
 <script src="/assets/motion.js?v=12322844" defer></script>
 </body>
 </html>

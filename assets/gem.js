@@ -513,7 +513,7 @@ gl.bindVertexArray(null);
 /* lamps that throw those patches, and how much of each effect every part of the page gets */
 const LAMPS = [[-.55, .55, .62], [.72, .34, .6], [.08, .96, .26], [-.86, -.08, .5], [.46, -.4, .8]];
 const SHINE = {hero: [1, 1, 1], about: [.2, .25, 0], doghi: [.45, .5, 0], somi: [.45, .5, 0], guides: [.18, .2, 0], finale: [1, 1, .8],
-  dogpage: [.4, .5, 0], somipage: [.4, .5, 0], guide: [.3, .3, 0], lost: [.8, .8, .6], solo: [0, 0, 0], card: [1, .9, 0]};   // [rays, patches, mirror]
+  dogpage: [.4, .5, 0], somipage: [.4, .5, 0], guide: [.3, .3, 0], tool: [.3, .3, 0], lost: [.8, .8, .6], solo: [0, 0, 0], card: [1, .9, 0]};   // [rays, patches, mirror]
 
 /* ---------- shards and the shapes they form ---------- */
 const shards = Array.from({length: COUNT}, (_, i) => {
@@ -571,6 +571,7 @@ const SCENES = {
   dogpage: {at: '.phead .art', wide: [.9, -.45, .2], tall: [.76, -.55, .26], tilt: .45, ab: [0, 0, 0], shape: 'orbit', bokeh: 0.55, pool: 0.45},
   somipage: {at: '.phead .art', wide: [.86, -.85, .18], tall: [.8, -.74, .18], tilt: .4, ab: [.02, .42, 1.7], shape: 'crown', bokeh: 0.55, pool: 0.45},
   guide:  {at: '.ahead', tallAt: '.ahead .gemspot', wide: [1.55, 0, .36], tall: [0, 0, .34], tilt: .42, ab: [0, 0, 0], shape: 'drift', bokeh: 0.45, pool: 0.5},
+  tool:   {at: '.ahead', tallAt: '.ahead .gemspot', wide: [1.6, -.06, .34], tall: [0, 0, .2], tilt: .42, ab: [0, 0, 0], shape: 'drift', bokeh: 0.45, pool: 0.5},
   lost:   {at: '.gemspot', wide: [0, 0, .42], tall: [0, 0, .6], tilt: .36, ab: [0, 0, 0], shape: 'crown', bokeh: 0.8, pool: 1},
   solo:   {wide: [0, 0, .86], tall: [0, 0, .86], tilt: .36, ab: [0, 0, 0], shape: 'none', bokeh: 0, pool: 0}
 };

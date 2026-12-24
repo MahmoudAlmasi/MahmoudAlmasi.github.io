@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Mahmoud Almasi</title><link>https://mahmoudalmasi.github.io/</link><description>Android guides by Mahmoud Almasi</description><language>en</language><copyright>© 2026 Mahmoud Almasi. All rights reserved.</copyright><atom:link href="https://mahmoudalmasi.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Android equalizer builder</title><link>https://mahmoudalmasi.github.io/tools/dynamicsprocessing-equalizer/</link><guid isPermaLink="true">https://mahmoudalmasi.github.io/tools/dynamicsprocessing-equalizer/</guid><pubDate>Thu, 24 Dec 2026 22:25:00 +0100</pubDate><description>&lt;p&gt;Move a slider and see what DynamicsProcessing, Android's equalizer effect, really makes of it. Then copy the Kotlin code into your app.&lt;/p&gt;</description></item>
 <item><title>10-band equalizer for ExoPlayer with DynamicsProcessing</title><link>https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/</link><guid isPermaLink="true">https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/</guid><pubDate>Wed, 23 Dec 2026 15:00:00 +0100</pubDate><description>&lt;p&gt;Android has shipped DynamicsProcessing since version 9 (API 28). One effect gives you a multi-band equalizer and a limiter, attached to the audio session of your player. The code here is based on the audio engine of &lt;a href="https://mahmoudalmasi.github.io/somimusic/"&gt;SomiMusic&lt;/a&gt;.&lt;/p&gt;&lt;h2&gt;Create the effect&lt;/h2&gt;&lt;p&gt;You decide at the start which stages the effect has. For an equalizer you need the first equalizer stage and the limiter. Leave the compressor off, so quiet and loud passages keep their distance.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;val config = DynamicsProcessing.Config.Builder(
     DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,
     2,         // channels
@@ -7,7 +8,7 @@
     false, 0,  // no compressor
     false, 0,  // no second equalizer
     true,      // limiter
-).build()
+).setPreferredFrameDuration(40f).build()  // 40 ms: explained below
 
 val effect = DynamicsProcessing(0, audioSessionId, config)&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Set the bands by their upper edge&lt;/h2&gt;&lt;p&gt;The second value of &lt;code&gt;EqBand&lt;/code&gt; is not the center of the band. It is the &lt;a href="https://developer.android.com/reference/android/media/audiofx/DynamicsProcessing.EqBand"&gt;highest frequency the band covers&lt;/a&gt;, and the band starts where the previous one ends. If you pass the usual center frequencies, every band sits too low. So calculate the edge between two neighbors first.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;val centers = floatArrayOf(
     32f, 64f, 125f, 250f, 500f,
@@ -22,7 +23,7 @@ val eq = DynamicsProcessing.Eq(true, true, centers.size)
 gainsDb.forEachIndexed { i, gain -&amp;gt;
     eq.setBand(i, DynamicsProcessing.EqBand(true, edges[i], gain.coerceIn(-8f, 8f)))
 }
-effect.setPreEqAllChannelsTo(eq)&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;For the centers above, the first edges are about 45, 89 and 177 Hz.&lt;/p&gt;&lt;h2&gt;Leave room for the boost&lt;/h2&gt;&lt;p&gt;A band raised by 3 dB can push a loud track over the maximum level. Lower the input by the largest boost plus a small reserve: a boost of 3 dB gives a preamp of -3.8 dB. The limiter then only catches the peaks that are left.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;val maxBoost = gainsDb.max().coerceAtLeast(0f)
+effect.setPreEqAllChannelsTo(eq)&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;For the centers above, the first edges are about 45, 89 and 177 Hz.&lt;/p&gt;&lt;h2&gt;Give it a longer frame&lt;/h2&gt;&lt;p&gt;The effect cuts the sound into short frames and sets one gain per frequency step. In Android's default frame of 10 ms, those steps are about 94 Hz apart at 48 kHz, wider than any band in the bass. This is what a slider raised by 6 dB then does at its own frequency:&lt;/p&gt;&lt;div class="pair" role="group" aria-label="Gain at the slider's own frequency, in dB. The target is 6."&gt;&lt;table class="measured"&gt;&lt;caption&gt;Output at 48 kHz&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Slider&lt;/th&gt;&lt;th scope="col"&gt;10 ms, default&lt;/th&gt;&lt;th scope="col"&gt;40 ms&lt;/th&gt;&lt;th scope="col"&gt;80 ms&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th scope="row"&gt;32 Hz&lt;/th&gt;&lt;td style="--v:72%"&gt;&lt;span&gt;4.3&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row"&gt;64 Hz&lt;/th&gt;&lt;td style="--v:74%"&gt;&lt;span&gt;4.4&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:78%"&gt;&lt;span&gt;4.7&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row"&gt;125 Hz&lt;/th&gt;&lt;td class="low" style="--v:41%"&gt;&lt;span&gt;2.5&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:99%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row"&gt;250 Hz&lt;/th&gt;&lt;td style="--v:73%"&gt;&lt;span&gt;4.4&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row"&gt;500 Hz&lt;/th&gt;&lt;td style="--v:99%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;table class="measured"&gt;&lt;caption&gt;Output at 44.1 kHz&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Slider&lt;/th&gt;&lt;th scope="col"&gt;10 ms, default&lt;/th&gt;&lt;th scope="col"&gt;40 ms&lt;/th&gt;&lt;th scope="col"&gt;80 ms&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th scope="row"&gt;32 Hz&lt;/th&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row"&gt;64 Hz&lt;/th&gt;&lt;td class="low" style="--v:0%"&gt;&lt;span&gt;0.0&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:92%"&gt;&lt;span&gt;5.5&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row"&gt;125 Hz&lt;/th&gt;&lt;td class="low" style="--v:53%"&gt;&lt;span&gt;3.2&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row"&gt;250 Hz&lt;/th&gt;&lt;td style="--v:88%"&gt;&lt;span&gt;5.3&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row"&gt;500 Hz&lt;/th&gt;&lt;td style="--v:99%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;6.0&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;p class="under"&gt;Gain at the slider's own frequency, in dB. The target is 6.&lt;/p&gt;&lt;p&gt;At 44.1 kHz the 64 Hz slider does nothing at all with the default, because no step falls into its band. &lt;code&gt;setPreferredFrameDuration(40f)&lt;/code&gt; brings the steps down to about 23 Hz. The price is delay: the sound arrives about 43 ms later instead of 11 ms. &lt;a href="https://mahmoudalmasi.github.io/tools/dynamicsprocessing-equalizer/"&gt;Try both settings in the equalizer builder&lt;/a&gt;; it also shows how these numbers were measured.&lt;/p&gt;&lt;h2&gt;Leave room for the boost&lt;/h2&gt;&lt;p&gt;A band raised by 3 dB can push a loud track over the maximum level. Lower the input by the largest boost plus a small reserve: a boost of 3 dB gives a preamp of -3.8 dB. The limiter then only catches the peaks that are left.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;val maxBoost = gainsDb.max().coerceAtLeast(0f)
 val preamp = if (maxBoost &amp;gt; 0f) -(maxBoost + 0.8f) else 0f
 effect.setInputGainAllChannelsTo(preamp)
 
@@ -43,39 +44,84 @@ effect.enabled = true&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Follow the audio session
     if (Build.VERSION.SDK_INT &amp;lt; Build.VERSION_CODES.P) return
     effect = runCatching { DynamicsProcessing(0, sessionId, config) }.getOrNull()
 }&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Turn it off properly&lt;/h2&gt;&lt;p&gt;For unchanged output, set &lt;code&gt;effect.enabled = false&lt;/code&gt; instead of setting all bands to zero. Release the effect when playback ends.&lt;/p&gt;</description></item>
-<item><title>Reliable JSON from Gemini and Groq in a Kotlin app</title><link>https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/</link><guid isPermaLink="true">https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/</guid><pubDate>Wed, 23 Dec 2026 15:00:00 +0100</pubDate><description>&lt;p&gt;A language model writes text, but your app needs data. These five steps turn the answer into an object you can use. The code is shortened from &lt;a href="https://mahmoudalmasi.github.io/somimusic/"&gt;SomiMusic&lt;/a&gt;, which asks Gemini or Groq for an equalizer curve that fits the track.&lt;/p&gt;&lt;h2&gt;Ask for JSON in the request&lt;/h2&gt;&lt;p&gt;Both services have a setting for it. Gemini uses &lt;code&gt;responseMimeType&lt;/code&gt;, Groq uses &lt;code&gt;response_format&lt;/code&gt;. For data, a low temperature works better than a high one.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;// Gemini
-GeminiRequest(
-    systemInstruction = GeminiContent(listOf(GeminiPart(rules))),
-    contents = listOf(GeminiContent(listOf(GeminiPart(question)))),
-    generationConfig = GeminiConfig(responseMimeType = "application/json", temperature = 0.35),
-)
+<item><title>Reliable JSON from Gemini and Groq in a Kotlin app</title><link>https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/</link><guid isPermaLink="true">https://mahmoudalmasi.github.io/guides/gemini-groq-json-kotlin/</guid><pubDate>Wed, 23 Dec 2026 15:00:00 +0100</pubDate><description>&lt;p&gt;A language model writes text, but your app needs data. These steps turn the answer into an object you can use. The code is based on &lt;a href="https://mahmoudalmasi.github.io/somimusic/"&gt;SomiMusic&lt;/a&gt;, which asks Gemini or Groq for an equalizer curve that fits the track.&lt;/p&gt;&lt;h2&gt;Ask for JSON in the request&lt;/h2&gt;&lt;p&gt;Both services have a setting for it, spelled differently: Gemini expects &lt;code&gt;responseMimeType&lt;/code&gt;, Groq &lt;code&gt;response_format&lt;/code&gt;. In a data class, a property named &lt;code&gt;responseFormat&lt;/code&gt; goes out under the wrong name unless you add &lt;code&gt;@SerialName("response_format")&lt;/code&gt;. Building the body by hand avoids that trap.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;// Gemini
+val body = buildJsonObject {
+    putJsonObject("systemInstruction") {
+        putJsonArray("parts") { addJsonObject { put("text", rules) } }
+    }
+    putJsonArray("contents") {
+        addJsonObject {
+            put("role", "user")
+            putJsonArray("parts") { addJsonObject { put("text", question) } }
+        }
+    }
+    putJsonObject("generationConfig") { put("responseMimeType", "application/json") }
+}
 
 // Groq
-GroqRequest(
-    model = model,
-    messages = listOf(GroqMessage("system", rules), GroqMessage("user", question)),
-    responseFormat = GroqFormat("json_object"),
-    temperature = 0.35,
-)&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Show the exact shape in the rules&lt;/h2&gt;&lt;p&gt;The setting makes the answer JSON, but not your JSON. Put a complete example into the system prompt, with every field name and the limits for the values.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;Return ONLY valid JSON:
+val body = buildJsonObject {
+    put("model", model)
+    putJsonArray("messages") {
+        addJsonObject { put("role", "system"); put("content", rules) }
+        addJsonObject { put("role", "user"); put("content", question) }
+    }
+    putJsonObject("response_format") { put("type", "json_object") }
+}&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Leave the temperature alone. For Gemini 3, Google &lt;a href="https://ai.google.dev/gemini-api/docs/gemini-3"&gt;advises keeping it at 1.0&lt;/a&gt; and taking low values out of older code.&lt;/p&gt;&lt;h2&gt;Show the exact shape in the rules&lt;/h2&gt;&lt;p&gt;The setting makes the answer JSON, but not your JSON. Put a complete example into the system prompt, with every field name and the limits for the values.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;Return ONLY valid JSON:
 {
   "name": "Short profile name",
   "gainsDb": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 }
-gainsDb MUST contain exactly 10 numbers between -6.0 and +6.0.&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Read it with tolerance&lt;/h2&gt;&lt;p&gt;Some answers still arrive inside a Markdown code fence, or with an extra field. Remove the fence and let the parser ignore what it does not know.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;private val json = Json {
+gainsDb MUST contain exactly 10 numbers between -6.0 and +6.0.&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Take out the object that fits&lt;/h2&gt;&lt;p&gt;Some answers wrap the JSON in a code fence, add a remark or show a second example. Cutting from the first &lt;code&gt;{&lt;/code&gt; to the last &lt;code&gt;}&lt;/code&gt; then breaks on a stray brace. This function takes the first object that fits your class, and ignores braces inside strings.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;val json = Json {
     ignoreUnknownKeys = true
     isLenient = true
 }
 
-val cleaned = answer.trim()
-    .removePrefix("```json")
-    .removePrefix("```")
-    .removeSuffix("```")
-    .trim()
+/** The first JSON object in [text] that fits [T], or null. */
+inline fun &amp;lt;reified T&amp;gt; Json.firstObject(text: String): T? {
+    var from = text.indexOf('{')
+    while (from &amp;gt;= 0) {
+        val to = closingBrace(text, from)
+        if (to &amp;gt; 0) runCatching { return decodeFromString&amp;lt;T&amp;gt;(text.substring(from, to + 1)) }
+        from = text.indexOf('{', from + 1)
+    }
+    return null
+}
 
-val profile = json.decodeFromString&amp;lt;SoundProfile&amp;gt;(cleaned)&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Check the values&lt;/h2&gt;&lt;p&gt;Valid JSON can still hold wrong values. Check the length of lists and limit numbers before they reach the rest of the app. Here a wrong number would change the volume in someone's ears.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;require(profile.gainsDb.size == 10) { "Wrong number of bands" }
-val safe = profile.copy(gainsDb = profile.gainsDb.map { it.coerceIn(-6f, 6f) })&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Have a second model ready&lt;/h2&gt;&lt;p&gt;Models are overloaded at times, and old names get switched off. If the first request fails, try once with a second model. After that, show the error.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;val answer = runCatching { ask(mainModel, rules, question) }
-    .getOrElse { failure -&amp;gt;
-        if (mainModel == FALLBACK_MODEL) throw failure
-        ask(FALLBACK_MODEL, rules, question)
-    }&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Keep your key out of the APK&lt;/h2&gt;&lt;p&gt;Anyone can unpack an APK and read a key inside it. Let people enter their own key and store it encrypted, or send the requests through your own server.&lt;/p&gt;</description></item>
+/** Where the object that opens at [from] ends, or -1. Braces inside strings do not count. */
+fun closingBrace(text: String, from: Int): Int {
+    var depth = 0
+    var inString = false
+    var i = from
+    while (i &amp;lt; text.length) {
+        when (text[i]) {
+            '\\' -&amp;gt; i++  // the next character is escaped
+            '"' -&amp;gt; inString = !inString
+            '{' -&amp;gt; if (!inString) depth++
+            '}' -&amp;gt; if (!inString &amp;amp;&amp;amp; --depth == 0) return i
+        }
+        i++
+    }
+    return -1
+}
+
+val profile = json.firstObject&amp;lt;SoundProfile&amp;gt;(answer) ?: error("No sound profile in the answer")&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Three ways, tried on 13 answers written for this test. In 11 of them there is a usable object:&lt;/p&gt;&lt;table class="measured few"&gt;&lt;caption&gt;Usable objects found, out of 11&lt;/caption&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th scope="row"&gt;Strip the code fence, then parse&lt;/th&gt;&lt;td class="low" style="--v:18%"&gt;&lt;span&gt;2&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row"&gt;First { to last }&lt;/th&gt;&lt;td class="low" style="--v:27%"&gt;&lt;span&gt;3&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row"&gt;First object that fits&lt;/th&gt;&lt;td style="--v:100%"&gt;&lt;span&gt;11&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;h2&gt;Check the values&lt;/h2&gt;&lt;p&gt;Valid JSON can still hold wrong values. Check the length of lists and limit numbers before they reach the rest of the app. Here a wrong number would change the volume in someone's ears.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;require(profile.gainsDb.size == 10 &amp;amp;&amp;amp; profile.gainsDb.all { it.isFinite() }) { "Wrong bands" }
+val safe = profile.copy(gainsDb = profile.gainsDb.map { it.coerceIn(-6f, 6f) })&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Try a second model, but not with a wrong key&lt;/h2&gt;&lt;p&gt;Models are overloaded at times, and old names get switched off, so try a second one. With a wrong key, the second request would fail as well. Gemini answers a wrong key with HTTP 400, which otherwise means a bad request, so look at the text of the answer too. If every model fails, show the first error.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;fun failureFor(status: Int, body: String): AiFailure = when {
+    status == 401 || status == 403 -&amp;gt; AiFailure.INVALID_KEY
+    status == 400 &amp;amp;&amp;amp; "API key not valid" in body -&amp;gt; AiFailure.INVALID_KEY
+    status == 429 -&amp;gt; AiFailure.RATE_LIMITED
+    else -&amp;gt; AiFailure.SERVICE
+}
+
+suspend fun askInTurn(models: List&amp;lt;String&amp;gt;, rules: String, question: String): String {
+    var failed: AiException? = null
+    for (model in models) {
+        try {
+            return ask(model, rules, question)
+        } catch (e: AiException) {
+            if (e.failure == AiFailure.INVALID_KEY) throw e
+            failed = failed ?: e
+        }
+    }
+    throw checkNotNull(failed)
+}&lt;/code&gt;&lt;/pre&gt;&lt;h2&gt;Keep your key out of the APK&lt;/h2&gt;&lt;p&gt;Anyone can unpack an APK and read a key inside it. Let people enter their own key and store it encrypted, or send the requests through your own server.&lt;/p&gt;</description></item>
 </channel></rss>
