@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>10-band equalizer for ExoPlayer with DynamicsProcessing | Mahmoud Almasi</title>
-<meta name="description" content="Build a 10-band equalizer with a limiter for ExoPlayer using DynamicsProcessing: band edges, frame length, headroom and sessions, with Kotlin code.">
+<meta name="description" content="Build a 10-band equalizer with a limiter for ExoPlayer using DynamicsProcessing: band edges, frame length, headroom, sessions and phone limits, with Kotlin code.">
 <meta name="author" content="Mahmoud Almasi (محمود الماسی)">
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#16256A">
@@ -21,12 +21,12 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mahmoud Almasi">
 <meta property="og:title" content="10-band equalizer for ExoPlayer with DynamicsProcessing | Mahmoud Almasi">
-<meta property="og:description" content="Build a 10-band equalizer with a limiter for ExoPlayer using DynamicsProcessing: band edges, frame length, headroom and sessions, with Kotlin code.">
+<meta property="og:description" content="Build a 10-band equalizer with a limiter for ExoPlayer using DynamicsProcessing: band edges, frame length, headroom, sessions and phone limits, with Kotlin code.">
 <meta property="og:url" content="https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/">
-<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card.jpg">
+<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card-equalizer.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mahmoud Almasi, Android developer in Frankfurt">
+<meta property="og:image:alt" content="Android equalizer builder by Mahmoud Almasi">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
@@ -43,12 +43,12 @@
    "@type": "Article",
    "@id": "https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/#article",
    "headline": "10-band equalizer for ExoPlayer with DynamicsProcessing",
-   "description": "Build a 10-band equalizer with a limiter for ExoPlayer using DynamicsProcessing: band edges, frame length, headroom and sessions, with Kotlin code.",
+   "description": "Build a 10-band equalizer with a limiter for ExoPlayer using DynamicsProcessing: band edges, frame length, headroom, sessions and phone limits, with Kotlin code.",
    "inLanguage": "en",
    "datePublished": "2026-12-23T15:00:00+01:00",
-   "dateModified": "2026-12-24T22:25:00+01:00",
+   "dateModified": "2026-12-25T07:00:00+01:00",
    "image": [
-    "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg"
+    "https://mahmoudalmasi.github.io/assets/card-equalizer.jpg"
    ],
    "mainEntityOfPage": "https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/",
    "author": {
@@ -121,7 +121,7 @@
 <div class="wrap bar"><a class="brand" href="/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/#projects">Projects</a><a href="/#guides">Guides</a><a href="/tools/dynamicsprocessing-equalizer/">Equalizer</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Language"><a href="/guides/android-equalizer-dynamicsprocessing/" lang="en" hreflang="en" aria-current="page">English</a><a href="/de/guides/android-equalizer-dynamicsprocessing/" lang="de" hreflang="de">Deutsch</a></nav></div>
 <div class="wrap"><div class="narrow ahead">
 <h1 data-split="words">10-band equalizer for ExoPlayer with DynamicsProcessing</h1>
-<p class="by">By <a rel="author" href="/">Mahmoud Almasi</a>. <time datetime="2026-12-23">Published 23 December 2026</time>. <time datetime="2026-12-24">Updated 24 December 2026</time></p>
+<p class="by">By <a rel="author" href="/">Mahmoud Almasi</a>. <time datetime="2026-12-23">Published 23 December 2026</time>. <time datetime="2026-12-25">Updated 25 December 2026</time></p>
 <div class="gemspot" aria-hidden="true"></div>
 </div></div>
 </header>
@@ -186,11 +186,19 @@
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION</span><span class="p">.</span><span class="na">SDK_INT</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Build</span><span class="p">.</span><span class="na">VERSION_CODES</span><span class="p">.</span><span class="na">P</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
 <span class="w">    </span><span class="n">effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">DynamicsProcessing</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">sessionId</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">)</span><span class="w"> </span><span class="p">}.</span><span class="na">getOrNull</span><span class="p">()</span>
 <span class="p">}</span></code></pre>
+<h2 id="phones" data-decode>Know what differs between phones</h2>
+<p>Phone makers can ship their own version of DynamicsProcessing, and some run it on the audio chip. Four reports from other developers are worth knowing before you ship.</p>
+<p><strong>Pixel phones stop at 32 bands.</strong> Since the March 2025 update of Android 15, a Pixel 9 Pro accepts 128 or 512 equalizer bands without an error, but only the first 32 do anything. According to <a href="https://issuetracker.google.com/issues/404174132">Google's answer to the bug report</a>, the audio chip is short of memory, and the Pixel 8 has the same limit. Ten bands stay well below it.</p>
+<p><strong>The compressor can fail while the equalizer works.</strong> That is what <a href="https://github.com/AntennaPod/AntennaPod/issues/4078">a developer working on AntennaPod</a> saw on a Pixel 9 with GrapheneOS. The setup above leaves the compressor off anyway.</p>
+<p><strong>The effect cannot be created at all.</strong> On a Gigaset GS6 with /e/OS, based on Android 16, <a href="https://gitlab.e.foundation/e/backlog/-/work_items/9867">equalizer apps cannot start DynamicsProcessing</a>. The <code>runCatching</code> in <code>attach</code> is there for phones like this one.</p>
+<p><strong>A new gain comes too late between two tracks.</strong> With gapless offload playback, the next track is already on its way when you change the gain, so it can <a href="https://github.com/androidx/media/issues/2855">play too loud for a few frames</a>. For ReplayGain or other volume matching, use an audio processor inside ExoPlayer, which stays in step with the music. For now that means playing without offload.</p>
 <h2 id="s6" data-decode>Turn it off properly</h2>
 <p>For unchanged output, set <code>effect.enabled = false</code> instead of setting all bands to zero. Release the effect when playback ends.</p>
+<h2 id="equalizer-class" data-decode>When the older Equalizer class is enough</h2>
+<p>Android's <code>Equalizer</code> class works below Android 9 too, and it is enough for a few presets. The phone decides how many bands there are and where they sit, often only five. Its gains are in millibels: 600 means 6 dB. With DynamicsProcessing you choose the bands yourself, and the input gain and the limiter come with it.</p>
 <p class="source"><a href="https://github.com/MahmoudAlmasi/SomiMusic/blob/main/app/src/main/java/com/mahmoud/somimusic/audio/SomiHiResEngine.kt">The code in SomiMusic, on GitHub</a></p>
 </article>
-<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#s1">Create the effect</a></li><li><a href="#s2">Set the bands by their upper edge</a></li><li><a href="#s3">Give it a longer frame</a></li><li><a href="#s4">Leave room for the boost</a></li><li><a href="#s5">Follow the audio session</a></li><li><a href="#s6">Turn it off properly</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#s1">Create the effect</a></li><li><a href="#s2">Set the bands by their upper edge</a></li><li><a href="#s3">Give it a longer frame</a></li><li><a href="#s4">Leave room for the boost</a></li><li><a href="#s5">Follow the audio session</a></li><li><a href="#phones">Know what differs between phones</a></li><li><a href="#s6">Turn it off properly</a></li><li><a href="#equalizer-class">When the older Equalizer class is enough</a></li></ol></nav>
 </main>
 <footer class="foot"><div class="wrap">
 <h2 data-decode>Find me</h2>

@@ -26,7 +26,7 @@
 <meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card-equalizer.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mahmoud Almasi, Android-Entwickler in Frankfurt">
+<meta property="og:image:alt" content="Equalizer für Android von Mahmoud Almasi">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
@@ -58,7 +58,7 @@
    },
    "image": "https://mahmoudalmasi.github.io/assets/card-equalizer.jpg",
    "datePublished": "2026-12-24T22:25:00+01:00",
-   "dateModified": "2026-12-24T22:25:00+01:00",
+   "dateModified": "2026-12-25T07:00:00+01:00",
    "author": {
     "@id": "https://mahmoudalmasi.github.io/#person"
    },
@@ -214,12 +214,12 @@
 <h2 id="s2" data-decode>Was der längere Block kostet</h2>
 <p>Der Ton kommt später heraus: rund 43 ms bei 40 ms Blocklänge und 85 ms bei 80 ms, statt 11 ms. Bei Musik fällt das kaum auf. In einem Videoplayer hinkt der Ton dem Bild um diese Zeit hinterher.</p>
 <h2 id="s3" data-decode>Woher die Zahlen stammen</h2>
-<p>Gemessen wurde am Quelltext des Effekts aus Android, unverändert für einen PC übersetzt und mit Sinustönen gespeist. Die Kurve im Baukasten rechnet nach demselben Code und weicht höchstens 0,03 dB von den Messungen ab. Handyhersteller können eine eigene Fassung des Effekts einbauen, prüfe das Ergebnis deshalb auf deinem Gerät.</p>
+<p>Gemessen wurde am Quelltext des Effekts aus Android, unverändert für einen PC übersetzt und mit Sinustönen gespeist. Die Kurve im Baukasten rechnet nach demselben Code und weicht höchstens 0,03 dB von den Messungen ab. Handyhersteller können eine eigene Fassung des Effekts einbauen, prüfe das Ergebnis deshalb auf deinem Gerät. <a href="/de/guides/android-equalizer-dynamicsprocessing/#phones">Bekannte Unterschiede zwischen Handys</a> stehen in der Anleitung.</p>
 <p><a href="https://github.com/MahmoudAlmasi/MahmoudAlmasi.github.io/blob/main/tools/dynamicsprocessing-equalizer/measure.cpp">Das Messprogramm in C++</a> und <a href="https://android.googlesource.com/platform/frameworks/av/+/master/media/libeffects/dynamicsproc/dsp/DPFrequency.cpp">der Quelltext des Effekts in Android</a> sind öffentlich.</p>
 <h2 id="s4" data-decode>In deine App einbauen</h2>
 <p>Kopiere die Klasse in dein Projekt und lege sie für die Audio-Session deines Players an, ab Android 9. Auf manchen Geräten lässt sich der Effekt nicht anlegen, dann läuft die Wiedergabe ohne ihn weiter:</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">equalizer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">TenBandEqualizer</span><span class="p">(</span><span class="n">exoPlayer</span><span class="p">.</span><span class="na">audioSessionId</span><span class="p">)</span><span class="w"> </span><span class="p">}.</span><span class="na">getOrNull</span><span class="p">()</span></code></pre>
-<p>Ruf <code>setGains</code> auf, wenn jemand in deiner App einen Regler bewegt, und <code>release</code>, wenn die Wiedergabe endet. <a href="/de/guides/android-equalizer-dynamicsprocessing/">Die Anleitung erklärt den Code Schritt für Schritt.</a></p>
+<p>Ruf <code>setGains</code> auf, wenn jemand in deiner App einen Regler bewegt, und <code>release</code>, wenn die Wiedergabe endet. <a href="/de/guides/android-equalizer-dynamicsprocessing/">Die Anleitung erklärt den Code Schritt für Schritt.</a> Zwei der Startkurven, „Tiefbass und Höhen“ und „Feine Details“, stammen aus meinem Musikplayer <a href="/de/somimusic/">SomiMusic</a>.</p>
 <p>Den Code, den dieser Baukasten schreibt, darfst du kostenlos in jeder App verwenden. Android ist eine Marke von Google LLC; diese Seite steht in keiner Verbindung zu Google.</p>
 </article>
 <nav class="toc" aria-label="Auf dieser Seite"><h2>Auf dieser Seite</h2><ol><li><a href="#s1">Warum die Bassregler ab Werk danebenliegen</a></li><li><a href="#s2">Was der längere Block kostet</a></li><li><a href="#s3">Woher die Zahlen stammen</a></li><li><a href="#s4">In deine App einbauen</a></li></ol></nav></div>
