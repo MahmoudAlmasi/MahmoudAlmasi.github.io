@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zuverlässiges JSON von Gemini und Groq in einer Kotlin-App | Mahmoud Almasi</title>
-<meta name="description" content="So bekommt deine Kotlin-App verlässliches JSON von Gemini und Groq: Anfrageformat, klare Regeln, das passende Objekt, Prüfung und zweites Modell.">
+<meta name="description" content="So bekommt deine Kotlin-App verlässliches JSON von Gemini und Groq: JSON-Modus oder Schema, das passende Objekt, Prüfung, HTTP 400 und zweites Modell.">
 <meta name="author" content="Mahmoud Almasi (محمود الماسی)">
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#16256A">
@@ -21,7 +21,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mahmoud Almasi">
 <meta property="og:title" content="Zuverlässiges JSON von Gemini und Groq in einer Kotlin-App | Mahmoud Almasi">
-<meta property="og:description" content="So bekommt deine Kotlin-App verlässliches JSON von Gemini und Groq: Anfrageformat, klare Regeln, das passende Objekt, Prüfung und zweites Modell.">
+<meta property="og:description" content="So bekommt deine Kotlin-App verlässliches JSON von Gemini und Groq: JSON-Modus oder Schema, das passende Objekt, Prüfung, HTTP 400 und zweites Modell.">
 <meta property="og:url" content="https://mahmoudalmasi.github.io/de/guides/gemini-groq-json-kotlin/">
 <meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card.jpg">
 <meta property="og:image:width" content="1200">
@@ -43,12 +43,12 @@
    "@type": "Article",
    "@id": "https://mahmoudalmasi.github.io/de/guides/gemini-groq-json-kotlin/#article",
    "headline": "Zuverlässiges JSON von Gemini und Groq in einer Kotlin-App",
-   "description": "So bekommt deine Kotlin-App verlässliches JSON von Gemini und Groq: Anfrageformat, klare Regeln, das passende Objekt, Prüfung und zweites Modell.",
+   "description": "So bekommt deine Kotlin-App verlässliches JSON von Gemini und Groq: JSON-Modus oder Schema, das passende Objekt, Prüfung, HTTP 400 und zweites Modell.",
    "inLanguage": "de",
    "datePublished": "2026-12-23T15:00:00+01:00",
-   "dateModified": "2026-12-24T22:25:00+01:00",
+   "dateModified": "2026-12-25T07:00:00+01:00",
    "image": [
-    "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg"
+    "https://mahmoudalmasi.github.io/assets/card.jpg"
    ],
    "mainEntityOfPage": "https://mahmoudalmasi.github.io/de/guides/gemini-groq-json-kotlin/",
    "author": {
@@ -121,7 +121,7 @@
 <div class="wrap bar"><a class="brand" href="/de/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/de/#projects">Projekte</a><a href="/de/#guides">Anleitungen</a><a href="/de/tools/dynamicsprocessing-equalizer/">Equalizer</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Sprache"><a href="/guides/gemini-groq-json-kotlin/" lang="en" hreflang="en">English</a><a href="/de/guides/gemini-groq-json-kotlin/" lang="de" hreflang="de" aria-current="page">Deutsch</a></nav></div>
 <div class="wrap"><div class="narrow ahead">
 <h1 data-split="words">Zuverlässiges JSON von Gemini und Groq in einer Kotlin-App</h1>
-<p class="by">Von <a rel="author" href="/de/">Mahmoud Almasi</a>. <time datetime="2026-12-23">Veröffentlicht am 23. Dezember 2026</time>. <time datetime="2026-12-24">Aktualisiert am 24. Dezember 2026</time></p>
+<p class="by">Von <a rel="author" href="/de/">Mahmoud Almasi</a>. <time datetime="2026-12-23">Veröffentlicht am 23. Dezember 2026</time>. <time datetime="2026-12-25">Aktualisiert am 25. Dezember 2026</time></p>
 <div class="gemspot" aria-hidden="true"></div>
 </div></div>
 </header>
@@ -161,6 +161,41 @@
   "gainsDb": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 }
 gainsDb MUST contain exactly 10 numbers between -6.0 and +6.0.</code></pre>
+<h2 id="schema" data-decode>Oder ein Schema mitschicken</h2>
+<p>Beide Dienste nehmen auch ein JSON-Schema an, das die Form gleich in der Anfrage beschreibt. Bei Gemini gehört es in <a href="https://ai.google.dev/gemini-api/docs/structured-output"><code>responseFormat</code></a>; das ältere <code>responseSchema</code> ist veraltet. Groq hat einen <a href="https://console.groq.com/docs/structured-outputs">strikten Modus</a>, der das Modell an das Schema bindet. Den gibt es nur bei einigen Modellen, zum Beispiel <code>openai/gpt-oss-20b</code>. Er verlangt, dass jedes Feld unter <code>required</code> steht und <code>additionalProperties</code> auf <code>false</code> gesetzt ist.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buildJsonObject</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">put</span><span class="p">(</span><span class="s">"type"</span><span class="p">,</span><span class="w"> </span><span class="s">"object"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">putJsonObject</span><span class="p">(</span><span class="s">"properties"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">putJsonObject</span><span class="p">(</span><span class="s">"name"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">put</span><span class="p">(</span><span class="s">"type"</span><span class="p">,</span><span class="w"> </span><span class="s">"string"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">putJsonObject</span><span class="p">(</span><span class="s">"gainsDb"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">put</span><span class="p">(</span><span class="s">"type"</span><span class="p">,</span><span class="w"> </span><span class="s">"array"</span><span class="p">)</span>
+<span class="w">            </span><span class="n">putJsonObject</span><span class="p">(</span><span class="s">"items"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">put</span><span class="p">(</span><span class="s">"type"</span><span class="p">,</span><span class="w"> </span><span class="s">"number"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">putJsonArray</span><span class="p">(</span><span class="s">"required"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="s">"name"</span><span class="p">);</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="s">"gainsDb"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">put</span><span class="p">(</span><span class="s">"additionalProperties"</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// Gemini, in place of responseMimeType</span>
+<span class="n">putJsonObject</span><span class="p">(</span><span class="s">"generationConfig"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">putJsonObject</span><span class="p">(</span><span class="s">"responseFormat"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">putJsonObject</span><span class="p">(</span><span class="s">"text"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">put</span><span class="p">(</span><span class="s">"mimeType"</span><span class="p">,</span><span class="w"> </span><span class="s">"application/json"</span><span class="p">)</span>
+<span class="w">            </span><span class="n">put</span><span class="p">(</span><span class="s">"schema"</span><span class="p">,</span><span class="w"> </span><span class="n">schema</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Groq, in place of json_object</span>
+<span class="n">putJsonObject</span><span class="p">(</span><span class="s">"response_format"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">put</span><span class="p">(</span><span class="s">"type"</span><span class="p">,</span><span class="w"> </span><span class="s">"json_schema"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">putJsonObject</span><span class="p">(</span><span class="s">"json_schema"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">put</span><span class="p">(</span><span class="s">"name"</span><span class="p">,</span><span class="w"> </span><span class="s">"sound_profile"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">put</span><span class="p">(</span><span class="s">"strict"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<span class="w">        </span><span class="n">put</span><span class="p">(</span><span class="s">"schema"</span><span class="p">,</span><span class="w"> </span><span class="n">schema</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre>
+<p>Mit Schema nimmst du das Beispiel aus dem System-Prompt heraus: Google <a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/control-generated-output">rät davon ab, die Form doppelt anzugeben</a>, weil die Antworten schlechter werden können. Ein Schema legt die Form fest, nicht ob die Zahlen sinnvoll sind. Die Prüfungen weiter unten bleiben also. SomiMusic selbst nutzt noch die einfache JSON-Einstellung aus dem ersten Schritt.</p>
 <h2 id="s3" data-decode>Das passende Objekt herausholen</h2>
 <p>Manche Antworten verpacken das JSON in einen Codeblock, hängen eine Bemerkung an oder zeigen ein zweites Beispiel. Schneidest du von der ersten <code>{</code> bis zur letzten <code>}</code>, reicht eine einzelne Klammer im Text, und es geht schief. Diese Funktion nimmt das erste Objekt, das zu deiner Klasse passt, und beachtet Klammern in Zeichenketten nicht.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Json</span><span class="w"> </span><span class="p">{</span>
@@ -224,11 +259,17 @@ gainsDb MUST contain exactly 10 numbers between -6.0 and +6.0.</code></pre>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="n">checkNotNull</span><span class="p">(</span><span class="n">failed</span><span class="p">)</span>
 <span class="p">}</span></code></pre>
+<h2 id="errors" data-decode>Was leere Antworten und HTTP 400 bedeuten</h2>
+<p><strong>Gemini bricht mittendrin ab oder schickt nichts.</strong> Sieh dir <code>finishReason</code> an. Steht dort <code>MAX_TOKENS</code>, war das Limit aufgebraucht. <a href="https://ai.google.dev/gemini-api/docs/thinking">Auch das Nachdenken zählt zu <code>maxOutputTokens</code></a>, deshalb kann ein niedriges Limit schon weg sein, bevor das JSON beginnt. Setz es höher, lass es weg oder wähle eine niedrigere Denkstufe.</p>
+<p><strong>Gemini beantwortet ein Schema mit 400.</strong> Womöglich ist das Schema zu komplex. <a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/control-generated-output">Kürzere Namen, kleinere Enums und weniger verschachtelte Listen</a> helfen.</p>
+<p><strong>Groq antwortet bei einem Reasoning-Modell mit 400.</strong> Der JSON-Modus und <code>reasoning_format</code> mit dem Wert <code>raw</code> <a href="https://console.groq.com/docs/reasoning">vertragen sich nicht</a>. Nimm <code>parsed</code> oder <code>hidden</code>. Die GPT-OSS-Modelle kennen dieses Feld nicht und verwenden stattdessen <code>include_reasoning</code>.</p>
+<p><strong>Groq antwortet mit 400 und <code>json_validate_failed</code>.</strong> Die Antwort des Modells hat Groqs Prüfung nicht bestanden. Im August 2026 hat ein Entwickler, der Groq über Hugging Face nutzt, <a href="https://discuss.huggingface.co/t/groq-route-intermittently-returns-json-validate-failed-with-strict-structured-outputs/179097">das auch im strikten Modus gemeldet</a>; jemand anderes hat denselben Weg ausprobiert und den Fehler nicht gesehen. <code>failureFor</code> von oben wertet das als Dienstfehler, also ist das nächste Modell an der Reihe.</p>
+<p>Eine falsche Anfrage bleibt auch beim zweiten Modell falsch. Protokolliere den Text jeder 400-Antwort, damit du diese Fälle unterscheiden kannst.</p>
 <h2 id="s6" data-decode>Den Schlüssel nicht in die APK packen</h2>
 <p>Jeder kann eine APK entpacken und einen Schlüssel darin auslesen. Lass die Leute ihren eigenen Schlüssel eingeben und speichere ihn verschlüsselt, oder schick die Anfragen über deinen eigenen Server.</p>
 <p class="source"><a href="https://github.com/MahmoudAlmasi/SomiMusic/blob/main/app/src/main/java/com/mahmoud/somimusic/ai/SomiAiGateway.kt">Der Code in SomiMusic auf GitHub</a></p>
 </article>
-<nav class="toc" aria-label="Auf dieser Seite"><h2>Auf dieser Seite</h2><ol><li><a href="#s1">JSON in der Anfrage verlangen</a></li><li><a href="#s2">Die genaue Form in den Regeln zeigen</a></li><li><a href="#s3">Das passende Objekt herausholen</a></li><li><a href="#s4">Die Werte prüfen</a></li><li><a href="#s5">Ein zweites Modell fragen, aber nicht mit falschem Schlüssel</a></li><li><a href="#s6">Den Schlüssel nicht in die APK packen</a></li></ol></nav>
+<nav class="toc" aria-label="Auf dieser Seite"><h2>Auf dieser Seite</h2><ol><li><a href="#s1">JSON in der Anfrage verlangen</a></li><li><a href="#s2">Die genaue Form in den Regeln zeigen</a></li><li><a href="#schema">Oder ein Schema mitschicken</a></li><li><a href="#s3">Das passende Objekt herausholen</a></li><li><a href="#s4">Die Werte prüfen</a></li><li><a href="#s5">Ein zweites Modell fragen, aber nicht mit falschem Schlüssel</a></li><li><a href="#errors">Was leere Antworten und HTTP 400 bedeuten</a></li><li><a href="#s6">Den Schlüssel nicht in die APK packen</a></li></ol></nav>
 </main>
 <footer class="foot"><div class="wrap">
 <h2 data-decode>Hier findest du mich</h2>

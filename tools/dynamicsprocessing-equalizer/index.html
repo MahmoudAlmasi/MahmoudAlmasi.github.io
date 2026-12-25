@@ -26,7 +26,7 @@
 <meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card-equalizer.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mahmoud Almasi, Android developer in Frankfurt">
+<meta property="og:image:alt" content="Android equalizer builder by Mahmoud Almasi">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
@@ -58,7 +58,7 @@
    },
    "image": "https://mahmoudalmasi.github.io/assets/card-equalizer.jpg",
    "datePublished": "2026-12-24T22:25:00+01:00",
-   "dateModified": "2026-12-24T22:25:00+01:00",
+   "dateModified": "2026-12-25T07:00:00+01:00",
    "author": {
     "@id": "https://mahmoudalmasi.github.io/#person"
    },
@@ -214,12 +214,12 @@
 <h2 id="s2" data-decode>What the longer frame costs</h2>
 <p>The sound comes out later: about 43 ms with a 40 ms frame and 85 ms with 80 ms, instead of 11 ms. For music that hardly matters. In a video player, the sound trails the picture by that much.</p>
 <h2 id="s3" data-decode>Where the numbers come from</h2>
-<p>They were measured on the effect's own source code from Android, compiled unchanged on a PC and fed with sine tones. The curve in the builder follows the same code and stays within 0.03 dB of the measurements. Phone makers can ship their own version of the effect, so check the result on your device.</p>
+<p>They were measured on the effect's own source code from Android, compiled unchanged on a PC and fed with sine tones. The curve in the builder follows the same code and stays within 0.03 dB of the measurements. Phone makers can ship their own version of the effect, so check the result on your device. <a href="/guides/android-equalizer-dynamicsprocessing/#phones">Known differences between phones</a> are in the guide.</p>
 <p><a href="https://github.com/MahmoudAlmasi/MahmoudAlmasi.github.io/blob/main/tools/dynamicsprocessing-equalizer/measure.cpp">The measuring program in C++</a> and <a href="https://android.googlesource.com/platform/frameworks/av/+/master/media/libeffects/dynamicsproc/dsp/DPFrequency.cpp">the effect's source code in Android</a> are both public.</p>
 <h2 id="s4" data-decode>Put it into your app</h2>
 <p>Copy the class into your project and create it for the audio session of your player, on Android 9 or newer. Creating the effect can fail on some devices, so let playback go on without it:</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">equalizer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">runCatching</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">TenBandEqualizer</span><span class="p">(</span><span class="n">exoPlayer</span><span class="p">.</span><span class="na">audioSessionId</span><span class="p">)</span><span class="w"> </span><span class="p">}.</span><span class="na">getOrNull</span><span class="p">()</span></code></pre>
-<p>Call <code>setGains</code> when someone moves a slider in your app, and <code>release</code> when playback ends. <a href="/guides/android-equalizer-dynamicsprocessing/">The guide explains the code step by step.</a></p>
+<p>Call <code>setGains</code> when someone moves a slider in your app, and <code>release</code> when playback ends. <a href="/guides/android-equalizer-dynamicsprocessing/">The guide explains the code step by step.</a> Two of the starting curves, “Sub-bass and air” and “Micro-detail”, come from my music player <a href="/somimusic/">SomiMusic</a>.</p>
 <p>You may use the code this builder writes in any app, free of charge. Android is a trademark of Google LLC; this page is not connected with Google.</p>
 </article>
 <nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#s1">Why the bass sliders miss by default</a></li><li><a href="#s2">What the longer frame costs</a></li><li><a href="#s3">Where the numbers come from</a></li><li><a href="#s4">Put it into your app</a></li></ol></nav></div>
