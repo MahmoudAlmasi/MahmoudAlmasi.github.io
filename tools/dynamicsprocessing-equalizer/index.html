@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Android equalizer builder for DynamicsProcessing | Mahmoud Almasi</title>
+<title>Android equalizer builder with Kotlin code | Mahmoud Almasi</title>
 <meta name="description" content="Move ten sliders, see and hear what DynamicsProcessing really makes of them, and copy the finished Kotlin code for ExoPlayer. Free, nothing to install.">
 <meta name="author" content="Mahmoud Almasi (محمود الماسی)">
 <meta name="robots" content="max-image-preview:large">
@@ -23,7 +23,7 @@
 <link rel="me" href="https://dev.to/mahmoudalmasi">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mahmoud Almasi">
-<meta property="og:title" content="Android equalizer builder for DynamicsProcessing | Mahmoud Almasi">
+<meta property="og:title" content="Android equalizer builder with Kotlin code | Mahmoud Almasi">
 <meta property="og:description" content="Move ten sliders, see and hear what DynamicsProcessing really makes of them, and copy the finished Kotlin code for ExoPlayer. Free, nothing to install.">
 <meta property="og:url" content="https://mahmoudalmasi.github.io/tools/dynamicsprocessing-equalizer/">
 <meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card-equalizer.jpg">
@@ -214,7 +214,7 @@
 <div class="prose with-toc"><article class="narrow">
 <h2 id="s1" data-decode>Why the bass sliders miss by default</h2>
 <p>The effect cuts the sound into short frames and can only set one gain per frequency step. In Android's default frame of 10 ms, those steps are about 94 Hz apart at 48 kHz. The bands around 32, 64 and 125 Hz are narrower than one step, so the sliders get in each other's way.</p>
-<p>At 44.1 kHz the 64 Hz slider does nothing at all, because no step falls into its band. At 48 kHz it raises 125 Hz by 4.4 dB, while the 125 Hz slider itself manages 2.5 dB there. The table shows what a slider raised by 6 dB does at its own frequency:</p>
+<p>At 44.1 kHz the 64 Hz slider does nothing at all, because no step falls into its band. At 48 kHz it raises 125 Hz by 4.4 dB, while the 125 Hz slider itself manages 2.5 dB there. <a href="https://www.youtube.com/watch?v=zS1l5UIWypw">A 25-second video</a> shows the dead slider and the fix. The table shows what a slider raised by 6 dB does at its own frequency:</p>
 <div class="pair" role="group" aria-label="Gain at the slider's own frequency, in dB. The target is 6."><table class="measured"><caption>Output at 48 kHz</caption><thead><tr><th scope="col">Slider</th><th scope="col">10 ms, default</th><th scope="col">40 ms</th><th scope="col">80 ms</th></tr></thead><tbody><tr><th scope="row">32 Hz</th><td style="--v:72%"><span>4.3</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">64 Hz</th><td style="--v:74%"><span>4.4</span></td><td style="--v:78%"><span>4.7</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">125 Hz</th><td class="low" style="--v:41%"><span>2.5</span></td><td style="--v:99%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">250 Hz</th><td style="--v:73%"><span>4.4</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">500 Hz</th><td style="--v:99%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr></tbody></table><table class="measured"><caption>Output at 44.1 kHz</caption><thead><tr><th scope="col">Slider</th><th scope="col">10 ms, default</th><th scope="col">40 ms</th><th scope="col">80 ms</th></tr></thead><tbody><tr><th scope="row">32 Hz</th><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">64 Hz</th><td class="low" style="--v:0%"><span>0.0</span></td><td style="--v:92%"><span>5.5</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">125 Hz</th><td class="low" style="--v:53%"><span>3.2</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">250 Hz</th><td style="--v:88%"><span>5.3</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">500 Hz</th><td style="--v:99%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr></tbody></table></div><p class="under">Gain at the slider's own frequency, in dB. The target is 6.</p>
 <p class="try"><button type="button" class="btn" data-try>See the 64 Hz slider fail</button></p>
 <h2 id="s2" data-decode>What the longer frame costs</h2>

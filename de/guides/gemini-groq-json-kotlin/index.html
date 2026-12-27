@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zuverlässiges JSON von Gemini und Groq in einer Kotlin-App | Mahmoud Almasi</title>
+<title>Gemini- und Groq-JSON in Kotlin parsen | Mahmoud Almasi</title>
 <meta name="description" content="So bekommt deine Kotlin-App verlässliches JSON von Gemini und Groq: JSON-Modus oder Schema, das passende Objekt, Prüfung, HTTP 400 und zweites Modell.">
 <meta name="author" content="Mahmoud Almasi (محمود الماسی)">
 <meta name="robots" content="max-image-preview:large">
@@ -23,7 +23,7 @@
 <link rel="me" href="https://dev.to/mahmoudalmasi">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mahmoud Almasi">
-<meta property="og:title" content="Zuverlässiges JSON von Gemini und Groq in einer Kotlin-App | Mahmoud Almasi">
+<meta property="og:title" content="Gemini- und Groq-JSON in Kotlin parsen | Mahmoud Almasi">
 <meta property="og:description" content="So bekommt deine Kotlin-App verlässliches JSON von Gemini und Groq: JSON-Modus oder Schema, das passende Objekt, Prüfung, HTTP 400 und zweites Modell.">
 <meta property="og:url" content="https://mahmoudalmasi.github.io/de/guides/gemini-groq-json-kotlin/">
 <meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card.jpg">
@@ -132,7 +132,7 @@
 </div></div>
 </header>
 <main id="content" class="wrap prose with-toc"><article class="narrow">
-<p class="intro-p">Ein Sprachmodell schreibt Text, deine App braucht aber Daten. Mit diesen Schritten wird aus der Antwort ein brauchbares Objekt. Der Code beruht auf <a href="/de/somimusic/">SomiMusic</a>. Die App fragt Gemini oder Groq nach einer Equalizer-Kurve, die zum Titel passt.</p>
+<p class="intro-p">Für verlässliches JSON von Gemini oder Groq in Kotlin schaltest du den JSON-Modus ein, nimmst das erste Objekt, das zu deiner Klasse passt, und prüfst seine Werte, bevor du sie verwendest. Diese Anleitung zeigt den Code zu jedem Schritt. Der Code beruht auf <a href="/de/somimusic/">SomiMusic</a>. Die App fragt Gemini oder Groq nach einer Equalizer-Kurve, die zum Titel passt.</p>
 <h2 id="s1" data-decode>JSON in der Anfrage verlangen</h2>
 <p>Beide Dienste haben dafür eine Einstellung, schreiben sie aber verschieden: Gemini erwartet <code>responseMimeType</code>, Groq <code>response_format</code>. In einer Datenklasse geht eine Eigenschaft namens <code>responseFormat</code> unter dem falschen Namen hinaus, wenn <code>@SerialName("response_format")</code> fehlt. Baust du die Anfrage von Hand, gibt es diese Falle nicht.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="c1">// Gemini</span>
@@ -167,6 +167,7 @@
   "gainsDb": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 }
 gainsDb MUST contain exactly 10 numbers between -6.0 and +6.0.</code></pre>
+<p>Diese zehn Zahlen sind die Regler eines Equalizers. Der <a href="/de/tools/dynamicsprocessing-equalizer/">Equalizer-Baukasten für Android</a> zeigt, was Android daraus macht.</p>
 <h2 id="schema" data-decode>Oder ein Schema mitschicken</h2>
 <p>Beide Dienste nehmen auch ein JSON-Schema an, das die Form gleich in der Anfrage beschreibt. Bei Gemini gehört es in <a href="https://ai.google.dev/gemini-api/docs/structured-output"><code>responseFormat</code></a>; das ältere <code>responseSchema</code> ist veraltet. Groq hat einen <a href="https://console.groq.com/docs/structured-outputs">strikten Modus</a>, der das Modell an das Schema bindet. Den gibt es nur bei einigen Modellen, zum Beispiel <code>openai/gpt-oss-20b</code>. Er verlangt, dass jedes Feld unter <code>required</code> steht und <code>additionalProperties</code> auf <code>false</code> gesetzt ist.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buildJsonObject</span><span class="w"> </span><span class="p">{</span>

@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Equalizer für Android bauen mit DynamicsProcessing | Mahmoud Almasi</title>
+<title>Equalizer für Android bauen, mit Kotlin-Code | Mahmoud Almasi</title>
 <meta name="description" content="Zehn Regler bewegen, sehen und hören, was DynamicsProcessing wirklich daraus macht, und den fertigen Kotlin-Code für ExoPlayer kopieren. Kostenlos.">
 <meta name="author" content="Mahmoud Almasi (محمود الماسی)">
 <meta name="robots" content="max-image-preview:large">
@@ -23,7 +23,7 @@
 <link rel="me" href="https://dev.to/mahmoudalmasi">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mahmoud Almasi">
-<meta property="og:title" content="Equalizer für Android bauen mit DynamicsProcessing | Mahmoud Almasi">
+<meta property="og:title" content="Equalizer für Android bauen, mit Kotlin-Code | Mahmoud Almasi">
 <meta property="og:description" content="Zehn Regler bewegen, sehen und hören, was DynamicsProcessing wirklich daraus macht, und den fertigen Kotlin-Code für ExoPlayer kopieren. Kostenlos.">
 <meta property="og:url" content="https://mahmoudalmasi.github.io/de/tools/dynamicsprocessing-equalizer/">
 <meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card-equalizer.jpg">
@@ -214,7 +214,7 @@
 <div class="prose with-toc"><article class="narrow">
 <h2 id="s1" data-decode>Warum die Bassregler ab Werk danebenliegen</h2>
 <p>Der Effekt zerlegt den Ton in kurze Blöcke und kann pro Frequenzstufe nur einen Wert setzen. Bei Androids Vorgabe von 10 ms liegen diese Stufen bei 48 kHz rund 94 Hz auseinander. Die Bänder um 32, 64 und 125 Hz sind schmaler als eine Stufe, deshalb kommen sich die Regler in die Quere.</p>
-<p>Bei 44,1 kHz bewirkt der 64-Hz-Regler gar nichts, weil keine Stufe in sein Band fällt. Bei 48 kHz hebt er 125 Hz um 4,4 dB an, während der 125-Hz-Regler selbst dort nur 2,5 dB schafft. Die Tabelle zeigt, was ein um 6 dB angehobener Regler bei seiner eigenen Frequenz bewirkt:</p>
+<p>Bei 44,1 kHz bewirkt der 64-Hz-Regler gar nichts, weil keine Stufe in sein Band fällt. Bei 48 kHz hebt er 125 Hz um 4,4 dB an, während der 125-Hz-Regler selbst dort nur 2,5 dB schafft. <a href="https://www.youtube.com/watch?v=zS1l5UIWypw">Ein Video von 25 Sekunden (Englisch)</a> zeigt den toten Regler und die Lösung. Die Tabelle zeigt, was ein um 6 dB angehobener Regler bei seiner eigenen Frequenz bewirkt:</p>
 <div class="pair" role="group" aria-label="Anhebung bei der eigenen Frequenz des Reglers, in dB. Das Ziel ist 6."><table class="measured"><caption>Ausgabe mit 48 kHz</caption><thead><tr><th scope="col">Regler</th><th scope="col">10 ms, Vorgabe</th><th scope="col">40 ms</th><th scope="col">80 ms</th></tr></thead><tbody><tr><th scope="row">32 Hz</th><td style="--v:72%"><span>4,3</span></td><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">64 Hz</th><td style="--v:74%"><span>4,4</span></td><td style="--v:78%"><span>4,7</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">125 Hz</th><td class="low" style="--v:41%"><span>2,5</span></td><td style="--v:99%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">250 Hz</th><td style="--v:73%"><span>4,4</span></td><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">500 Hz</th><td style="--v:99%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr></tbody></table><table class="measured"><caption>Ausgabe mit 44,1 kHz</caption><thead><tr><th scope="col">Regler</th><th scope="col">10 ms, Vorgabe</th><th scope="col">40 ms</th><th scope="col">80 ms</th></tr></thead><tbody><tr><th scope="row">32 Hz</th><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">64 Hz</th><td class="low" style="--v:0%"><span>0,0</span></td><td style="--v:92%"><span>5,5</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">125 Hz</th><td class="low" style="--v:53%"><span>3,2</span></td><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">250 Hz</th><td style="--v:88%"><span>5,3</span></td><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">500 Hz</th><td style="--v:99%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr></tbody></table></div><p class="under">Anhebung bei der eigenen Frequenz des Reglers, in dB. Das Ziel ist 6.</p>
 <p class="try"><button type="button" class="btn" data-try>Den 64-Hz-Regler scheitern sehen</button></p>
 <h2 id="s2" data-decode>Was der längere Block kostet</h2>

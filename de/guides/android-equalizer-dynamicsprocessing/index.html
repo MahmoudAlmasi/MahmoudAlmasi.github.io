@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>10-Band-Equalizer für ExoPlayer mit DynamicsProcessing | Mahmoud Almasi</title>
+<title>DynamicsProcessing-Equalizer für ExoPlayer | Mahmoud Almasi</title>
 <meta name="description" content="So baust du mit DynamicsProcessing einen 10-Band-Equalizer mit Limiter für ExoPlayer: Bandgrenzen, Blocklänge, Reserve, Sessions und Gerätegrenzen, mit Code.">
 <meta name="author" content="Mahmoud Almasi (محمود الماسی)">
 <meta name="robots" content="max-image-preview:large">
@@ -23,7 +23,7 @@
 <link rel="me" href="https://dev.to/mahmoudalmasi">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mahmoud Almasi">
-<meta property="og:title" content="10-Band-Equalizer für ExoPlayer mit DynamicsProcessing | Mahmoud Almasi">
+<meta property="og:title" content="DynamicsProcessing-Equalizer für ExoPlayer | Mahmoud Almasi">
 <meta property="og:description" content="So baust du mit DynamicsProcessing einen 10-Band-Equalizer mit Limiter für ExoPlayer: Bandgrenzen, Blocklänge, Reserve, Sessions und Gerätegrenzen, mit Code.">
 <meta property="og:url" content="https://mahmoudalmasi.github.io/de/guides/android-equalizer-dynamicsprocessing/">
 <meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card-equalizer.jpg">
@@ -132,7 +132,7 @@
 </div></div>
 </header>
 <main id="content" class="wrap prose with-toc"><article class="narrow">
-<p class="intro-p">Seit Version 9 (API 28) gibt es in Android DynamicsProcessing. Ein einziger Effekt liefert Equalizer und Limiter und hängt an der Audio-Session deines Players. Der Code hier beruht auf der Audio-Engine von <a href="/de/somimusic/">SomiMusic</a>.</p>
+<p class="intro-p">Einen 10-Band-Equalizer für ExoPlayer baust du, indem du den Effekt DynamicsProcessing an die Audio-Session deines Players hängst. Das geht ab Android 9 (API 28), und ein Limiter ist gleich dabei. Der Code hier beruht auf der Audio-Engine von <a href="/de/somimusic/">SomiMusic</a>.</p>
 <h2 id="s1" data-decode>Den Effekt anlegen</h2>
 <p>Welche Stufen der Effekt hat, legst du am Anfang fest. Für einen Equalizer brauchst du die erste Equalizer-Stufe und den Limiter. Der Kompressor bleibt aus, damit leise und laute Stellen ihren Abstand behalten.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DynamicsProcessing</span><span class="p">.</span><span class="na">Config</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span>
@@ -166,6 +166,7 @@
 <p>Der Effekt zerlegt den Ton in kurze Blöcke und setzt pro Frequenzstufe einen Wert. Bei Androids Vorgabe von 10 ms liegen diese Stufen bei 48 kHz rund 94 Hz auseinander, weiter als jedes Band im Bass breit ist. So viel bewirkt dann ein um 6 dB angehobener Regler bei seiner eigenen Frequenz:</p>
 <div class="pair" role="group" aria-label="Anhebung bei der eigenen Frequenz des Reglers, in dB. Das Ziel ist 6."><table class="measured"><caption>Ausgabe mit 48 kHz</caption><thead><tr><th scope="col">Regler</th><th scope="col">10 ms, Vorgabe</th><th scope="col">40 ms</th><th scope="col">80 ms</th></tr></thead><tbody><tr><th scope="row">32 Hz</th><td style="--v:72%"><span>4,3</span></td><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">64 Hz</th><td style="--v:74%"><span>4,4</span></td><td style="--v:78%"><span>4,7</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">125 Hz</th><td class="low" style="--v:41%"><span>2,5</span></td><td style="--v:99%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">250 Hz</th><td style="--v:73%"><span>4,4</span></td><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">500 Hz</th><td style="--v:99%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr></tbody></table><table class="measured"><caption>Ausgabe mit 44,1 kHz</caption><thead><tr><th scope="col">Regler</th><th scope="col">10 ms, Vorgabe</th><th scope="col">40 ms</th><th scope="col">80 ms</th></tr></thead><tbody><tr><th scope="row">32 Hz</th><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">64 Hz</th><td class="low" style="--v:0%"><span>0,0</span></td><td style="--v:92%"><span>5,5</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">125 Hz</th><td class="low" style="--v:53%"><span>3,2</span></td><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">250 Hz</th><td style="--v:88%"><span>5,3</span></td><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr><tr><th scope="row">500 Hz</th><td style="--v:99%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td><td style="--v:100%"><span>6,0</span></td></tr></tbody></table></div><p class="under">Anhebung bei der eigenen Frequenz des Reglers, in dB. Das Ziel ist 6.</p>
 <p>Bei 44,1 kHz bewirkt der 64-Hz-Regler mit der Vorgabe gar nichts, weil keine Stufe in sein Band fällt. Mit <code>setPreferredFrameDuration(40f)</code> liegen die Stufen nur noch rund 23 Hz auseinander. Der Preis ist Verzögerung: Der Ton kommt rund 43 ms später statt 11 ms. <a href="/de/tools/dynamicsprocessing-equalizer/">Probier beide Einstellungen im Equalizer-Baukasten aus</a>; dort steht auch, wie gemessen wurde.</p>
+<p>Soll ein Sprachmodell die Kurve vorschlagen, lies, <a href="/de/guides/gemini-groq-json-kotlin/">wie du verlässliches JSON von Gemini und Groq bekommst</a>.</p>
 <h2 id="s4" data-decode>Reserve für die Anhebung lassen</h2>
 <p>Ein um 3 dB angehobenes Band kann einen lauten Titel übersteuern. Senke den Eingang um die größte Anhebung plus eine kleine Reserve ab: Bei 3 dB Anhebung ergibt das -3,8 dB Vorverstärkung. Der Limiter fängt dann nur noch die übrigen Spitzen ab.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">maxBoost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gainsDb</span><span class="p">.</span><span class="na">max</span><span class="p">().</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">0f</span><span class="p">)</span>

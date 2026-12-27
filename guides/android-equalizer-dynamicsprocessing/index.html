@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>10-band equalizer for ExoPlayer with DynamicsProcessing | Mahmoud Almasi</title>
+<title>DynamicsProcessing equalizer for ExoPlayer | Mahmoud Almasi</title>
 <meta name="description" content="Build a 10-band equalizer with a limiter for ExoPlayer using DynamicsProcessing: band edges, frame length, headroom, sessions and phone limits, with Kotlin code.">
 <meta name="author" content="Mahmoud Almasi (محمود الماسی)">
 <meta name="robots" content="max-image-preview:large">
@@ -23,7 +23,7 @@
 <link rel="me" href="https://dev.to/mahmoudalmasi">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mahmoud Almasi">
-<meta property="og:title" content="10-band equalizer for ExoPlayer with DynamicsProcessing | Mahmoud Almasi">
+<meta property="og:title" content="DynamicsProcessing equalizer for ExoPlayer | Mahmoud Almasi">
 <meta property="og:description" content="Build a 10-band equalizer with a limiter for ExoPlayer using DynamicsProcessing: band edges, frame length, headroom, sessions and phone limits, with Kotlin code.">
 <meta property="og:url" content="https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/">
 <meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card-equalizer.jpg">
@@ -132,7 +132,7 @@
 </div></div>
 </header>
 <main id="content" class="wrap prose with-toc"><article class="narrow">
-<p class="intro-p">Android has shipped DynamicsProcessing since version 9 (API 28). One effect gives you a multi-band equalizer and a limiter, attached to the audio session of your player. The code here is based on the audio engine of <a href="/somimusic/">SomiMusic</a>.</p>
+<p class="intro-p">To build a 10-band equalizer for ExoPlayer, attach a DynamicsProcessing effect to the audio session of your player. It works from Android 9 (API 28) and brings a limiter along. The code here is based on the audio engine of <a href="/somimusic/">SomiMusic</a>.</p>
 <h2 id="s1" data-decode>Create the effect</h2>
 <p>You decide at the start which stages the effect has. For an equalizer you need the first equalizer stage and the limiter. Leave the compressor off, so quiet and loud passages keep their distance.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DynamicsProcessing</span><span class="p">.</span><span class="na">Config</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span>
@@ -166,6 +166,7 @@
 <p>The effect cuts the sound into short frames and sets one gain per frequency step. In Android's default frame of 10 ms, those steps are about 94 Hz apart at 48 kHz, wider than any band in the bass. This is what a slider raised by 6 dB then does at its own frequency:</p>
 <div class="pair" role="group" aria-label="Gain at the slider's own frequency, in dB. The target is 6."><table class="measured"><caption>Output at 48 kHz</caption><thead><tr><th scope="col">Slider</th><th scope="col">10 ms, default</th><th scope="col">40 ms</th><th scope="col">80 ms</th></tr></thead><tbody><tr><th scope="row">32 Hz</th><td style="--v:72%"><span>4.3</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">64 Hz</th><td style="--v:74%"><span>4.4</span></td><td style="--v:78%"><span>4.7</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">125 Hz</th><td class="low" style="--v:41%"><span>2.5</span></td><td style="--v:99%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">250 Hz</th><td style="--v:73%"><span>4.4</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">500 Hz</th><td style="--v:99%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr></tbody></table><table class="measured"><caption>Output at 44.1 kHz</caption><thead><tr><th scope="col">Slider</th><th scope="col">10 ms, default</th><th scope="col">40 ms</th><th scope="col">80 ms</th></tr></thead><tbody><tr><th scope="row">32 Hz</th><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">64 Hz</th><td class="low" style="--v:0%"><span>0.0</span></td><td style="--v:92%"><span>5.5</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">125 Hz</th><td class="low" style="--v:53%"><span>3.2</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">250 Hz</th><td style="--v:88%"><span>5.3</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr><tr><th scope="row">500 Hz</th><td style="--v:99%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td><td style="--v:100%"><span>6.0</span></td></tr></tbody></table></div><p class="under">Gain at the slider's own frequency, in dB. The target is 6.</p>
 <p>At 44.1 kHz the 64 Hz slider does nothing at all with the default, because no step falls into its band. <code>setPreferredFrameDuration(40f)</code> brings the steps down to about 23 Hz. The price is delay: the sound arrives about 43 ms later instead of 11 ms. <a href="/tools/dynamicsprocessing-equalizer/">Try both settings in the equalizer builder</a>; it also shows how these numbers were measured.</p>
+<p>If a language model should suggest the curve, read <a href="/guides/gemini-groq-json-kotlin/">how to get reliable JSON from Gemini and Groq</a>.</p>
 <h2 id="s4" data-decode>Leave room for the boost</h2>
 <p>A band raised by 3 dB can push a loud track over the maximum level. Lower the input by the largest boost plus a small reserve: a boost of 3 dB gives a preamp of -3.8 dB. The limiter then only catches the peaks that are left.</p>
 <pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">maxBoost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gainsDb</span><span class="p">.</span><span class="na">max</span><span class="p">().</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">0f</span><span class="p">)</span>
