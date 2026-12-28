@@ -1,5 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Mahmoud Almasi</title><link>https://mahmoudalmasi.github.io/</link><description>Android guides by Mahmoud Almasi</description><language>en</language><copyright>© 2026 Mahmoud Almasi. All rights reserved.</copyright><atom:link href="https://mahmoudalmasi.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Mahmoud Almasi</title><link>https://mahmoudalmasi.github.io/</link><description>Android guides by Mahmoud Almasi</description><language>en</language><copyright>© 2026 Mahmoud Almasi</copyright><atom:link href="https://mahmoudalmasi.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>How to play one song in sync on several Android phones</title><link>https://mahmoudalmasi.github.io/guides/sync-music-android-phones/</link><guid isPermaLink="true">https://mahmoudalmasi.github.io/guides/sync-music-android-phones/</guid><pubDate>Mon, 28 Dec 2026 11:30:00 +0100</pubDate><description>&lt;p&gt;To play one song in sync on several phones, don’t send “play now”. Send where the song was at one moment of the server’s clock, and let every phone work out its own position from that. This is how Listen Together works in &lt;a href="https://mahmoudalmasi.github.io/somimusic/"&gt;SomiMusic&lt;/a&gt;, for up to ten phones.&lt;h2&gt;Why “play now” fails&lt;/h2&gt;&lt;p&gt;The message reaches every phone at a different moment. One is on Wi-Fi, another has to wake its radio first, and the gap between them can be half a second. You have synchronized the message, not the music.&lt;/p&gt;&lt;p&gt;A fact survives the trip better than an order. “The song was at 0:42 when my clock said 12:00:00.350” is still true when it arrives late.&lt;/p&gt;&lt;h2&gt;Send a position with a timestamp&lt;/h2&gt;&lt;p&gt;The whole state is four values. Every phone computes the same position from them, no matter when they arrive.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;data class Playback(
+    val positionMs: Long,   // where the song was …
+    val anchorMs: Long,     // … at this moment of the server's clock
+    val isPlaying: Boolean,
+    val seq: Long,          // goes up with every change
+)
+
+fun Playback.positionAt(serverNow: Long): Long =
+    if (isPlaying) positionMs + maxOf(0L, serverNow - anchorMs) else positionMs&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;&lt;code&gt;seq&lt;/code&gt; protects you from messages that overtake each other: ignore a state whose number is lower than the last one you applied.&lt;/p&gt;&lt;h2&gt;Measure each phone’s offset to the server&lt;/h2&gt;&lt;p&gt;The clocks of two phones differ, and people change theirs. So every phone sends a ping, the server answers with its own time, and the phone assumes that the answer was written halfway through the round trip.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;class PartyClock(private val localNow: () -&amp;gt; Long) {
+    private class Sample(val offset: Long, val roundTrip: Long, val at: Long)
+    private val samples = mutableListOf&amp;lt;Sample&amp;gt;()
+
+    fun onPong(sentAt: Long, serverMs: Long, receivedAt: Long) {
+        samples += Sample(
+            offset = serverMs - (sentAt + receivedAt) / 2,
+            roundTrip = receivedAt - sentAt,
+            at = receivedAt,
+        )
+        samples.removeAll { receivedAt - it.at &amp;gt; 120_000 }  // clocks drift
+    }
+
+    fun serverNow(): Long? =
+        samples.minByOrNull { it.roundTrip }?.let { localNow() + it.offset }
+}&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Use &lt;code&gt;SystemClock.elapsedRealtime()&lt;/code&gt; for &lt;code&gt;localNow&lt;/code&gt;. It keeps counting in deep sleep and doesn’t jump when somebody sets the time.&lt;/p&gt;&lt;p&gt;Which ping should you believe? I simulated 200,000 connections with four pings each, where 15% of the pings had to wake the radio first and lost 200 to 800 ms:&lt;/p&gt;&lt;table class="measured"&gt;&lt;caption&gt;Error of the clock offset, in ms&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;You use&lt;/th&gt;&lt;th scope="col"&gt;Typical&lt;/th&gt;&lt;th scope="col"&gt;1 in 20 is worse than&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th scope="row"&gt;The first ping&lt;/th&gt;&lt;td&gt;7&lt;/td&gt;&lt;td class="low"&gt;301&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row"&gt;The average&lt;/th&gt;&lt;td&gt;11&lt;/td&gt;&lt;td class="low"&gt;134&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope="row"&gt;The shortest round trip&lt;/th&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;10&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p class="under"&gt;A simulation, not a measurement on real phones.&lt;/p&gt;&lt;p&gt;The average keeps the bad pings in. The shortest round trip throws them out. SomiMusic sends four quick pings when it connects and one every 15 seconds after that.&lt;/p&gt;&lt;h2&gt;Start a moment in the future&lt;/h2&gt;&lt;p&gt;If the anchor is “now”, every phone is already late when it hears about it. SomiMusic’s server puts the anchor 350 ms ahead, so the phones have time to buffer and then start together.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;// play or seek, on the server
+playback = {
+  positionMs,                       // where the song is
+  isPlaying: true,
+  anchorMs: Date.now() + 350,       // true a moment from now
+  seq: playback.seq + 1,
+};
+broadcast(playback);                // and again every five seconds&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;On the phone, seek to the position, wait for the anchor and press play:&lt;/p&gt;&lt;pre&gt;&lt;code&gt;val now = clock.serverNow() ?: return
+if (state.isPlaying) {
+    delay((state.anchorMs - now).coerceAtLeast(0))
+    player.play()
+} else {
+    player.pause()
+}&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Repeating the state every few seconds repairs whatever got lost on the way.&lt;/p&gt;&lt;h2&gt;Correct rarely&lt;/h2&gt;&lt;p&gt;Every seek is a small gap in the sound. If you correct each little difference, the music stutters. SomiMusic follows a person’s action closely and leaves slow drift alone until it is large:&lt;/p&gt;&lt;pre&gt;&lt;code&gt;class Follower(private val player: Player) {
+    private var lastSeq = -1L
+    private var strikes = 0
+    private var quietUntil = 0L
+
+    // Call this about every 700 ms and whenever a new state arrives.
+    fun follow(state: Playback, serverNow: Long) {
+        val target = state.positionAt(serverNow)
+        val drift = kotlin.math.abs(player.currentPosition - target)
+
+        if (state.seq &amp;gt; lastSeq) {              // somebody pressed something
+            lastSeq = state.seq
+            if (drift &amp;gt; 120) player.seekTo(target)
+            strikes = 0
+            return
+        }
+        if (drift &amp;lt;= 1_200) { strikes = 0; return }
+        if (serverNow &amp;lt; quietUntil || ++strikes &amp;lt; 2) return
+        player.seekTo(target)                   // really behind, twice in a row
+        strikes = 0
+        quietUntil = serverNow + 6_000
+    }
+}&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;The limits are a choice. For friends with headphones in different cities, a second of drift hardly matters. For phones in one room it is far too much, so lower the 1,200 there. Changing the playback speed by a percent or two for a while is gentler than seeking.&lt;/p&gt;&lt;h2&gt;What this doesn’t fix&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Bluetooth.&lt;/strong&gt; The code lines up the players, not the sound at your ear. Bluetooth headphones can add a tenth of a second or more, and every model differs. SomiMusic does not correct for that.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;One big speaker out of ten phones.&lt;/strong&gt; In one room you hear differences of a few hundredths of a second as an echo. This method is made for listening together over a distance.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Different versions of a song.&lt;/strong&gt; If one phone plays the album version and another the video, the same position is a different bar. Share the exact track, not only its name.&lt;/p&gt;&lt;p&gt;These examples are shortened from SomiMusic, which is free software under the GNU GPL, version 3.&lt;/p&gt;&lt;p class="source"&gt;&lt;a href="https://github.com/MahmoudAlmasi/SomiMusic/tree/main/party-worker"&gt;The SomiMusic server, on GitHub&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Listen Together and its phone side come from BitChord, the open-source player that SomiMusic is based on. The server linked above is SomiMusic’s own.&lt;/p&gt;</description></item>
 <item><title>Android equalizer builder</title><link>https://mahmoudalmasi.github.io/tools/dynamicsprocessing-equalizer/</link><guid isPermaLink="true">https://mahmoudalmasi.github.io/tools/dynamicsprocessing-equalizer/</guid><pubDate>Thu, 24 Dec 2026 22:25:00 +0100</pubDate><description>&lt;p&gt;Move a slider and see what DynamicsProcessing, Android's equalizer effect, really makes of it. Then copy the Kotlin code into your app.&lt;/p&gt;</description></item>
 <item><title>10-band equalizer for ExoPlayer with DynamicsProcessing</title><link>https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/</link><guid isPermaLink="true">https://mahmoudalmasi.github.io/guides/android-equalizer-dynamicsprocessing/</guid><pubDate>Wed, 23 Dec 2026 15:00:00 +0100</pubDate><description>&lt;p&gt;Android has shipped DynamicsProcessing since version 9 (API 28). One effect gives you a multi-band equalizer and a limiter, attached to the audio session of your player. The code here is based on the audio engine of &lt;a href="https://mahmoudalmasi.github.io/somimusic/"&gt;SomiMusic&lt;/a&gt;.&lt;/p&gt;&lt;h2&gt;Create the effect&lt;/h2&gt;&lt;p&gt;You decide at the start which stages the effect has. For an equalizer you need the first equalizer stage and the limiter. Leave the compressor off, so quiet and loud passages keep their distance.&lt;/p&gt;&lt;pre&gt;&lt;code&gt;val config = DynamicsProcessing.Config.Builder(
     DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,

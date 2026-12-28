@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!-- © 2026 Mahmoud Almasi (محمود الماسی). Idea, concept and design: Mahmoud Almasi. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musik auf mehreren Handys synchron | Mahmoud Almasi</title>
+<meta name="description" content="Denselben Song auf mehreren Android-Handys synchron abspielen: gemeinsame Serveruhr, Position mit Zeitstempel, Kotlin-Code und was Bluetooth daran ändert.">
+<meta name="author" content="Mahmoud Almasi (محمود الماسی)">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#16256A">
+<link rel="canonical" href="https://mahmoudalmasi.github.io/de/guides/sync-music-android-phones/">
+<link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/guides/sync-music-android-phones/">
+<link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/guides/sync-music-android-phones/">
+<link rel="alternate" hreflang="x-default" href="https://mahmoudalmasi.github.io/guides/sync-music-android-phones/">
+<link rel="me" href="https://github.com/MahmoudAlmasi">
+<link rel="me" href="https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g">
+<link rel="me" href="https://www.instagram.com/mahmoudalmasi.dev/">
+<link rel="me" href="https://androiddev.social/@mahmoudalmasi">
+<link rel="me" href="https://www.facebook.com/profile.php?id=61598235504506">
+<link rel="me" href="https://www.linkedin.com/in/mahmoudalmasi/">
+<link rel="me" href="https://www.xing.com/profile/Mahmoud_Almasi011407">
+<link rel="me" href="https://dev.to/mahmoudalmasi">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mahmoud Almasi">
+<meta property="og:title" content="Musik auf mehreren Handys synchron | Mahmoud Almasi">
+<meta property="og:description" content="Denselben Song auf mehreren Android-Handys synchron abspielen: gemeinsame Serveruhr, Position mit Zeitstempel, Kotlin-Code und was Bluetooth daran ändert.">
+<meta property="og:url" content="https://mahmoudalmasi.github.io/de/guides/sync-music-android-phones/">
+<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mahmoud Almasi, Android-Entwickler in Frankfurt">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){window.__motion||document.documentElement.classList.remove("motion")},4000)}</script>
+<link rel="stylesheet" href="/assets/style.css?v=23498185">
+<link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mahmoudalmasi.github.io/de/guides/sync-music-android-phones/#article",
+   "headline": "Einen Song auf mehreren Android-Handys synchron abspielen",
+   "description": "Denselben Song auf mehreren Android-Handys synchron abspielen: gemeinsame Serveruhr, Position mit Zeitstempel, Kotlin-Code und was Bluetooth daran ändert.",
+   "inLanguage": "de",
+   "datePublished": "2026-12-28T11:30:00+01:00",
+   "dateModified": "2026-12-28T11:30:00+01:00",
+   "image": [
+    "https://mahmoudalmasi.github.io/assets/card.jpg"
+   ],
+   "mainEntityOfPage": "https://mahmoudalmasi.github.io/de/guides/sync-music-android-phones/",
+   "author": {
+    "@type": "Person",
+    "@id": "https://mahmoudalmasi.github.io/#person",
+    "name": "Mahmoud Almasi",
+    "url": "https://mahmoudalmasi.github.io/"
+   },
+   "publisher": {
+    "@id": "https://mahmoudalmasi.github.io/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mahmoudalmasi.github.io/#person",
+   "name": "Mahmoud Almasi",
+   "alternateName": [
+    "MahmoudAlmasi",
+    "محمود الماسی"
+   ],
+   "url": "https://mahmoudalmasi.github.io/",
+   "image": "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Frankfurt",
+    "addressCountry": "DE"
+   },
+   "description": "Android developer in Frankfurt who builds apps mostly as a hobby: DoghiPlayer and SomiMusic.",
+   "knowsAbout": [
+    "Android",
+    "Kotlin",
+    "Android TV",
+    "GitHub Actions"
+   ],
+   "sameAs": [
+    "https://github.com/MahmoudAlmasi",
+    "https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g",
+    "https://www.instagram.com/mahmoudalmasi.dev/",
+    "https://androiddev.social/@mahmoudalmasi",
+    "https://www.facebook.com/profile.php?id=61598235504506",
+    "https://www.linkedin.com/in/mahmoudalmasi/",
+    "https://www.xing.com/profile/Mahmoud_Almasi011407",
+    "https://dev.to/mahmoudalmasi",
+    "https://www.youtube.com/@mahmoud-almasi"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Mahmoud Almasi",
+     "item": "https://mahmoudalmasi.github.io/de/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Einen Song auf mehreren Android-Handys synchron abspielen",
+     "item": "https://mahmoudalmasi.github.io/de/guides/sync-music-android-phones/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="page">
+<a class="skip" href="#content">Zum Inhalt springen</a>
+
+<header class="hero" data-scene="guide">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="wrap bar"><a class="brand" href="/de/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/de/#projects">Projekte</a><a href="/de/#guides">Anleitungen</a><a href="/de/tools/dynamicsprocessing-equalizer/">Equalizer</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Sprache"><a href="/guides/sync-music-android-phones/" lang="en" hreflang="en">English</a><a href="/de/guides/sync-music-android-phones/" lang="de" hreflang="de" aria-current="page">Deutsch</a></nav></div>
+<div class="wrap"><div class="narrow ahead">
+<h1 data-split="words">Einen Song auf mehreren Android-Handys synchron abspielen</h1>
+<p class="by">Von <a rel="author" href="/de/">Mahmoud Almasi</a>. <time datetime="2026-12-28">Veröffentlicht am 28. Dezember 2026</time></p>
+<div class="gemspot" aria-hidden="true"></div>
+</div></div>
+</header>
+<main id="content" class="wrap prose with-toc"><article class="narrow">
+<p class="intro-p">Um einen Song auf mehreren Handys synchron abzuspielen, schickst du nicht „jetzt abspielen“. Du schickst, wo der Song zu einem bestimmten Zeitpunkt der Serveruhr war, und jedes Handy rechnet daraus seine eigene Position aus. So funktioniert das gemeinsame Hören in <a href="/de/somimusic/">SomiMusic</a>, für bis zu zehn Handys.</p>
+<h2 id="s1" data-decode>Warum „jetzt abspielen“ scheitert</h2>
+<p>Die Nachricht erreicht jedes Handy zu einem anderen Zeitpunkt. Eins hängt im WLAN, ein anderes muss erst sein Funkmodul wecken, und dazwischen kann eine halbe Sekunde liegen. Synchron ist dann die Nachricht, nicht die Musik.</p><p>Eine Tatsache übersteht den Weg besser als ein Befehl. „Der Song war bei 0:42, als meine Uhr 12:00:00,350 zeigte“ stimmt auch dann noch, wenn es spät ankommt.</p>
+<h2 id="s2" data-decode>Eine Position mit Zeitstempel schicken</h2>
+<p>Der ganze Zustand besteht aus vier Werten. Jedes Handy errechnet daraus dieselbe Position, egal wann sie ankommen.</p><pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Playback</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">positionMs</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w">   </span><span class="c1">// where the song was …</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">anchorMs</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w">     </span><span class="c1">// … at this moment of the server's clock</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">isPlaying</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">seq</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w">          </span><span class="c1">// goes up with every change</span>
+<span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="n">Playback</span><span class="p">.</span><span class="nf">positionAt</span><span class="p">(</span><span class="n">serverNow</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">):</span><span class="w"> </span><span class="kt">Long</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isPlaying</span><span class="p">)</span><span class="w"> </span><span class="n">positionMs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">maxOf</span><span class="p">(</span><span class="m">0L</span><span class="p">,</span><span class="w"> </span><span class="n">serverNow</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">anchorMs</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">positionMs</span></code></pre><p><code>seq</code> schützt vor Nachrichten, die einander überholen: Ignoriere einen Zustand, dessen Nummer kleiner ist als die zuletzt angewendete.</p>
+<h2 id="s3" data-decode>Den Abstand zur Serveruhr messen</h2>
+<p>Die Uhren zweier Handys gehen verschieden, und manche Leute verstellen ihre. Deshalb schickt jedes Handy einen Ping, der Server antwortet mit seiner Uhrzeit, und das Handy nimmt an, dass die Antwort genau in der Mitte des Hin- und Rückwegs entstand.</p><pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">class</span><span class="w"> </span><span class="nc">PartyClock</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">localNow</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Sample</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">offset</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">roundTrip</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">at</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">samples</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableListOf</span><span class="o">&lt;</span><span class="n">Sample</span><span class="o">&gt;</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onPong</span><span class="p">(</span><span class="n">sentAt</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="n">serverMs</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="n">receivedAt</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">samples</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">Sample</span><span class="p">(</span>
+<span class="w">            </span><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">serverMs</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">sentAt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">receivedAt</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span><span class="p">,</span>
+<span class="w">            </span><span class="n">roundTrip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">receivedAt</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">sentAt</span><span class="p">,</span>
+<span class="w">            </span><span class="n">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">receivedAt</span><span class="p">,</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="n">samples</span><span class="p">.</span><span class="na">removeAll</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">receivedAt</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">at</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">120</span><span class="n">_000</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c1">// clocks drift</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">serverNow</span><span class="p">():</span><span class="w"> </span><span class="kt">Long?</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">samples</span><span class="p">.</span><span class="na">minByOrNull</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">roundTrip</span><span class="w"> </span><span class="p">}</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">localNow</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">offset</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre><p>Nimm für <code>localNow</code> die Funktion <code>SystemClock.elapsedRealtime()</code>. Sie zählt auch im Tiefschlaf weiter und springt nicht, wenn jemand die Uhr stellt.</p><p>Welchem Ping solltest du glauben? Ich habe 200.000 Verbindungen mit je vier Pings simuliert. 15 % der Pings mussten erst das Funkmodul wecken und verloren dabei 200 bis 800 ms:</p><table class="measured"><caption>Fehler beim Abstand der Uhren, in ms</caption><thead><tr><th scope="col">Du nimmst</th><th scope="col">Typisch</th><th scope="col">1 von 20 ist schlechter als</th></tr></thead><tbody><tr><th scope="row" style="white-space:normal">Den ersten Ping</th><td style="--v:2%"><span>7</span></td><td class="low" style="--v:100%"><span>301</span></td></tr><tr><th scope="row" style="white-space:normal">Den Durchschnitt</th><td style="--v:4%"><span>11</span></td><td class="low" style="--v:45%"><span>134</span></td></tr><tr><th scope="row" style="white-space:normal">Den kürzesten Weg</th><td style="--v:1%"><span>3</span></td><td style="--v:3%"><span>10</span></td></tr></tbody></table><p class="under">Eine Simulation, keine Messung an echten Handys.</p><p>Der Durchschnitt behält die schlechten Pings. Der kürzeste Hin- und Rückweg sortiert sie aus. SomiMusic schickt beim Verbinden vier schnelle Pings und danach alle 15 Sekunden einen.</p>
+<h2 id="s4" data-decode>Kurz in der Zukunft starten</h2>
+<p>Ist der Startpunkt „jetzt“, kommt jedes Handy schon zu spät, wenn es davon erfährt. Der Server von SomiMusic legt ihn 350 ms in die Zukunft. So bleibt den Handys Zeit zum Puffern, und sie starten gemeinsam.</p><pre dir="ltr" lang="en" tabindex="0"><code><span class="c1">// play or seek, on the server</span>
+<span class="nx">playback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">positionMs</span><span class="p">,</span><span class="w">                       </span><span class="c1">// where the song is</span>
+<span class="w">  </span><span class="nx">isPlaying</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">anchorMs</span><span class="o">:</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">350</span><span class="p">,</span><span class="w">       </span><span class="c1">// true a moment from now</span>
+<span class="w">  </span><span class="nx">seq</span><span class="o">:</span><span class="w"> </span><span class="nx">playback</span><span class="p">.</span><span class="nx">seq</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="nx">broadcast</span><span class="p">(</span><span class="nx">playback</span><span class="p">);</span><span class="w">                </span><span class="c1">// and again every five seconds</span></code></pre><p>Auf dem Handy springst du zur Position, wartest auf den Startpunkt und spielst ab:</p><pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clock</span><span class="p">.</span><span class="na">serverNow</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="na">isPlaying</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">((</span><span class="n">state</span><span class="p">.</span><span class="na">anchorMs</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">now</span><span class="p">).</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">0</span><span class="p">))</span>
+<span class="w">    </span><span class="n">player</span><span class="p">.</span><span class="na">play</span><span class="p">()</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">player</span><span class="p">.</span><span class="na">pause</span><span class="p">()</span>
+<span class="p">}</span></code></pre><p>Wird der Zustand alle paar Sekunden wiederholt, repariert das alles, was unterwegs verloren ging.</p>
+<h2 id="s5" data-decode>Selten korrigieren</h2>
+<p>Jeder Sprung ist eine kleine Lücke im Ton. Wer jede Abweichung korrigiert, hört die Musik stottern. SomiMusic folgt genau, wenn jemand etwas drückt, und lässt langsames Auseinanderlaufen in Ruhe, bis es groß wird:</p><pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">class</span><span class="w"> </span><span class="nc">Follower</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">player</span><span class="p">:</span><span class="w"> </span><span class="n">Player</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">lastSeq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">1L</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">strikes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">quietUntil</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0L</span>
+
+<span class="w">    </span><span class="c1">// Call this about every 700 ms and whenever a new state arrives.</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">follow</span><span class="p">(</span><span class="n">state</span><span class="p">:</span><span class="w"> </span><span class="n">Playback</span><span class="p">,</span><span class="w"> </span><span class="n">serverNow</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">positionAt</span><span class="p">(</span><span class="n">serverNow</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">drift</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kotlin</span><span class="p">.</span><span class="na">math</span><span class="p">.</span><span class="na">abs</span><span class="p">(</span><span class="n">player</span><span class="p">.</span><span class="na">currentPosition</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">target</span><span class="p">)</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="na">seq</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">lastSeq</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="c1">// somebody pressed something</span>
+<span class="w">            </span><span class="n">lastSeq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">seq</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">drift</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">120</span><span class="p">)</span><span class="w"> </span><span class="n">player</span><span class="p">.</span><span class="na">seekTo</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+<span class="w">            </span><span class="n">strikes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">            </span><span class="k">return</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">drift</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">1</span><span class="n">_200</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">strikes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">serverNow</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">quietUntil</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">++</span><span class="n">strikes</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="n">player</span><span class="p">.</span><span class="na">seekTo</span><span class="p">(</span><span class="n">target</span><span class="p">)</span><span class="w">                   </span><span class="c1">// really behind, twice in a row</span>
+<span class="w">        </span><span class="n">strikes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">        </span><span class="n">quietUntil</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">serverNow</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">6</span><span class="n">_000</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre><p>Die Grenzen sind Geschmackssache. Für Freunde mit Kopfhörern in verschiedenen Städten ist eine Sekunde kaum wichtig. Für Handys in einem Raum ist sie viel zu viel, also senke dort die 1.200. Sanfter als ein Sprung ist es, die Abspielgeschwindigkeit eine Weile um ein bis zwei Prozent zu ändern.</p>
+<h2 id="s6" data-decode>Was das nicht löst</h2>
+<p><strong>Bluetooth.</strong> Der Code gleicht die Player ab, nicht den Ton an deinem Ohr. Bluetooth-Kopfhörer können eine Zehntelsekunde oder mehr hinzufügen, jedes Modell anders. SomiMusic gleicht das nicht aus.</p><p><strong>Ein großer Lautsprecher aus zehn Handys.</strong> In einem Raum hörst du schon Unterschiede von wenigen Hundertstelsekunden als Echo. Diese Methode ist für das gemeinsame Hören über Entfernung gedacht.</p><p><strong>Verschiedene Fassungen eines Songs.</strong> Spielt ein Handy die Albumfassung und ein anderes das Video, ist dieselbe Position ein anderer Takt. Teile den genauen Titel, nicht nur seinen Namen.</p>
+<p>Die Beispiele sind gekürzte Fassungen aus SomiMusic, freier Software unter der GNU GPL, Version 3.</p><p class="source"><a href="https://github.com/MahmoudAlmasi/SomiMusic/tree/main/party-worker">Der Server von SomiMusic, auf GitHub</a></p><p>Das gemeinsame Hören und sein Teil auf dem Handy stammen aus BitChord, dem Open-Source-Player, auf dem SomiMusic aufbaut. Der verlinkte Server ist der eigene von SomiMusic.</p>
+</article>
+<nav class="toc" aria-label="Auf dieser Seite"><h2>Auf dieser Seite</h2><ol><li><a href="#s1">Warum „jetzt abspielen“ scheitert</a></li><li><a href="#s2">Eine Position mit Zeitstempel schicken</a></li><li><a href="#s3">Den Abstand zur Serveruhr messen</a></li><li><a href="#s4">Kurz in der Zukunft starten</a></li><li><a href="#s5">Selten korrigieren</a></li><li><a href="#s6">Was das nicht löst</a></li></ol></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<h2 data-decode>Hier findest du mich</h2>
+<ul class="places">
+<li><a rel="me" href="https://github.com/MahmoudAlmasi"><b>GitHub</b><span>MahmoudAlmasi</span></a></li>
+<li><a rel="me" href="https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g"><b>YouTube</b><span>Mahmoud Almasi</span></a></li>
+<li><a rel="me" href="https://www.instagram.com/mahmoudalmasi.dev/"><b>Instagram</b><span>mahmoudalmasi.dev</span></a></li>
+<li><a rel="me" href="https://www.linkedin.com/in/mahmoudalmasi/"><b>LinkedIn</b><span>mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://www.xing.com/profile/Mahmoud_Almasi011407"><b>XING</b><span>Mahmoud Almasi</span></a></li>
+<li><a rel="me" href="https://dev.to/mahmoudalmasi"><b>dev.to</b><span>mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://androiddev.social/@mahmoudalmasi"><b>Mastodon</b><span>@mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://www.facebook.com/profile.php?id=61598235504506"><b>Facebook</b><span>Mahmoud Almasi</span></a></li>
+</ul>
+<div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span class="who">Mahmoud Almasi, Frankfurt</span><a class="rss" href="/feed.xml">RSS</a></div>
+<div class="legal"><p>© 2026 Mahmoud Almasi. Idee, Konzept und Design: Mahmoud Almasi.</p><p>Du darfst diese Website gern verlinken und kurze Stellen mit meinem Namen zitieren. Möchtest du mehr verwenden, etwa ganze Texte, Bilder oder das Design, frag mich einfach vorher.</p><p>Open-Source-Software, auch daraus zitierter Code, und Material Dritter behalten ihre eigenen Lizenzen.</p></div>
+</div></footer>
+<script src="/assets/gem.js?v=f0d6d6b3" defer></script>
+<script src="/assets/motion.js?v=12322844" defer></script>
+</body>
+</html>

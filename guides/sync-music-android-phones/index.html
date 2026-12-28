@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!-- © 2026 Mahmoud Almasi (محمود الماسی). Idea, concept and design: Mahmoud Almasi. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync music on several Android phones | Mahmoud Almasi</title>
+<meta name="description" content="Play the same song in sync on several Android phones: a shared server clock, a timestamped position, Kotlin code, and what Bluetooth delay does to it.">
+<meta name="author" content="Mahmoud Almasi (محمود الماسی)">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#16256A">
+<link rel="canonical" href="https://mahmoudalmasi.github.io/guides/sync-music-android-phones/">
+<link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/guides/sync-music-android-phones/">
+<link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/guides/sync-music-android-phones/">
+<link rel="alternate" hreflang="x-default" href="https://mahmoudalmasi.github.io/guides/sync-music-android-phones/">
+<link rel="me" href="https://github.com/MahmoudAlmasi">
+<link rel="me" href="https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g">
+<link rel="me" href="https://www.instagram.com/mahmoudalmasi.dev/">
+<link rel="me" href="https://androiddev.social/@mahmoudalmasi">
+<link rel="me" href="https://www.facebook.com/profile.php?id=61598235504506">
+<link rel="me" href="https://www.linkedin.com/in/mahmoudalmasi/">
+<link rel="me" href="https://www.xing.com/profile/Mahmoud_Almasi011407">
+<link rel="me" href="https://dev.to/mahmoudalmasi">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mahmoud Almasi">
+<meta property="og:title" content="Sync music on several Android phones | Mahmoud Almasi">
+<meta property="og:description" content="Play the same song in sync on several Android phones: a shared server clock, a timestamped position, Kotlin code, and what Bluetooth delay does to it.">
+<meta property="og:url" content="https://mahmoudalmasi.github.io/guides/sync-music-android-phones/">
+<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mahmoud Almasi, Android developer in Frankfurt">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){window.__motion||document.documentElement.classList.remove("motion")},4000)}</script>
+<link rel="stylesheet" href="/assets/style.css?v=23498185">
+<link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mahmoudalmasi.github.io/guides/sync-music-android-phones/#article",
+   "headline": "How to play one song in sync on several Android phones",
+   "description": "Play the same song in sync on several Android phones: a shared server clock, a timestamped position, Kotlin code, and what Bluetooth delay does to it.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-28T11:30:00+01:00",
+   "dateModified": "2026-12-28T11:30:00+01:00",
+   "image": [
+    "https://mahmoudalmasi.github.io/assets/card.jpg"
+   ],
+   "mainEntityOfPage": "https://mahmoudalmasi.github.io/guides/sync-music-android-phones/",
+   "author": {
+    "@type": "Person",
+    "@id": "https://mahmoudalmasi.github.io/#person",
+    "name": "Mahmoud Almasi",
+    "url": "https://mahmoudalmasi.github.io/"
+   },
+   "publisher": {
+    "@id": "https://mahmoudalmasi.github.io/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mahmoudalmasi.github.io/#person",
+   "name": "Mahmoud Almasi",
+   "alternateName": [
+    "MahmoudAlmasi",
+    "محمود الماسی"
+   ],
+   "url": "https://mahmoudalmasi.github.io/",
+   "image": "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Frankfurt",
+    "addressCountry": "DE"
+   },
+   "description": "Android developer in Frankfurt who builds apps mostly as a hobby: DoghiPlayer and SomiMusic.",
+   "knowsAbout": [
+    "Android",
+    "Kotlin",
+    "Android TV",
+    "GitHub Actions"
+   ],
+   "sameAs": [
+    "https://github.com/MahmoudAlmasi",
+    "https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g",
+    "https://www.instagram.com/mahmoudalmasi.dev/",
+    "https://androiddev.social/@mahmoudalmasi",
+    "https://www.facebook.com/profile.php?id=61598235504506",
+    "https://www.linkedin.com/in/mahmoudalmasi/",
+    "https://www.xing.com/profile/Mahmoud_Almasi011407",
+    "https://dev.to/mahmoudalmasi",
+    "https://www.youtube.com/@mahmoud-almasi"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Mahmoud Almasi",
+     "item": "https://mahmoudalmasi.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "How to play one song in sync on several Android phones",
+     "item": "https://mahmoudalmasi.github.io/guides/sync-music-android-phones/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="page">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="hero" data-scene="guide">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="wrap bar"><a class="brand" href="/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/#projects">Projects</a><a href="/#guides">Guides</a><a href="/tools/dynamicsprocessing-equalizer/">Equalizer</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Language"><a href="/guides/sync-music-android-phones/" lang="en" hreflang="en" aria-current="page">English</a><a href="/de/guides/sync-music-android-phones/" lang="de" hreflang="de">Deutsch</a></nav></div>
+<div class="wrap"><div class="narrow ahead">
+<h1 data-split="words">How to play one song in sync on several Android phones</h1>
+<p class="by">By <a rel="author" href="/">Mahmoud Almasi</a>. <time datetime="2026-12-28">Published 28 December 2026</time></p>
+<div class="gemspot" aria-hidden="true"></div>
+</div></div>
+</header>
+<main id="content" class="wrap prose with-toc"><article class="narrow">
+<p class="intro-p">To play one song in sync on several phones, don’t send “play now”. Send where the song was at one moment of the server’s clock, and let every phone work out its own position from that. This is how Listen Together works in <a href="/somimusic/">SomiMusic</a>, for up to ten phones.</p>
+<h2 id="s1" data-decode>Why “play now” fails</h2>
+<p>The message reaches every phone at a different moment. One is on Wi-Fi, another has to wake its radio first, and the gap between them can be half a second. You have synchronized the message, not the music.</p><p>A fact survives the trip better than an order. “The song was at 0:42 when my clock said 12:00:00.350” is still true when it arrives late.</p>
+<h2 id="s2" data-decode>Send a position with a timestamp</h2>
+<p>The whole state is four values. Every phone computes the same position from them, no matter when they arrive.</p><pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Playback</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">positionMs</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w">   </span><span class="c1">// where the song was …</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">anchorMs</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w">     </span><span class="c1">// … at this moment of the server's clock</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">isPlaying</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">seq</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w">          </span><span class="c1">// goes up with every change</span>
+<span class="p">)</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="n">Playback</span><span class="p">.</span><span class="nf">positionAt</span><span class="p">(</span><span class="n">serverNow</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">):</span><span class="w"> </span><span class="kt">Long</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isPlaying</span><span class="p">)</span><span class="w"> </span><span class="n">positionMs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">maxOf</span><span class="p">(</span><span class="m">0L</span><span class="p">,</span><span class="w"> </span><span class="n">serverNow</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">anchorMs</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">positionMs</span></code></pre><p><code>seq</code> protects you from messages that overtake each other: ignore a state whose number is lower than the last one you applied.</p>
+<h2 id="s3" data-decode>Measure each phone’s offset to the server</h2>
+<p>The clocks of two phones differ, and people change theirs. So every phone sends a ping, the server answers with its own time, and the phone assumes that the answer was written halfway through the round trip.</p><pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">class</span><span class="w"> </span><span class="nc">PartyClock</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">localNow</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Sample</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">offset</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">roundTrip</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">at</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">samples</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutableListOf</span><span class="o">&lt;</span><span class="n">Sample</span><span class="o">&gt;</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onPong</span><span class="p">(</span><span class="n">sentAt</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="n">serverMs</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">,</span><span class="w"> </span><span class="n">receivedAt</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">samples</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">Sample</span><span class="p">(</span>
+<span class="w">            </span><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">serverMs</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">sentAt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">receivedAt</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span><span class="p">,</span>
+<span class="w">            </span><span class="n">roundTrip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">receivedAt</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">sentAt</span><span class="p">,</span>
+<span class="w">            </span><span class="n">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">receivedAt</span><span class="p">,</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="n">samples</span><span class="p">.</span><span class="na">removeAll</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">receivedAt</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">at</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">120</span><span class="n">_000</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c1">// clocks drift</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">serverNow</span><span class="p">():</span><span class="w"> </span><span class="kt">Long?</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">samples</span><span class="p">.</span><span class="na">minByOrNull</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">roundTrip</span><span class="w"> </span><span class="p">}</span><span class="o">?.</span><span class="na">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">localNow</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">offset</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span></code></pre><p>Use <code>SystemClock.elapsedRealtime()</code> for <code>localNow</code>. It keeps counting in deep sleep and doesn’t jump when somebody sets the time.</p><p>Which ping should you believe? I simulated 200,000 connections with four pings each, where 15% of the pings had to wake the radio first and lost 200 to 800 ms:</p><table class="measured"><caption>Error of the clock offset, in ms</caption><thead><tr><th scope="col">You use</th><th scope="col">Typical</th><th scope="col">1 in 20 is worse than</th></tr></thead><tbody><tr><th scope="row" style="white-space:normal">The first ping</th><td style="--v:2%"><span>7</span></td><td class="low" style="--v:100%"><span>301</span></td></tr><tr><th scope="row" style="white-space:normal">The average</th><td style="--v:4%"><span>11</span></td><td class="low" style="--v:45%"><span>134</span></td></tr><tr><th scope="row" style="white-space:normal">The shortest round trip</th><td style="--v:1%"><span>3</span></td><td style="--v:3%"><span>10</span></td></tr></tbody></table><p class="under">A simulation, not a measurement on real phones.</p><p>The average keeps the bad pings in. The shortest round trip throws them out. SomiMusic sends four quick pings when it connects and one every 15 seconds after that.</p>
+<h2 id="s4" data-decode>Start a moment in the future</h2>
+<p>If the anchor is “now”, every phone is already late when it hears about it. SomiMusic’s server puts the anchor 350 ms ahead, so the phones have time to buffer and then start together.</p><pre dir="ltr" lang="en" tabindex="0"><code><span class="c1">// play or seek, on the server</span>
+<span class="nx">playback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">positionMs</span><span class="p">,</span><span class="w">                       </span><span class="c1">// where the song is</span>
+<span class="w">  </span><span class="nx">isPlaying</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">anchorMs</span><span class="o">:</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">350</span><span class="p">,</span><span class="w">       </span><span class="c1">// true a moment from now</span>
+<span class="w">  </span><span class="nx">seq</span><span class="o">:</span><span class="w"> </span><span class="nx">playback</span><span class="p">.</span><span class="nx">seq</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="nx">broadcast</span><span class="p">(</span><span class="nx">playback</span><span class="p">);</span><span class="w">                </span><span class="c1">// and again every five seconds</span></code></pre><p>On the phone, seek to the position, wait for the anchor and press play:</p><pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">val</span><span class="w"> </span><span class="nv">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clock</span><span class="p">.</span><span class="na">serverNow</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="na">isPlaying</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">((</span><span class="n">state</span><span class="p">.</span><span class="na">anchorMs</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">now</span><span class="p">).</span><span class="na">coerceAtLeast</span><span class="p">(</span><span class="m">0</span><span class="p">))</span>
+<span class="w">    </span><span class="n">player</span><span class="p">.</span><span class="na">play</span><span class="p">()</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">player</span><span class="p">.</span><span class="na">pause</span><span class="p">()</span>
+<span class="p">}</span></code></pre><p>Repeating the state every few seconds repairs whatever got lost on the way.</p>
+<h2 id="s5" data-decode>Correct rarely</h2>
+<p>Every seek is a small gap in the sound. If you correct each little difference, the music stutters. SomiMusic follows a person’s action closely and leaves slow drift alone until it is large:</p><pre dir="ltr" lang="en" tabindex="0"><code><span class="kd">class</span><span class="w"> </span><span class="nc">Follower</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">player</span><span class="p">:</span><span class="w"> </span><span class="n">Player</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">lastSeq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">1L</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">strikes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">quietUntil</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0L</span>
+
+<span class="w">    </span><span class="c1">// Call this about every 700 ms and whenever a new state arrives.</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">follow</span><span class="p">(</span><span class="n">state</span><span class="p">:</span><span class="w"> </span><span class="n">Playback</span><span class="p">,</span><span class="w"> </span><span class="n">serverNow</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">positionAt</span><span class="p">(</span><span class="n">serverNow</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">drift</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kotlin</span><span class="p">.</span><span class="na">math</span><span class="p">.</span><span class="na">abs</span><span class="p">(</span><span class="n">player</span><span class="p">.</span><span class="na">currentPosition</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">target</span><span class="p">)</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="na">seq</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">lastSeq</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="c1">// somebody pressed something</span>
+<span class="w">            </span><span class="n">lastSeq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">seq</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">drift</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">120</span><span class="p">)</span><span class="w"> </span><span class="n">player</span><span class="p">.</span><span class="na">seekTo</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+<span class="w">            </span><span class="n">strikes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">            </span><span class="k">return</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">drift</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">1</span><span class="n">_200</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">strikes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">serverNow</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">quietUntil</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">++</span><span class="n">strikes</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="w">        </span><span class="n">player</span><span class="p">.</span><span class="na">seekTo</span><span class="p">(</span><span class="n">target</span><span class="p">)</span><span class="w">                   </span><span class="c1">// really behind, twice in a row</span>
+<span class="w">        </span><span class="n">strikes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">        </span><span class="n">quietUntil</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">serverNow</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">6</span><span class="n">_000</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre><p>The limits are a choice. For friends with headphones in different cities, a second of drift hardly matters. For phones in one room it is far too much, so lower the 1,200 there. Changing the playback speed by a percent or two for a while is gentler than seeking.</p>
+<h2 id="s6" data-decode>What this doesn’t fix</h2>
+<p><strong>Bluetooth.</strong> The code lines up the players, not the sound at your ear. Bluetooth headphones can add a tenth of a second or more, and every model differs. SomiMusic does not correct for that.</p><p><strong>One big speaker out of ten phones.</strong> In one room you hear differences of a few hundredths of a second as an echo. This method is made for listening together over a distance.</p><p><strong>Different versions of a song.</strong> If one phone plays the album version and another the video, the same position is a different bar. Share the exact track, not only its name.</p>
+<p>These examples are shortened from SomiMusic, which is free software under the GNU GPL, version 3.</p><p class="source"><a href="https://github.com/MahmoudAlmasi/SomiMusic/tree/main/party-worker">The SomiMusic server, on GitHub</a></p><p>Listen Together and its phone side come from BitChord, the open-source player that SomiMusic is based on. The server linked above is SomiMusic’s own.</p>
+</article>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#s1">Why “play now” fails</a></li><li><a href="#s2">Send a position with a timestamp</a></li><li><a href="#s3">Measure each phone’s offset to the server</a></li><li><a href="#s4">Start a moment in the future</a></li><li><a href="#s5">Correct rarely</a></li><li><a href="#s6">What this doesn’t fix</a></li></ol></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<h2 data-decode>Find me</h2>
+<ul class="places">
+<li><a rel="me" href="https://github.com/MahmoudAlmasi"><b>GitHub</b><span>MahmoudAlmasi</span></a></li>
+<li><a rel="me" href="https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g"><b>YouTube</b><span>Mahmoud Almasi</span></a></li>
+<li><a rel="me" href="https://www.instagram.com/mahmoudalmasi.dev/"><b>Instagram</b><span>mahmoudalmasi.dev</span></a></li>
+<li><a rel="me" href="https://www.linkedin.com/in/mahmoudalmasi/"><b>LinkedIn</b><span>mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://www.xing.com/profile/Mahmoud_Almasi011407"><b>XING</b><span>Mahmoud Almasi</span></a></li>
+<li><a rel="me" href="https://dev.to/mahmoudalmasi"><b>dev.to</b><span>mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://androiddev.social/@mahmoudalmasi"><b>Mastodon</b><span>@mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://www.facebook.com/profile.php?id=61598235504506"><b>Facebook</b><span>Mahmoud Almasi</span></a></li>
+</ul>
+<div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span class="who">Mahmoud Almasi, Frankfurt</span><a class="rss" href="/feed.xml">RSS</a></div>
+<div class="legal"><p>© 2026 Mahmoud Almasi. Idea, concept and design: Mahmoud Almasi.</p><p>You are welcome to link to this site and to quote short passages with my name. If you would like to use more, such as whole texts, images or the design, just ask me first.</p><p>Open-source software, including code quoted from it, and third-party material keep their own licenses.</p></div>
+</div></footer>
+<script src="/assets/gem.js?v=f0d6d6b3" defer></script>
+<script src="/assets/motion.js?v=12322844" defer></script>
+</body>
+</html>
