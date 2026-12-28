@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!-- © 2026 Mahmoud Almasi (محمود الماسی). Idea, concept and design: Mahmoud Almasi. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Security Review Skill for AI-Written Code: What the Tests Showed | Mahmoud Almasi</title>
+<meta name="description" content="I built an open-source security-review skill for coding agents and tested it against a plain prompt. What it does, what the tests showed, and where it failed.">
+<meta name="author" content="Mahmoud Almasi (محمود الماسی)">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#16256A">
+<link rel="canonical" href="https://mahmoudalmasi.github.io/articles/security-review-skill/">
+<link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/articles/security-review-skill/">
+<link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/articles/security-review-skill/">
+<link rel="alternate" hreflang="x-default" href="https://mahmoudalmasi.github.io/articles/security-review-skill/">
+<link rel="me" href="https://github.com/MahmoudAlmasi">
+<link rel="me" href="https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g">
+<link rel="me" href="https://www.instagram.com/mahmoudalmasi.dev/">
+<link rel="me" href="https://androiddev.social/@mahmoudalmasi">
+<link rel="me" href="https://www.facebook.com/profile.php?id=61598235504506">
+<link rel="me" href="https://www.linkedin.com/in/mahmoudalmasi/">
+<link rel="me" href="https://www.xing.com/profile/Mahmoud_Almasi011407">
+<link rel="me" href="https://dev.to/mahmoudalmasi">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mahmoud Almasi">
+<meta property="og:title" content="A Security Review Skill for AI-Written Code: What the Tests Showed | Mahmoud Almasi">
+<meta property="og:description" content="I built an open-source security-review skill for coding agents and tested it against a plain prompt. What it does, what the tests showed, and where it failed.">
+<meta property="og:url" content="https://mahmoudalmasi.github.io/articles/security-review-skill/">
+<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mahmoud Almasi, Android and AI developer in Frankfurt">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){window.__motion||document.documentElement.classList.remove("motion")},4000)}</script>
+<link rel="stylesheet" href="/assets/style.css?v=fab7838b">
+<link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mahmoudalmasi.github.io/articles/security-review-skill/#article",
+   "headline": "A Security Review Skill for AI-Written Code: What the Tests Showed",
+   "description": "I built an open-source security-review skill for coding agents and tested it against a plain prompt. What it does, what the tests showed, and where it failed.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-28T21:30:00+01:00",
+   "dateModified": "2026-12-28T21:30:00+01:00",
+   "image": [
+    "https://mahmoudalmasi.github.io/assets/card.jpg"
+   ],
+   "mainEntityOfPage": "https://mahmoudalmasi.github.io/articles/security-review-skill/",
+   "author": {
+    "@type": "Person",
+    "@id": "https://mahmoudalmasi.github.io/#person",
+    "name": "Mahmoud Almasi",
+    "url": "https://mahmoudalmasi.github.io/"
+   },
+   "publisher": {
+    "@id": "https://mahmoudalmasi.github.io/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mahmoudalmasi.github.io/#person",
+   "name": "Mahmoud Almasi",
+   "alternateName": [
+    "MahmoudAlmasi",
+    "محمود الماسی"
+   ],
+   "url": "https://mahmoudalmasi.github.io/",
+   "image": "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Frankfurt",
+    "addressCountry": "DE"
+   },
+   "description": "Android and AI developer in Frankfurt who builds apps and developer tools mostly as a hobby: DoghiPlayer, SomiMusic and security-review-skill.",
+   "knowsAbout": [
+    "Android",
+    "Kotlin",
+    "Android TV",
+    "GitHub Actions"
+   ],
+   "sameAs": [
+    "https://github.com/MahmoudAlmasi",
+    "https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g",
+    "https://www.instagram.com/mahmoudalmasi.dev/",
+    "https://androiddev.social/@mahmoudalmasi",
+    "https://www.facebook.com/profile.php?id=61598235504506",
+    "https://www.linkedin.com/in/mahmoudalmasi/",
+    "https://www.xing.com/profile/Mahmoud_Almasi011407",
+    "https://dev.to/mahmoudalmasi",
+    "https://www.youtube.com/@mahmoud-almasi"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Mahmoud Almasi",
+     "item": "https://mahmoudalmasi.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "A Security Review Skill for AI-Written Code: What the Tests Showed",
+     "item": "https://mahmoudalmasi.github.io/articles/security-review-skill/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="page">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="hero" data-scene="guide">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="wrap bar"><a class="brand" href="/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/#projects">Projects</a><a href="/#guides">Guides</a><a href="/tools/dynamicsprocessing-equalizer/">Equalizer</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Language"><a href="/articles/security-review-skill/" lang="en" hreflang="en" aria-current="page">English</a><a href="/de/articles/security-review-skill/" lang="de" hreflang="de">Deutsch</a></nav></div>
+<div class="wrap"><div class="narrow ahead">
+<h1 data-split="words">A Security Review Skill for AI-Written Code: What the Tests Showed</h1>
+<p class="by">By <a rel="author" href="/">Mahmoud Almasi</a>. <time datetime="2026-12-28">Published 28 December 2026</time></p>
+<div class="gemspot" aria-hidden="true"></div>
+</div></div>
+</header>
+<main id="content" class="wrap prose with-toc"><article class="narrow"><p class="intro-p">AI coding agents write code faster than anyone reviews it, and asking another AI to review it only moves the problem. I built an open-source skill that makes the reviewer show proof, and tested it. It found every planted flaw, but so did a plain prompt. The difference was noise.</p>
+<h2 id="why-a-security-review-skill" data-decode>Why a security review skill</h2>
+<p>The complaints about AI security tools are consistent: too many false positives, findings nobody can reproduce, and no way to tell a real bug from a confident guess. So I did not want a louder reviewer. I wanted one that has to prove what it reports.</p>
+<p>The skill is called <a href="https://github.com/MahmoudAlmasi/security-review-skill">security-review-skill</a>. It is aimed at what AI-written code tends to get wrong: a new route without an authorization check, server-side request forgery, mass assignment, race conditions, fail-open error handling and packages that do not exist.</p>
+<h2 id="the-design-four-rules" data-decode>The design: four rules</h2>
+<ol><li><p><strong>Deterministic tools first.</strong> A preflight script runs gitleaks, trufflehog, semgrep and dependency audits when they are installed, and never installs anything itself. The agent verifies their output instead of trusting it.</p></li><li><p><strong>Map before hunt.</strong> Before looking for bugs, the agent lists entry points, the auth model and trust boundaries. A route missing from the map cannot be skipped silently.</p></li><li><p><strong>No proof, no report.</strong> A finding in the main list needs the file and line with the quoted code, the path from input to dangerous operation, a short exploit and a minimal fix. Anything else goes to a separate <em>Needs Manual Verification</em> list with a confidence label.</p></li><li><p><strong>Tests, not advice.</strong> For serious findings the agent writes a regression test, runs it on the current code (it must fail) and on a patched copy (it must pass).</p></li></ol>
+<p>There are two modes: Diff, for the changes about to be committed, and Full Audit. Checklists for Node, Python, web APIs and LLM agents load only when they match the project, so the core instructions stay short.</p>
+<h2 id="how-i-tested-it" data-decode>How I tested it</h2>
+<p>Each test case is a small project in two versions: a clean one and one with a single planted flaw. A hidden answer key says where the flaw is, and a regression test passes on the clean version and fails on the planted one. A reviewer then runs in a fresh session that sees only the skill and the code.</p>
+<p>The nine cases cover an IDOR hidden in one of five near-identical routes, SSRF, mass assignment, a race condition, fail-open auth, a malicious install script, a live-looking key that exists only in old git history, and prompt injection into an email tool. Two clean pull requests test Diff mode. For comparison I ran the same code with no skill and the plain request “do a security review”.</p>
+<h2 id="what-the-tests-showed" data-decode>What the tests showed</h2>
+<p>The skill found every planted flaw, all nine. So did the run without the skill. On these cases I measured no advantage in finding bugs. The difference was noise: the plain prompt added extra Medium and High items, among them a chain it called High although the tool involved was in fact guarded, while the skill moved claims it could not prove into the manual-verification list.</p>
+<p>The more useful results were defects the tests exposed:</p>
+<table class="measured few"><thead><tr><th>What happened</th><th>Fix</th></tr></thead><tbody><tr><td>A reviewer cited the wrong line numbers</td><td>Line numbers must come from tool output and be re-checked</td></tr><tr><td>An unverifiable dependency sat in the main list</td><td>Facts the reviewer cannot verify go to manual verification</td></tr><tr><td>A provable prompt-injection flaw was demoted to “unproven” because it depends on model behavior</td><td>Assume the model is compromised and prove the missing check in the tool with a stub model that obeys the injection</td></tr><tr><td>My own “clean” case had a real bypass: the recipient check read <code>String(args.to)</code>, but the mail went to the raw <code>args.to</code></td><td>Fixed the case. The reviewer found it, I did not</td></tr></tbody></table>
+<p>The last row is the point of the exercise. A benchmark written by the person who wrote the skill is weakest where the author is blind, and an independent reviewer found my bug in a case I had labelled clean.</p>
+<h2 id="from-report-to-ci" data-decode>From a report to something a team can run</h2>
+<p>A review nobody can triage gets ignored. So the agent also writes a <code>findings.json</code> file, and a plain Python script, <code>sr.py</code> (standard library only), handles everything after that with no model involved:</p>
+<ul><li><p><strong>Evidence check:</strong> a finding is rejected unless the quoted code is really on the cited line.</p></li><li><p><strong>Accepted risks:</strong> a reason and an expiry date; after expiry the finding counts as open again.</p></li><li><p><strong>Baseline:</strong> only findings new since the last audit are reported. Fingerprints survive line shifts.</p></li><li><p><strong>SARIF and PR comments:</strong> output for GitHub code scanning, and inline comments only on lines that are in the diff.</p></li><li><p><strong>Gate:</strong> a non-zero exit code for open findings above a severity you choose.</p></li></ul>
+<p>A GitHub Actions template ties these together. Two fresh-session runs, a Diff review of a pull request and a Full Audit, passed through the script and produced an inline comment on the right line. The workflow itself has not yet run on GitHub, and the repository says so.</p>
+<h2 id="limits" data-decode>Limits</h2>
+<p>Every result above is one run per case. The same model family wrote the cases and reviewed them, and the cases are tiny. They show that the process works and that the skill is quieter than a plain prompt. They do not show that it finds subtle bugs in a large codebase, and a clean result is never proof of safety.</p>
+<p>The next steps are to run each case several times to measure variance, and to have cases written by a different model or a person.</p>
+<h2 id="try-it" data-decode>Try it</h2>
+<p>Copy <code>skills/security-review/</code> from the <a href="https://github.com/MahmoudAlmasi/security-review-skill">repository</a> into your agent’s skills folder, for example <code>.claude/skills/</code> in a project, and ask for “a security review of this repo” or “review my changes”. The code, the cases, the scores and every blind report are there under the MIT license.</p>
+<hr>
+<p><em>Mahmoud Almasi is an Android and AI developer in Frankfurt, Germany. He builds apps and developer tools, mostly as a hobby.</em> <em><a href="/">mahmoudalmasi.github.io</a></em></p>
+<p><em>Disclosure: The skill, the test cases and the test runs were built by Claude (Anthropic) working to my instructions, and Claude also wrote most of this text. The reviewers in the tests were Claude sessions too, which is one of the limits above. I decided what to build and what to publish, and responsibility for publishing is mine.</em></p>
+<h2 id="sources" data-decode>Sources</h2>
+<p>All accessed December 28, 2026.</p>
+<ol style="overflow-wrap:anywhere"><li><p>security-review-skill, source code and cases: <a href="https://github.com/MahmoudAlmasi/security-review-skill">https://github.com/MahmoudAlmasi/security-review-skill</a></p></li><li><p>All runs, scores and limits: <a href="https://github.com/MahmoudAlmasi/security-review-skill/blob/main/evals/SCORES.md">https://github.com/MahmoudAlmasi/security-review-skill/blob/main/evals/SCORES.md</a></p></li></ol>
+</article>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#why-a-security-review-skill">Why a security review skill</a></li><li><a href="#the-design-four-rules">The design: four rules</a></li><li><a href="#how-i-tested-it">How I tested it</a></li><li><a href="#what-the-tests-showed">What the tests showed</a></li><li><a href="#from-report-to-ci">From a report to something a team can run</a></li><li><a href="#limits">Limits</a></li><li><a href="#try-it">Try it</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<h2 data-decode>Find me</h2>
+<ul class="places">
+<li><a rel="me" href="https://github.com/MahmoudAlmasi"><b>GitHub</b><span>MahmoudAlmasi</span></a></li>
+<li><a rel="me" href="https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g"><b>YouTube</b><span>Mahmoud Almasi</span></a></li>
+<li><a rel="me" href="https://www.instagram.com/mahmoudalmasi.dev/"><b>Instagram</b><span>mahmoudalmasi.dev</span></a></li>
+<li><a rel="me" href="https://www.linkedin.com/in/mahmoudalmasi/"><b>LinkedIn</b><span>mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://www.xing.com/profile/Mahmoud_Almasi011407"><b>XING</b><span>Mahmoud Almasi</span></a></li>
+<li><a rel="me" href="https://dev.to/mahmoudalmasi"><b>dev.to</b><span>mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://androiddev.social/@mahmoudalmasi"><b>Mastodon</b><span>@mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://www.facebook.com/profile.php?id=61598235504506"><b>Facebook</b><span>Mahmoud Almasi</span></a></li>
+</ul>
+<div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span class="who">Mahmoud Almasi, Frankfurt</span><a class="rss" href="/feed.xml">RSS</a></div>
+<div class="legal"><p>© 2026 Mahmoud Almasi. Idea, concept and design: Mahmoud Almasi.</p><p>You are welcome to link to this site and to quote short passages with my name. If you would like to use more, such as whole texts, images or the design, just ask me first.</p><p>Open-source software, including code quoted from it, and third-party material keep their own licenses.</p></div>
+</div></footer>
+<script src="/assets/gem.js?v=f0d6d6b3" defer></script>
+<script src="/assets/motion.js?v=12322844" defer></script>
+</body>
+</html>

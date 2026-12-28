@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!-- © 2026 Mahmoud Almasi (محمود الماسی). Idea, concept and design: Mahmoud Almasi. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Security-Review-Skill für KI-geschriebenen Code: was die Tests zeigten | Mahmoud Almasi</title>
+<meta name="description" content="Ich habe einen quelloffenen Security-Review-Skill für Coding-Agenten gebaut und gegen einen schlichten Prompt getestet. Was er tut, was die Tests zeigten und wo er scheiterte.">
+<meta name="author" content="Mahmoud Almasi (محمود الماسی)">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#16256A">
+<link rel="canonical" href="https://mahmoudalmasi.github.io/de/articles/security-review-skill/">
+<link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/articles/security-review-skill/">
+<link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/articles/security-review-skill/">
+<link rel="alternate" hreflang="x-default" href="https://mahmoudalmasi.github.io/articles/security-review-skill/">
+<link rel="me" href="https://github.com/MahmoudAlmasi">
+<link rel="me" href="https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g">
+<link rel="me" href="https://www.instagram.com/mahmoudalmasi.dev/">
+<link rel="me" href="https://androiddev.social/@mahmoudalmasi">
+<link rel="me" href="https://www.facebook.com/profile.php?id=61598235504506">
+<link rel="me" href="https://www.linkedin.com/in/mahmoudalmasi/">
+<link rel="me" href="https://www.xing.com/profile/Mahmoud_Almasi011407">
+<link rel="me" href="https://dev.to/mahmoudalmasi">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mahmoud Almasi">
+<meta property="og:title" content="Ein Security-Review-Skill für KI-geschriebenen Code: was die Tests zeigten | Mahmoud Almasi">
+<meta property="og:description" content="Ich habe einen quelloffenen Security-Review-Skill für Coding-Agenten gebaut und gegen einen schlichten Prompt getestet. Was er tut, was die Tests zeigten und wo er scheiterte.">
+<meta property="og:url" content="https://mahmoudalmasi.github.io/de/articles/security-review-skill/">
+<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mahmoud Almasi, Android- und KI-Entwickler in Frankfurt">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){window.__motion||document.documentElement.classList.remove("motion")},4000)}</script>
+<link rel="stylesheet" href="/assets/style.css?v=fab7838b">
+<link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mahmoudalmasi.github.io/de/articles/security-review-skill/#article",
+   "headline": "Ein Security-Review-Skill für KI-geschriebenen Code: was die Tests zeigten",
+   "description": "Ich habe einen quelloffenen Security-Review-Skill für Coding-Agenten gebaut und gegen einen schlichten Prompt getestet. Was er tut, was die Tests zeigten und wo er scheiterte.",
+   "inLanguage": "de",
+   "datePublished": "2026-12-28T21:30:00+01:00",
+   "dateModified": "2026-12-28T21:30:00+01:00",
+   "image": [
+    "https://mahmoudalmasi.github.io/assets/card.jpg"
+   ],
+   "mainEntityOfPage": "https://mahmoudalmasi.github.io/de/articles/security-review-skill/",
+   "author": {
+    "@type": "Person",
+    "@id": "https://mahmoudalmasi.github.io/#person",
+    "name": "Mahmoud Almasi",
+    "url": "https://mahmoudalmasi.github.io/"
+   },
+   "publisher": {
+    "@id": "https://mahmoudalmasi.github.io/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mahmoudalmasi.github.io/#person",
+   "name": "Mahmoud Almasi",
+   "alternateName": [
+    "MahmoudAlmasi",
+    "محمود الماسی"
+   ],
+   "url": "https://mahmoudalmasi.github.io/",
+   "image": "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Frankfurt",
+    "addressCountry": "DE"
+   },
+   "description": "Android and AI developer in Frankfurt who builds apps and developer tools mostly as a hobby: DoghiPlayer, SomiMusic and security-review-skill.",
+   "knowsAbout": [
+    "Android",
+    "Kotlin",
+    "Android TV",
+    "GitHub Actions"
+   ],
+   "sameAs": [
+    "https://github.com/MahmoudAlmasi",
+    "https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g",
+    "https://www.instagram.com/mahmoudalmasi.dev/",
+    "https://androiddev.social/@mahmoudalmasi",
+    "https://www.facebook.com/profile.php?id=61598235504506",
+    "https://www.linkedin.com/in/mahmoudalmasi/",
+    "https://www.xing.com/profile/Mahmoud_Almasi011407",
+    "https://dev.to/mahmoudalmasi",
+    "https://www.youtube.com/@mahmoud-almasi"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Mahmoud Almasi",
+     "item": "https://mahmoudalmasi.github.io/de/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Ein Security-Review-Skill für KI-geschriebenen Code: was die Tests zeigten",
+     "item": "https://mahmoudalmasi.github.io/de/articles/security-review-skill/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="page">
+<a class="skip" href="#content">Zum Inhalt springen</a>
+
+<header class="hero" data-scene="guide">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="wrap bar"><a class="brand" href="/de/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/de/#projects">Projekte</a><a href="/de/#guides">Anleitungen</a><a href="/de/tools/dynamicsprocessing-equalizer/">Equalizer</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Sprache"><a href="/articles/security-review-skill/" lang="en" hreflang="en">English</a><a href="/de/articles/security-review-skill/" lang="de" hreflang="de" aria-current="page">Deutsch</a></nav></div>
+<div class="wrap"><div class="narrow ahead">
+<h1 data-split="words">Ein Security-Review-Skill für KI-geschriebenen Code: was die Tests zeigten</h1>
+<p class="by">Von <a rel="author" href="/de/">Mahmoud Almasi</a>. <time datetime="2026-12-28">Veröffentlicht am 28. Dezember 2026</time></p>
+<div class="gemspot" aria-hidden="true"></div>
+</div></div>
+</header>
+<main id="content" class="wrap prose with-toc"><article class="narrow"><p class="intro-p">KI-Coding-Agenten schreiben Code schneller, als jemand ihn prüft, und eine zweite KI prüfen zu lassen verschiebt das Problem nur. Ich habe einen quelloffenen Skill gebaut, der den Prüfer zu Belegen zwingt, und ihn getestet. Er fand jeden eingebauten Fehler, ein schlichter Prompt aber auch. Der Unterschied war das Rauschen.</p>
+<h2 id="warum-ein-security-review-skill" data-decode>Warum ein Security-Review-Skill</h2>
+<p>Die Klagen über KI-Sicherheitswerkzeuge ähneln sich: zu viele Fehlalarme, Funde, die niemand nachstellen kann, und keine Möglichkeit, einen echten Fehler von einer selbstsicheren Vermutung zu unterscheiden. Ich wollte deshalb keinen lauteren Prüfer, sondern einen, der belegen muss, was er meldet.</p>
+<p>Der Skill heißt <a href="https://github.com/MahmoudAlmasi/security-review-skill">security-review-skill</a>. Er zielt auf das, was KI-geschriebener Code typischerweise falsch macht: eine neue Route ohne Berechtigungsprüfung, Server-Side Request Forgery, Mass Assignment, Race Conditions, Fehlerbehandlung, die im Zweifel öffnet, und Pakete, die es nicht gibt.</p>
+<h2 id="das-design-vier-regeln" data-decode>Das Design: vier Regeln</h2>
+<ol><li><p><strong>Zuerst deterministische Werkzeuge.</strong> Ein Preflight-Skript startet gitleaks, trufflehog, semgrep und Abhängigkeitsprüfungen, wenn sie installiert sind, und installiert selbst nie etwas. Der Agent prüft deren Ausgabe nach, statt ihr zu vertrauen.</p></li><li><p><strong>Erst kartieren, dann suchen.</strong> Bevor der Agent nach Fehlern sucht, listet er Einstiegspunkte, das Berechtigungsmodell und Vertrauensgrenzen auf. Eine Route, die in der Karte fehlt, kann nicht stillschweigend übersehen werden.</p></li><li><p><strong>Kein Beleg, kein Bericht.</strong> Ein Fund in der Hauptliste braucht Datei und Zeile mit zitiertem Code, den Weg von der Eingabe zur gefährlichen Operation, einen kurzen Exploit und eine minimale Korrektur. Alles andere kommt in eine eigene Liste <em>Needs Manual Verification</em> mit Vertrauensangabe.</p></li><li><p><strong>Tests statt Ratschläge.</strong> Für ernste Funde schreibt der Agent einen Regressionstest, führt ihn auf dem aktuellen Code aus (er muss fehlschlagen) und auf einer korrigierten Kopie (er muss bestehen).</p></li></ol>
+<p>Es gibt zwei Modi: Diff für die Änderungen, die gleich committet werden, und Full Audit. Checklisten für Node, Python, Web-APIs und LLM-Agenten werden nur geladen, wenn sie zum Projekt passen, damit die Kernanweisungen kurz bleiben.</p>
+<h2 id="wie-ich-getestet-habe" data-decode>Wie ich getestet habe</h2>
+<p>Jeder Testfall ist ein kleines Projekt in zwei Fassungen: einer sauberen und einer mit genau einem eingebauten Fehler. Ein verdeckter Lösungsschlüssel sagt, wo der Fehler liegt, und ein Regressionstest besteht auf der sauberen Fassung und scheitert auf der präparierten. Dann läuft ein Prüfer in einer frischen Sitzung, die nur den Skill und den Code sieht.</p>
+<p>Die neun Fälle decken ab: eine IDOR, versteckt in einer von fünf fast gleichen Routen, SSRF, Mass Assignment, eine Race Condition, Authentifizierung, die im Fehlerfall öffnet, ein bösartiges Installationsskript, einen echt aussehenden Schlüssel, der nur in der alten Git-Historie steht, und Prompt Injection in ein E-Mail-Werkzeug. Zwei saubere Pull Requests testen den Diff-Modus. Zum Vergleich ließ ich denselben Code ohne Skill mit der schlichten Bitte „mach ein Security-Review“ prüfen.</p>
+<h2 id="was-die-tests-zeigten" data-decode>Was die Tests zeigten</h2>
+<p>Der Skill fand jeden eingebauten Fehler, alle neun. Der Lauf ohne Skill auch. Bei diesen Fällen habe ich keinen Vorteil beim Finden von Fehlern gemessen. Der Unterschied war das Rauschen: Der schlichte Prompt lieferte zusätzliche Funde der Stufe Medium und High, darunter eine Kette, die er als High einstufte, obwohl das beteiligte Werkzeug tatsächlich abgesichert war. Der Skill dagegen schob Behauptungen, die er nicht belegen konnte, in die Liste zur manuellen Prüfung.</p>
+<p>Nützlicher waren die Mängel, die die Tests aufdeckten:</p>
+<table class="measured few"><thead><tr><th>Was passierte</th><th>Korrektur</th></tr></thead><tbody><tr><td>Ein Prüfer nannte falsche Zeilennummern</td><td>Zeilennummern müssen aus der Werkzeugausgabe stammen und werden erneut geprüft</td></tr><tr><td>Eine nicht überprüfbare Abhängigkeit stand in der Hauptliste</td><td>Was der Prüfer nicht verifizieren kann, kommt in die manuelle Prüfung</td></tr><tr><td>Ein belegbarer Prompt-Injection-Fehler wurde zu „unbewiesen“ herabgestuft, weil er vom Modellverhalten abhängt</td><td>Das Modell als kompromittiert annehmen und die fehlende Prüfung im Werkzeug mit einem Modell-Stub belegen, der der Injektion folgt</td></tr><tr><td>Mein eigener „sauberer“ Fall hatte eine echte Umgehung: Die Empfängerprüfung las <code>String(args.to)</code>, die Mail ging aber an das rohe <code>args.to</code></td><td>Fall korrigiert. Der Prüfer fand es, ich nicht</td></tr></tbody></table>
+<p>Die letzte Zeile ist der Sinn der Übung. Ein Test, den der Autor des Skills selbst schreibt, ist dort am schwächsten, wo der Autor blind ist. Ein unabhängiger Prüfer fand meinen Fehler in einem Fall, den ich für sauber gehalten hatte.</p>
+<h2 id="vom-bericht-zur-ci" data-decode>Vom Bericht zu etwas, das ein Team betreiben kann</h2>
+<p>Ein Review, das niemand sichten kann, wird ignoriert. Deshalb schreibt der Agent zusätzlich eine Datei <code>findings.json</code>, und ein einfaches Python-Skript, <code>sr.py</code> (nur Standardbibliothek), erledigt alles Weitere ganz ohne Modell:</p>
+<ul><li><p><strong>Belegprüfung:</strong> Ein Fund wird abgelehnt, wenn der zitierte Code nicht wirklich in der genannten Zeile steht.</p></li><li><p><strong>Akzeptierte Risiken:</strong> mit Begründung und Ablaufdatum; danach gilt der Fund wieder als offen.</p></li><li><p><strong>Baseline:</strong> Gemeldet wird nur, was seit dem letzten Audit neu ist. Fingerabdrücke überstehen verschobene Zeilen.</p></li><li><p><strong>SARIF und PR-Kommentare:</strong> Ausgabe für GitHub Code Scanning und Inline-Kommentare nur an Zeilen, die im Diff liegen.</p></li><li><p><strong>Gate:</strong> ein Exit-Code ungleich null bei offenen Funden über einer Schwere, die Sie festlegen.</p></li></ul>
+<p>Eine GitHub-Actions-Vorlage verbindet das alles. Zwei Läufe in frischen Sitzungen, ein Diff-Review eines Pull Requests und ein Full Audit, liefen durch das Skript und erzeugten einen Inline-Kommentar an der richtigen Zeile. Der Workflow selbst ist noch nicht auf GitHub gelaufen, und das Repository sagt das auch.</p>
+<h2 id="grenzen" data-decode>Grenzen</h2>
+<p>Jedes Ergebnis oben stammt aus einem Lauf pro Fall. Dieselbe Modellfamilie hat die Fälle geschrieben und geprüft, und die Fälle sind winzig. Sie zeigen, dass der Ablauf funktioniert und der Skill leiser ist als ein schlichter Prompt. Sie zeigen nicht, dass er subtile Fehler in einer großen Codebasis findet, und ein sauberes Ergebnis ist nie ein Beweis für Sicherheit.</p>
+<p>Als Nächstes sollen jeder Fall mehrfach laufen, um die Streuung zu messen, und die Fälle von einem anderen Modell oder einem Menschen geschrieben werden.</p>
+<h2 id="ausprobieren" data-decode>Ausprobieren</h2>
+<p>Kopieren Sie <code>skills/security-review/</code> aus dem <a href="https://github.com/MahmoudAlmasi/security-review-skill">Repository</a> in den Skills-Ordner Ihres Agenten, zum Beispiel <code>.claude/skills/</code> in einem Projekt, und bitten Sie um „ein Security-Review dieses Repos“ oder „prüfe meine Änderungen“. Code, Fälle, Ergebnisse und jeder Blind-Bericht liegen dort unter der MIT-Lizenz.</p>
+<hr>
+<p><em>Mahmoud Almasi ist Android- und KI-Entwickler in Frankfurt am Main. Er baut Apps und Entwicklerwerkzeuge, meist als Hobby.</em> <em><a href="/de/">mahmoudalmasi.github.io</a></em></p>
+<p><em>Transparenz: Den Skill, die Testfälle und die Testläufe hat Claude (Anthropic) nach meinen Vorgaben gebaut, und Claude hat auch den Großteil dieses Textes geschrieben. Die Prüfer in den Tests waren ebenfalls Claude-Sitzungen, was eine der oben genannten Grenzen ist. Ich habe entschieden, was gebaut und was veröffentlicht wird, und die Verantwortung für die Veröffentlichung liegt bei mir.</em></p>
+<h2 id="quellen" data-decode>Quellen</h2>
+<p>Alle abgerufen am 28. Dezember 2026.</p>
+<ol style="overflow-wrap:anywhere"><li><p>security-review-skill, Quellcode und Testfälle: <a href="https://github.com/MahmoudAlmasi/security-review-skill">https://github.com/MahmoudAlmasi/security-review-skill</a></p></li><li><p>Alle Läufe, Ergebnisse und Grenzen: <a href="https://github.com/MahmoudAlmasi/security-review-skill/blob/main/evals/SCORES.md">https://github.com/MahmoudAlmasi/security-review-skill/blob/main/evals/SCORES.md</a></p></li></ol>
+</article>
+<nav class="toc" aria-label="Auf dieser Seite"><h2>Auf dieser Seite</h2><ol><li><a href="#warum-ein-security-review-skill">Warum ein Security-Review-Skill</a></li><li><a href="#das-design-vier-regeln">Das Design: vier Regeln</a></li><li><a href="#wie-ich-getestet-habe">Wie ich getestet habe</a></li><li><a href="#was-die-tests-zeigten">Was die Tests zeigten</a></li><li><a href="#vom-bericht-zur-ci">Vom Bericht zu etwas, das ein Team betreiben kann</a></li><li><a href="#grenzen">Grenzen</a></li><li><a href="#ausprobieren">Ausprobieren</a></li><li><a href="#quellen">Quellen</a></li></ol></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<h2 data-decode>Hier findest du mich</h2>
+<ul class="places">
+<li><a rel="me" href="https://github.com/MahmoudAlmasi"><b>GitHub</b><span>MahmoudAlmasi</span></a></li>
+<li><a rel="me" href="https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g"><b>YouTube</b><span>Mahmoud Almasi</span></a></li>
+<li><a rel="me" href="https://www.instagram.com/mahmoudalmasi.dev/"><b>Instagram</b><span>mahmoudalmasi.dev</span></a></li>
+<li><a rel="me" href="https://www.linkedin.com/in/mahmoudalmasi/"><b>LinkedIn</b><span>mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://www.xing.com/profile/Mahmoud_Almasi011407"><b>XING</b><span>Mahmoud Almasi</span></a></li>
+<li><a rel="me" href="https://dev.to/mahmoudalmasi"><b>dev.to</b><span>mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://androiddev.social/@mahmoudalmasi"><b>Mastodon</b><span>@mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://www.facebook.com/profile.php?id=61598235504506"><b>Facebook</b><span>Mahmoud Almasi</span></a></li>
+</ul>
+<div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span class="who">Mahmoud Almasi, Frankfurt</span><a class="rss" href="/feed.xml">RSS</a></div>
+<div class="legal"><p>© 2026 Mahmoud Almasi. Idee, Konzept und Design: Mahmoud Almasi.</p><p>Du darfst diese Website gern verlinken und kurze Stellen mit meinem Namen zitieren. Möchtest du mehr verwenden, etwa ganze Texte, Bilder oder das Design, frag mich einfach vorher.</p><p>Open-Source-Software, auch daraus zitierter Code, und Material Dritter behalten ihre eigenen Lizenzen.</p></div>
+</div></footer>
+<script src="/assets/gem.js?v=f0d6d6b3" defer></script>
+<script src="/assets/motion.js?v=12322844" defer></script>
+</body>
+</html>
