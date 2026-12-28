@@ -115,3 +115,8 @@ button.btn,label.btn{border:0;font:inherit;font-weight:750;cursor:pointer;text-a
   .motion:not(.nogl) .toolhead .ahead{padding-bottom:1.75rem}
   .motion:not(.nogl) .toolhead .gemspot{position:absolute;right:.4rem;top:.35rem;width:5rem;height:3.6rem}
 }
+@media screen and (prefers-color-scheme:dark){
+  .page main .codehead .btn.quiet{background:#2A3468;color:#fff}
+  .page main .codehead .btn.quiet:hover{background:#37437F}
+  .page main .codehead .btn:focus-visible{background:#fff;color:var(--ink)}
+}
