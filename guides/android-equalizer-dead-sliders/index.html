@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!-- © 2026 Mahmoud Almasi (محمود الماسی). Idea, concept and design: Mahmoud Almasi. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 of 31 Android equalizer sliders do nothing | Mahmoud Almasi</title>
+<meta name="description" content="Measured on Android’s DynamicsProcessing: which sliders of a 5, 10, 15 and 31-band equalizer change nothing at each frame length, with data and a Kotlin check.">
+<meta name="author" content="Mahmoud Almasi (محمود الماسی)">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#16256A">
+<link rel="canonical" href="https://mahmoudalmasi.github.io/guides/android-equalizer-dead-sliders/">
+<link rel="alternate" hreflang="en" href="https://mahmoudalmasi.github.io/guides/android-equalizer-dead-sliders/">
+<link rel="alternate" hreflang="de" href="https://mahmoudalmasi.github.io/de/guides/android-equalizer-dead-sliders/">
+<link rel="alternate" hreflang="x-default" href="https://mahmoudalmasi.github.io/guides/android-equalizer-dead-sliders/">
+<link rel="me" href="https://github.com/MahmoudAlmasi">
+<link rel="me" href="https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g">
+<link rel="me" href="https://www.instagram.com/mahmoudalmasi.dev/">
+<link rel="me" href="https://androiddev.social/@mahmoudalmasi">
+<link rel="me" href="https://www.facebook.com/profile.php?id=61598235504506">
+<link rel="me" href="https://www.linkedin.com/in/mahmoudalmasi/">
+<link rel="me" href="https://www.xing.com/profile/Mahmoud_Almasi011407">
+<link rel="me" href="https://dev.to/mahmoudalmasi">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mahmoud Almasi">
+<meta property="og:title" content="8 of 31 Android equalizer sliders do nothing | Mahmoud Almasi">
+<meta property="og:description" content="Measured on Android’s DynamicsProcessing: which sliders of a 5, 10, 15 and 31-band equalizer change nothing at each frame length, with data and a Kotlin check.">
+<meta property="og:url" content="https://mahmoudalmasi.github.io/guides/android-equalizer-dead-sliders/">
+<meta property="og:image" content="https://mahmoudalmasi.github.io/assets/card-dead-sliders.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="8 of 31 sliders in an Android equalizer do nothing">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){window.__motion||document.documentElement.classList.remove("motion")},4000)}</script>
+<link rel="stylesheet" href="/assets/style.css?v=fab7838b">
+<link rel="alternate" type="application/rss+xml" title="Mahmoud Almasi" href="/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mahmoudalmasi.github.io/guides/android-equalizer-dead-sliders/#article",
+   "headline": "8 of 31 sliders in an Android equalizer do nothing",
+   "description": "Measured on Android’s DynamicsProcessing: which sliders of a 5, 10, 15 and 31-band equalizer change nothing at each frame length, with data and a Kotlin check.",
+   "inLanguage": "en",
+   "datePublished": "2027-01-01T08:00:00+01:00",
+   "dateModified": "2027-01-01T08:00:00+01:00",
+   "image": [
+    "https://mahmoudalmasi.github.io/assets/card-dead-sliders.jpg"
+   ],
+   "mainEntityOfPage": "https://mahmoudalmasi.github.io/guides/android-equalizer-dead-sliders/",
+   "author": {
+    "@type": "Person",
+    "@id": "https://mahmoudalmasi.github.io/#person",
+    "name": "Mahmoud Almasi",
+    "url": "https://mahmoudalmasi.github.io/"
+   },
+   "publisher": {
+    "@id": "https://mahmoudalmasi.github.io/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mahmoudalmasi.github.io/#person",
+   "name": "Mahmoud Almasi",
+   "alternateName": [
+    "MahmoudAlmasi",
+    "محمود الماسی"
+   ],
+   "url": "https://mahmoudalmasi.github.io/",
+   "image": "https://mahmoudalmasi.github.io/assets/mahmoud-almasi.jpg",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Frankfurt",
+    "addressCountry": "DE"
+   },
+   "description": "Android and AI developer in Frankfurt who builds apps and developer tools mostly as a hobby: DoghiPlayer, SomiMusic and security-review-skill.",
+   "knowsAbout": [
+    "Android",
+    "Kotlin",
+    "Android TV",
+    "GitHub Actions"
+   ],
+   "sameAs": [
+    "https://github.com/MahmoudAlmasi",
+    "https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g",
+    "https://www.instagram.com/mahmoudalmasi.dev/",
+    "https://androiddev.social/@mahmoudalmasi",
+    "https://www.facebook.com/profile.php?id=61598235504506",
+    "https://www.linkedin.com/in/mahmoudalmasi/",
+    "https://www.xing.com/profile/Mahmoud_Almasi011407",
+    "https://dev.to/mahmoudalmasi",
+    "https://www.youtube.com/@mahmoud-almasi"
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://mahmoudalmasi.github.io/guides/android-equalizer-dead-sliders/#data",
+   "name": "Dead sliders in Android DynamicsProcessing equalizers",
+   "description": "Measured on Android’s DynamicsProcessing: which sliders of a 5, 10, 15 and 31-band equalizer change nothing at each frame length, with data and a Kotlin check.",
+   "url": "https://mahmoudalmasi.github.io/guides/android-equalizer-dead-sliders/",
+   "datePublished": "2027-01-01",
+   "inLanguage": "en",
+   "creator": {
+    "@id": "https://mahmoudalmasi.github.io/#person"
+   },
+   "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "text/csv",
+    "contentUrl": "https://mahmoudalmasi.github.io/guides/android-equalizer-dead-sliders/dead-sliders.csv"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Mahmoud Almasi",
+     "item": "https://mahmoudalmasi.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "8 of 31 sliders in an Android equalizer do nothing",
+     "item": "https://mahmoudalmasi.github.io/guides/android-equalizer-dead-sliders/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="page">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="hero" data-scene="guide">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="wrap bar"><a class="brand" href="/"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span>Mahmoud Almasi</span></a><nav class="sections" aria-label="Mahmoud Almasi"><a href="/#projects">Projects</a><a href="/#guides">Guides</a><a href="/tools/dynamicsprocessing-equalizer/">Equalizer</a><a rel="me" href="https://github.com/MahmoudAlmasi">GitHub</a></nav><nav class="langs" aria-label="Language"><a href="/guides/android-equalizer-dead-sliders/" lang="en" hreflang="en" aria-current="page">English</a><a href="/de/guides/android-equalizer-dead-sliders/" lang="de" hreflang="de">Deutsch</a></nav></div>
+<div class="wrap"><div class="narrow ahead">
+<h1 data-split="words">8 of 31 sliders in an Android equalizer do nothing</h1>
+<p class="by">By <a rel="author" href="/">Mahmoud Almasi</a>. <time datetime="2027-01-01">Published 1 January 2027</time></p>
+<div class="gemspot" aria-hidden="true"></div>
+</div></div>
+</header>
+<main id="content" class="wrap prose with-toc"><article class="narrow">
+<p class="intro-p">Build a 31-band equalizer with Android’s DynamicsProcessing, leave the frame length at its default, and 8 of the 31 sliders change nothing. The output is bit for bit the same whether they are at 0 or at +6 dB. With 15 bands it is 2 sliders. With 10 bands it is 1 at 44.1 kHz and none at 48 kHz.</p>
+<h2 id="count" data-decode>How many sliders are dead</h2>
+<p>I raised one slider at a time by 6 dB and compared the output with the flat setting. These are the sliders that made no difference at all:</p>
+<div class="pair"><table class="measured plain"><caption>Output at 48 kHz</caption><thead><tr><th scope="col">Bands</th><th scope="col">10 ms, default</th><th scope="col">20 ms</th><th scope="col">40 ms</th><th scope="col">80 ms</th></tr></thead><tbody><tr><th scope="row">5</th><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">10</th><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">15</th><td class="low">2</td><td class="low">1</td><td>0</td><td>0</td></tr><tr><th scope="row">31</th><td class="low">8</td><td class="low">5</td><td class="low">3</td><td class="low">1</td></tr></tbody></table><table class="measured plain"><caption>Output at 44.1 kHz</caption><thead><tr><th scope="col">Bands</th><th scope="col">10 ms, default</th><th scope="col">20 ms</th><th scope="col">40 ms</th><th scope="col">80 ms</th></tr></thead><tbody><tr><th scope="row">5</th><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">10</th><td class="low">1</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">15</th><td class="low">2</td><td class="low">1</td><td>0</td><td>0</td></tr><tr><th scope="row">31</th><td class="low">8</td><td class="low">6</td><td class="low">3</td><td class="low">1</td></tr></tbody></table></div>
+<p class="under">Number of sliders that change nothing. At 96 kHz the counts are the same as at 48 kHz.</p>
+<p>A slider that works can still be wrong. With 31 bands at 48 kHz and the default, 10 more sliders miss their value by over 1 dB. That makes 18 of 31.</p>
+<h2 id="which" data-decode>Which sliders are dead</h2>
+<p>They all sit in the bass and lower mids, where the bands are narrow. Each bar shows what a slider at +6 dB does at its own frequency. A cross means nothing at all.</p>
+<svg viewBox="0 0 400 210" width="100%" role="img" aria-label="The lowest 18 sliders of a 31-band equalizer at 48 kHz and 10 ms: 25, 31.5, 40, 63, 80, 100, 160 and 200 Hz do nothing." style="display:block;max-width:44rem;margin:1.75rem 0 0;overflow:visible"><line x1="0" x2="400" y1="22" y2="22" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/><text x="400" y="15" text-anchor="end" font-size="10.5" fill="currentColor">Target: 6 dB</text><rect x="9.0" y="52.2" width="15.6" height="119.8" rx="1.5" fill="#5B74E6"/><text transform="translate(20.4 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor">20</text><path class="dx" d="M34.3 160 l8 8 m0 -8 l-8 8" stroke="#D9532F" stroke-width="2.4" stroke-linecap="round" fill="none"/><text transform="translate(41.9 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor" font-weight="700">25</text><path class="dx" d="M55.9 160 l8 8 m0 -8 l-8 8" stroke="#D9532F" stroke-width="2.4" stroke-linecap="round" fill="none"/><text transform="translate(63.5 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor" font-weight="700">31.5</text><path class="dx" d="M77.4 160 l8 8 m0 -8 l-8 8" stroke="#D9532F" stroke-width="2.4" stroke-linecap="round" fill="none"/><text transform="translate(85.0 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor" font-weight="700">40</text><rect x="95.2" y="80.0" width="15.6" height="92.0" rx="1.5" fill="#5B74E6"/><text transform="translate(106.6 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor">50</text><path class="dx" d="M120.6 160 l8 8 m0 -8 l-8 8" stroke="#D9532F" stroke-width="2.4" stroke-linecap="round" fill="none"/><text transform="translate(128.2 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor" font-weight="700">63</text><path class="dx" d="M142.1 160 l8 8 m0 -8 l-8 8" stroke="#D9532F" stroke-width="2.4" stroke-linecap="round" fill="none"/><text transform="translate(149.7 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor" font-weight="700">80</text><path class="dx" d="M163.7 160 l8 8 m0 -8 l-8 8" stroke="#D9532F" stroke-width="2.4" stroke-linecap="round" fill="none"/><text transform="translate(171.3 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor" font-weight="700">100</text><rect x="181.4" y="109.8" width="15.6" height="62.3" rx="1.5" fill="#5B74E6"/><text transform="translate(192.8 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor">125</text><path class="dx" d="M206.8 160 l8 8 m0 -8 l-8 8" stroke="#D9532F" stroke-width="2.4" stroke-linecap="round" fill="none"/><text transform="translate(214.4 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor" font-weight="700">160</text><path class="dx" d="M228.3 160 l8 8 m0 -8 l-8 8" stroke="#D9532F" stroke-width="2.4" stroke-linecap="round" fill="none"/><text transform="translate(235.9 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor" font-weight="700">200</text><rect x="246.1" y="63.2" width="15.6" height="108.8" rx="1.5" fill="#5B74E6"/><text transform="translate(257.5 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor">250</text><rect x="267.7" y="105.8" width="15.6" height="66.2" rx="1.5" fill="#5B74E6"/><text transform="translate(279.0 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor">315</text><rect x="289.2" y="120.0" width="15.6" height="52.0" rx="1.5" fill="#5B74E6"/><text transform="translate(300.6 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor">400</text><rect x="310.8" y="109.8" width="15.6" height="62.3" rx="1.5" fill="#5B74E6"/><text transform="translate(322.2 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor">500</text><rect x="332.3" y="56.5" width="15.6" height="115.5" rx="1.5" fill="#5B74E6"/><text transform="translate(343.7 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor">630</text><rect x="353.9" y="80.0" width="15.6" height="92.0" rx="1.5" fill="#5B74E6"/><text transform="translate(365.3 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor">800</text><rect x="375.4" y="62.5" width="15.6" height="109.5" rx="1.5" fill="#5B74E6"/><text transform="translate(386.8 180) rotate(-90)" text-anchor="end" font-size="10.5" fill="currentColor">1k</text><line x1="0" x2="400" y1="172" y2="172" stroke="currentColor" stroke-opacity=".35"/></svg>
+<p class="under">The lowest 18 of 31 sliders, in Hz, at 48 kHz with the default of 10 ms. Every dead slider is in this range.</p>
+<table class="measured" style="margin:1.75rem 0"><caption>Dead sliders with 31 bands, in Hz</caption><thead><tr><th scope="col">Frame</th><th scope="col">48 kHz</th><th scope="col">44.1 kHz</th></tr></thead><tbody><tr><th scope="row">10 ms</th><td>25, 31.5, 40, 63, 80, 100, 160, 200</td><td>25, 31.5, 50, 63, 80, 100, 160, 250</td></tr><tr><th scope="row">20 ms</th><td>31.5, 40, 50, 80, 100</td><td>25, 31.5, 40, 50, 80, 125</td></tr><tr><th scope="row">40 ms</th><td>25, 40, 50</td><td>25, 40, 63</td></tr><tr><th scope="row">80 ms</th><td>25</td><td>31.5</td></tr></tbody></table>
+<p>With 15 bands, 63 and 100 Hz are dead at 10 ms and 40 Hz is dead at 20 ms, at both rates. With 10 bands, it is 64 Hz at 44.1 kHz.</p>
+<h2 id="why" data-decode>Why a slider can do nothing</h2>
+<p>The effect cuts the sound into short frames and sets one gain per frequency step. At 48 kHz and 10 ms, the steps are 94 Hz apart. A 31-band equalizer has nine bands below 130 Hz. Each step belongs to exactly one band, so bands between two steps get none. Android reports no error.</p>
+<h2 id="frame" data-decode>22 ms does the same as 42 ms</h2>
+<p>Android rounds the frame up to the next power of two in samples. So the number you pass to <code>setPreferredFrameDuration</code> only matters when it crosses a limit:</p>
+<table class="measured" style="margin:1.75rem 0"><caption>What you get at 48 kHz</caption><thead><tr><th scope="col">You ask for</th><th scope="col">Samples</th><th scope="col">Step</th><th scope="col">Delay, about</th></tr></thead><tbody><tr><th scope="row">10 ms</th><td>512</td><td>94 Hz</td><td>11 ms</td></tr><tr><th scope="row">11–21 ms</th><td>1024</td><td>47 Hz</td><td>21 ms</td></tr><tr><th scope="row">22–42 ms</th><td>2048</td><td>23 Hz</td><td>43 ms</td></tr><tr><th scope="row">43–85 ms</th><td>4096</td><td>12 Hz</td><td>85 ms</td></tr></tbody></table>
+<p>At 44.1 kHz the limits are a little higher: 24 to 46 ms gives 2048 samples. A value of 40 ms lands in the same row at both rates.</p>
+<h2 id="fix" data-decode>What to use instead</h2>
+<p><strong>For 10 bands, take 40 ms.</strong> No slider is dead, and only 64 Hz at 48 kHz is off by more than 1 dB. <a href="/tools/dynamicsprocessing-equalizer/">The equalizer builder</a> writes the Kotlin code with this setting.</p>
+<p><strong>For 15 bands, take 80 ms</strong> if the delay is acceptable. The 40 Hz slider then still reaches only 3.0 dB at 48 kHz.</p>
+<p><strong>For 31 bands, no practical frame is enough.</strong> At 80 ms one slider is still dead. At 160 ms all of them work, but the sound arrives about 170 ms late, and four bass sliders are still off by more than 1 dB at 48 kHz. Use fewer bands in the bass.</p>
+<h2 id="check" data-decode>Check your own bands</h2>
+<p>This function finds the dead sliders of any layout before you ship it. It agrees with all 48 measured combinations. Pass the same upper edges that you give to <code>EqBand</code>; <a href="/guides/android-equalizer-dynamicsprocessing/#s2">the guide shows how to set them</a>.</p>
+<pre dir="ltr" lang="en" tabindex="0"><code><span class="cm">/** The bands that no frequency step falls into. They do nothing. */</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">deadBands</span><span class="p">(</span><span class="n">upperEdgesHz</span><span class="p">:</span><span class="w"> </span><span class="n">FloatArray</span><span class="p">,</span><span class="w"> </span><span class="n">sampleRate</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">frameMs</span><span class="p">:</span><span class="w"> </span><span class="kt">Float</span><span class="p">):</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">Int</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">wanted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">frameMs</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">sampleRate</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">1000f</span><span class="p">).</span><span class="na">toInt</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">block</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">block</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">wanted</span><span class="p">)</span><span class="w"> </span><span class="n">block</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="m">2</span><span class="w">   </span><span class="c1">// Android rounds up to a power of two</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">upperEdgesHz</span><span class="p">.</span><span class="na">indices</span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">band</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="m">0.5f</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">upperEdgesHz</span><span class="o">[</span><span class="n">band</span><span class="o">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">block</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">sampleRate</span><span class="p">).</span><span class="na">toInt</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="na">coerceAtMost</span><span class="p">(</span><span class="n">block</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">dead</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">next</span>
+<span class="w">        </span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span>
+<span class="w">        </span><span class="n">dead</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre>
+<h2 id="data" data-decode>Where the numbers come from</h2>
+<p>I ran the effect’s own source code from Android on a PC, not on a phone. Each band’s upper edge is halfway to the next center, by ear. Phone makers can ship their own version of the effect, so check the result on your device. <a href="/guides/android-equalizer-dynamicsprocessing/#phones">Pixel phones also stop at 32 bands.</a></p>
+<p><a href="/guides/android-equalizer-dead-sliders/dead-sliders.csv">All 732 measurements as a CSV file</a> and <a href="https://github.com/MahmoudAlmasi/MahmoudAlmasi.github.io/blob/main/guides/android-equalizer-dead-sliders/bands.cpp">the measuring program in C++</a> are open to check. I have <a href="https://issuetracker.google.com/issues/601844802">reported the default frame length to Android</a>, and Google has assigned the report.</p>
+<p>If you use the numbers, please name the source: Mahmoud Almasi, “8 of 31 sliders in an Android equalizer do nothing”, 1 January 2027, mahmoudalmasi.github.io/guides/android-equalizer-dead-sliders/</p>
+</article>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#count">How many sliders are dead</a></li><li><a href="#which">Which sliders are dead</a></li><li><a href="#why">Why a slider can do nothing</a></li><li><a href="#frame">22 ms does the same as 42 ms</a></li><li><a href="#fix">What to use instead</a></li><li><a href="#check">Check your own bands</a></li><li><a href="#data">Where the numbers come from</a></li></ol></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<h2 data-decode>Find me</h2>
+<ul class="places">
+<li><a rel="me" href="https://github.com/MahmoudAlmasi"><b>GitHub</b><span>MahmoudAlmasi</span></a></li>
+<li><a rel="me" href="https://www.youtube.com/channel/UCBLzfRK6zYfq1_Sr5umKY6g"><b>YouTube</b><span>Mahmoud Almasi</span></a></li>
+<li><a rel="me" href="https://www.instagram.com/mahmoudalmasi.dev/"><b>Instagram</b><span>mahmoudalmasi.dev</span></a></li>
+<li><a rel="me" href="https://www.linkedin.com/in/mahmoudalmasi/"><b>LinkedIn</b><span>mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://www.xing.com/profile/Mahmoud_Almasi011407"><b>XING</b><span>Mahmoud Almasi</span></a></li>
+<li><a rel="me" href="https://dev.to/mahmoudalmasi"><b>dev.to</b><span>mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://androiddev.social/@mahmoudalmasi"><b>Mastodon</b><span>@mahmoudalmasi</span></a></li>
+<li><a rel="me" href="https://www.facebook.com/profile.php?id=61598235504506"><b>Facebook</b><span>Mahmoud Almasi</span></a></li>
+</ul>
+<div class="sign"><svg viewBox="0 0 46 36" width="46" height="36" fill="currentColor" aria-hidden="true"><path d="M2.00 10.57 L6.80 6.00 L6.80 18.44 L2.00 13.53ZM8.20 4.67 L11.00 2.00 L13.00 2.00 L13.00 24.78 L8.20 19.87ZM14.40 2.00 L19.20 2.00 L19.20 31.12 L14.40 26.21ZM20.60 2.00 L25.40 2.00 L25.40 32.55 L23.00 35.00 L20.60 32.55ZM26.80 2.00 L31.60 2.00 L31.60 26.21 L26.80 31.12ZM33.00 2.00 L35.00 2.00 L37.80 4.67 L37.80 19.87 L33.00 24.78ZM39.20 6.00 L44.00 10.57 L44.00 13.53 L39.20 18.44Z"/></svg><span class="who">Mahmoud Almasi, Frankfurt</span><a class="rss" href="/feed.xml">RSS</a></div>
+<div class="legal"><p>© 2026 Mahmoud Almasi. Idea, concept and design: Mahmoud Almasi.</p><p>You are welcome to link to this site and to quote short passages with my name. If you would like to use more, such as whole texts, images or the design, just ask me first.</p><p>Open-source software, including code quoted from it, and third-party material keep their own licenses.</p></div>
+</div></footer>
+<script src="/assets/gem.js?v=f0d6d6b3" defer></script>
+<script src="/assets/motion.js?v=12322844" defer></script>
+</body>
+</html>
